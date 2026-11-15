@@ -1,0 +1,264 @@
+{% extends 'base.html' %}
+{% block title %}New Automation · Backtest Research Dashboard{% endblock %}
+{% block head %}
+<link rel='stylesheet' href='{{ url_for('static', filename='css/research.css') }}'>
+<link rel='stylesheet' href='{{ url_for('static', filename='css/strategies.css') }}'>
+<link rel='stylesheet' href='{{ url_for('static', filename='css/automation.css') }}'>
+{% endblock %}
+{% block content %}
+<section class='research-page' data-automation-page='new'>
+    {% set active_subpage = 'new' %}
+    {% include 'automation/_nav.html' %}
+    <header class='research-hero'>
+        <div>
+            <p class='research-eyebrow'>Deployment search</p>
+            <h1>New Automation</h1>
+            <p>Automation takes a fixed Research candidate (Setup + Risk + Direction) and exhaustively tests how to deploy it: target R, exit management, break-even, trailing stops, arming thresholds, DLL, one trade per session and minimum trading days.</p>
+        </div>
+    </header>
+
+    <form id='auto-form' novalidate>
+        <!-- 1. Research candidates -->
+        <section class='research-panel' id='auto-candidates-panel'>
+            <div class='research-section-heading'>
+                <div>
+                    <h2>Research candidates</h2>
+                    <p>A candidate is a Setup, a Risk Policy and a Direction. All three stay fixed for every deployment configuration tested on it: Automation never searches them.</p>
+                </div>
+            </div>
+            <div class='research-segments' id='auto-source-mode' role='group' aria-label='Candidate source'>
+                <button type='button' data-source='research_run' class='active' aria-pressed='true'>One Research run</button>
+                <button type='button' data-source='research_runs' aria-pressed='false'>Multiple Research runs</button>
+                <button type='button' data-source='research_result' aria-pressed='false'>Single Research candidate</button>
+                <button type='button' data-source='manual' aria-pressed='false'>Manual candidate input</button>
+            </div>
+
+            <div id='auto-source-run' class='auto-source-panel' data-source-panel='research_run'>
+                <div class='research-grid-form'>
+                    <div class='form-group'>
+                        <label for='auto-research-run'>Research run</label>
+                        <select id='auto-research-run' class='form-control'><option value=''>Loading Research runs…</option></select>
+                    </div>
+                </div>
+                <fieldset class='auto-selection' id='auto-selection' aria-label='Candidate source'>
+                    <legend>Candidate source</legend>
+                    <label><input type='radio' name='auto-selection' value='pareto' checked> <span><strong>Pareto candidates</strong> <small id='auto-count-pareto'></small></span></label>
+                    <label><input type='radio' name='auto-selection' value='all_retained'> <span><strong>All retained candidates</strong> <small id='auto-count-all'></small></span></label>
+                    <label><input type='radio' name='auto-selection' value='selected'> <span><strong>Select manually</strong></span></label>
+                </fieldset>
+                <p class='research-note'>The exact candidates are frozen when the run is created. Pareto status is the one stored on each Research result; it is never recomputed and never tuned with Confirmation.</p>
+                <div id='auto-pick-wrap' hidden>
+                    <div class='auto-pick-tools'>
+                        <input id='auto-pick-filter' class='form-control form-control-sm' type='search' placeholder='Filter candidates…' aria-label='Filter candidates'>
+                        <button type='button' id='auto-pick-all' class='btn btn-secondary btn-sm'>Select all shown</button>
+                        <button type='button' id='auto-pick-none' class='btn btn-secondary btn-sm'>Clear</button>
+                    </div>
+                    <div class='research-table-wrap auto-pick-table'>
+                        <table><thead><tr><th></th><th>Setup</th><th>Direction</th><th>Risk policy</th><th>Pareto</th><th>Discovery pass %</th></tr></thead>
+                        <tbody id='auto-pick-body'></tbody></table>
+                    </div>
+                </div>
+            </div>
+
+            <div id='auto-source-runs' class='auto-source-panel' data-source-panel='research_runs' hidden>
+                <p class='research-note'>Take candidates from several Research runs into ONE Candidate Pool. Each selected run contributes the candidates it froze itself; candidates with the same Setup + Risk Policy + Direction are collapsed to one, and every Research run and result they came from is kept as provenance.</p>
+                <div class='research-table-wrap auto-runs-wrap' id='auto-runs-wrap'>
+                    <table id='auto-runs-table' hidden>
+                        <thead><tr><th></th><th>Research run</th><th>Created</th><th>What it searched</th><th>Retained</th><th>Pareto</th><th>Discovery period</th><th>Confirmation period</th><th>Account / rulebook</th><th>Execution (Research)</th></tr></thead>
+                        <tbody id='auto-runs-body'></tbody>
+                    </table>
+                    <p id='auto-runs-empty' class='research-note' hidden>No Research runs yet.</p>
+                </div>
+                <fieldset class='auto-selection' id='auto-pool-selection' aria-label='Candidate source'>
+                    <legend>Candidate source</legend>
+                    <label><input type='radio' name='auto-pool-selection' value='pareto' checked> <span><strong>Pareto candidates from each selected run</strong></span></label>
+                    <label><input type='radio' name='auto-pool-selection' value='all_retained'> <span><strong>All retained candidates from each selected run</strong></span></label>
+                    <label><input type='radio' name='auto-pool-selection' value='selected'> <span><strong>Select candidates manually</strong></span></label>
+                </fieldset>
+                <p class='research-note'>Pareto status is the Discovery-only status each Research run stored when it froze; it is never recomputed and Confirmation never decides what enters. The union of several runs' Pareto candidates is not a new global Pareto frontier.</p>
+                <div id='auto-pool-pick-wrap' hidden>
+                    <div class='auto-pick-tools'>
+                        <input id='auto-pool-pick-filter' class='form-control form-control-sm' type='search' placeholder='Filter by setup…' aria-label='Filter candidates by setup'>
+                        <select id='auto-pool-pick-direction' class='form-control form-control-sm' aria-label='Direction'><option value=''>Any direction</option><option value='original'>Original</option><option value='reverse'>Reverse</option></select>
+                        <button type='button' id='auto-pool-pick-clear' class='btn btn-secondary btn-sm'>Clear selection</button>
+                        <span id='auto-pool-picked' class='research-note'>0 selected</span>
+                    </div>
+                    <div id='auto-pool-pick-groups' class='auto-pool-pick-groups'></div>
+                </div>
+            </div>
+
+            <div id='auto-source-result' class='auto-source-panel' data-source-panel='research_result' hidden>
+                <div class='research-grid-form'>
+                    <div class='form-group'>
+                        <label for='auto-result-run'>Research run</label>
+                        <select id='auto-result-run' class='form-control'></select>
+                    </div>
+                    <div class='form-group'>
+                        <label for='auto-result-id'>Research result</label>
+                        <select id='auto-result-id' class='form-control'><option value=''>Choose a Research run first</option></select>
+                    </div>
+                </div>
+                <p class='research-note'>Carries exactly the result's Setup, frozen Risk Policy and Direction, and its Research run and result ids.</p>
+            </div>
+
+            <div id='auto-source-manual' class='auto-source-panel' data-source-panel='manual' hidden>
+                <p class='research-note'>Automation no longer searches Risk Policy or Direction, so choose all three explicitly.</p>
+                <div class='research-grid-form'>
+                    <div class='form-group'>
+                        <label for='auto-manual-setup'>Setup</label>
+                        <select id='auto-manual-setup' class='form-control'><option value=''>Select a setup…</option></select>
+                    </div>
+                    <div class='form-group'>
+                        <label for='auto-manual-risk'>Risk Policy</label>
+                        <select id='auto-manual-risk' class='form-control'><option value=''>Select a risk policy…</option></select>
+                    </div>
+                    <div class='form-group'>
+                        <label for='auto-manual-direction'>Direction</label>
+                        <select id='auto-manual-direction' class='form-control'><option value=''>Select a direction…</option></select>
+                    </div>
+                    <div class='form-group'>
+                        <label>&nbsp;</label>
+                        <button type='button' id='auto-manual-add' class='btn btn-secondary'>Add candidate</button>
+                    </div>
+                </div>
+                <ul id='auto-manual-list' class='auto-manual-list'></ul>
+            </div>
+
+            <div class='auto-candidate-summary'>
+                <strong id='auto-candidate-count'>Research candidates selected: 0</strong>
+                <span id='auto-candidate-note' class='research-note'></span>
+            </div>
+            <section id='auto-pool-summary' class='auto-pool-summary' aria-live='polite' hidden>
+                <h3 id='auto-pool-title'>Candidate Pool</h3>
+                <dl class='auto-pool-grid'>
+                    <div><dt>Selected Research runs</dt><dd id='pool-runs'>—</dd></div>
+                    <div><dt>Raw candidate references</dt><dd id='pool-raw'>—</dd></div>
+                    <div><dt>Semantic duplicates</dt><dd id='pool-duplicates'>—</dd></div>
+                    <div><dt>Unique candidates</dt><dd id='pool-unique'>—</dd></div>
+                    <div><dt>Deployment configurations per candidate</dt><dd id='pool-per-candidate'>—</dd></div>
+                    <div class='wide'><dt>Total Automation configurations</dt><dd id='pool-total'>—</dd></div>
+                </dl>
+                <div class='research-table-wrap'>
+                    <table id='pool-per-run'>
+                        <thead><tr><th>Research run</th><th>Taken from the run</th><th>Unique candidates</th><th>Also found in another run</th><th>Retained in the run</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <p id='pool-note' class='research-note' hidden></p>
+                <div id='pool-warning' class='auto-size-warning' role='status' hidden></div>
+                <div id='pool-context' class='auto-context-warning' role='status' hidden></div>
+            </section>
+            <div class='research-table-wrap' id='auto-candidates-wrap' hidden>
+                <table id='auto-candidates-table'>
+                    <thead><tr><th>Setup</th><th>Direction</th><th>Risk policy</th><th>Matched opportunities</th><th>Research sources</th></tr></thead>
+                    <tbody id='auto-candidates-body'></tbody>
+                </table>
+            </div>
+            <p id='auto-candidates-error' class='form-error-msg' role='alert' hidden></p>
+        </section>
+
+        {% include 'automation/_deployment_fields.html' %}
+
+        <!-- Evaluation period -->
+        <section class='research-panel' id='auto-period-panel'>
+            <div class='research-section-heading'>
+                <div>
+                    <h2>Automation evaluation period</h2>
+                    <p>ONE Discovery and ONE Confirmation period are frozen for the whole run. Confirmation starts the day after Discovery ends and is evaluated, never tuned.</p>
+                </div>
+            </div>
+            <div class='research-grid-form'>
+                <div class='form-group'>
+                    <label for='auto-discovery-end'>Discovery ends</label>
+                    <input type='date' id='auto-discovery-end' class='form-control'>
+                </div>
+            </div>
+            <fieldset class='auto-selection' id='auto-period-policy' aria-label='Automation evaluation period' hidden>
+                <legend>Automation evaluation period</legend>
+                <label><input type='radio' name='auto-period-policy' value='explicit' checked> <span><strong>Use explicit Automation periods</strong> <small>the Discovery end above (required when the selected Research runs used different periods)</small></span></label>
+                <label><input type='radio' name='auto-period-policy' value='common'> <span><strong>Use common period if all source runs match</strong> <small id='auto-period-common'></small></span></label>
+            </fieldset>
+            <p id='auto-period-note' class='research-note' hidden></p>
+        </section>
+
+        <!-- 6. Size, coverage, run -->
+        <section class='research-panel'>
+            <div class='research-section-heading'>
+                <div>
+                    <h2>Experiment size and replay coverage</h2>
+                    <p>The exact number of configurations that will run. Nothing is hidden and large runs are never blocked.</p>
+                </div>
+            </div>
+            <div class='experiment-size-box' id='auto-size-box'>
+                <div class='size-line'><span>Selected Research candidates:</span> <strong id='size-candidates'>—</strong></div>
+                <div class='size-line'><span>Configurations per candidate:</span> <strong id='size-per-candidate'>—</strong></div>
+                <table class='auto-size-table' id='size-breakdown-table' hidden>
+                    <thead><tr><th>Exit strategy</th><th>Exit configs / candidate</th><th>Excluded as invalid</th></tr></thead>
+                    <tbody id='size-breakdown'></tbody>
+                </table>
+                <div class='size-line'><span>Exit configurations per candidate:</span> <strong id='size-exits'>—</strong></div>
+                <div class='size-line'><span>Account-rule multiplier:</span> <strong id='size-accounts'>—</strong></div>
+                <hr>
+                <div class='size-total'><span>Total configurations:</span> <strong id='size-total-configs'>—</strong></div>
+                <div id='auto-evals-preview' class='evals-preview' hidden>
+                    <div><span>Discovery account starts:</span> <strong id='size-disc-starts'>—</strong> (evaluations: <span id='size-disc-evals'>—</span>)</div>
+                    <div><span>Confirmation account starts:</span> <strong id='size-conf-starts'>—</strong> (evaluations: <span id='size-conf-evals'>—</span>)</div>
+                </div>
+                <p id='size-managed-note' class='research-note' hidden></p>
+                <p id='size-warning' class='auto-size-warning' role='status' hidden></p>
+                <p id='size-periods-note' class='auto-size-warning' role='status' hidden></p>
+                <p id='auto-size-error' class='form-error-msg' role='alert' hidden></p>
+            </div>
+
+            <div class='coverage-box' id='auto-coverage-box'>
+                <h3>Replay coverage</h3>
+                <div id='auto-coverage-status' class='coverage-status-text'>Not checked yet. Coverage is checked exactly for every candidate and configuration; nothing is substituted.</div>
+                <div id='auto-coverage-summary' class='coverage-summary'></div>
+                <div id='auto-coverage-list' class='coverage-list'></div>
+                <div class='coverage-actions'>
+                    <button type='button' id='auto-coverage-btn' class='btn btn-secondary btn-sm'>Check replay coverage</button>
+                    <button type='button' id='auto-fill-btn' class='btn btn-primary btn-sm' hidden>Fill Missing Coverage</button>
+                </div>
+
+                <!-- Fill Missing Coverage: confirmation (the exact build plan), then the background job's progress. -->
+                <section id='auto-fill-panel' class='fill-panel' aria-live='polite' hidden>
+                    <div id='auto-fill-plan' hidden>
+                        <h4>Fill Missing Replay Coverage</h4>
+                        <div id='auto-fill-plan-body'></div>
+                        <p class='research-note'>Preflight never builds anything. Only the button below writes replay, and only the layers listed here. Automation is not started afterwards.</p>
+                        <div class='fill-actions'>
+                            <button type='button' id='auto-fill-cancel' class='btn btn-secondary btn-sm'>Cancel</button>
+                            <button type='button' id='auto-fill-build' class='btn btn-primary btn-sm' hidden>Build Missing Coverage</button>
+                        </div>
+                    </div>
+                    <div id='auto-fill-job' hidden>
+                        <h4>Replay coverage build</h4>
+                        <div class='fill-stage'><strong id='auto-fill-stage'>Preparing</strong> <span id='auto-fill-current'></span></div>
+                        <div class='fill-progress' role='progressbar' aria-label='Replay coverage build progress' aria-valuemin='0' aria-valuemax='100' aria-valuenow='0'>
+                            <div id='auto-fill-bar' class='fill-progress-bar'></div>
+                        </div>
+                        <div class='fill-meta'>
+                            <span>Layers: <strong id='auto-fill-counts'>0 / 0</strong></span>
+                            <span>Elapsed: <strong id='auto-fill-elapsed'>—</strong></span>
+                        </div>
+                        <ul id='auto-fill-steps' class='fill-steps'></ul>
+                        <div id='auto-fill-message' class='fill-message'></div>
+                        <div class='fill-actions'>
+                            <button type='button' id='auto-fill-stop' class='btn btn-secondary btn-sm'>Cancel build</button>
+                            <button type='button' id='auto-fill-close' class='btn btn-secondary btn-sm' hidden>Close</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class='form-actions'>
+                <button type='submit' id='auto-run-btn' class='btn btn-primary btn-lg' disabled>Run Automation</button>
+            </div>
+            <p id='auto-form-error' class='form-error-msg' role='alert' hidden></p>
+        </section>
+    </form>
+</section>
+{% endblock %}
+{% block page_scripts %}
+<script type='module' src='{{ url_for('static', filename='js/pages/automation/new.js') }}'></script>
+{% endblock %}

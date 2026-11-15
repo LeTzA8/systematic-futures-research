@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}System · Backtest Research Dashboard{% endblock %}
+
+{% block head %}
+<link rel='stylesheet' href='{{ url_for('static', filename='css/status.css') }}'>
+{% endblock %}
+
+{% block content %}
+<section class='status-page' id='system-page' data-system-page>
+    <header class='status-hero'>
+        <div>
+            <p class='status-eyebrow'>Environment</p>
+            <h1>System</h1>
+            <p>Is the research environment healthy, and which data and versions are loaded? This page only reads; jobs are started from their own workspaces.</p>
+        </div>
+    </header>
+
+    {% include 'system/_sections.html' %}
+</section>
+{% endblock %}
+
+{% block page_scripts %}
+<script type='module' src='{{ url_for('static', filename='js/pages/system.js') }}'></script>
+{% endblock %}

@@ -1,0 +1,109 @@
+{# Prop Evaluation results. Shared by the Candidate Workspace and the setup Simulate page; element IDs are the
+   contract of static/js/pages/candidate/prop-render.js and prop-account-chart.js. #}
+        <div id='prop-results' class='research-page' hidden>
+            <section class='research-panel'>
+                <div class='research-section-heading'><div><h2>Evaluation Outcomes</h2><p id='prop-summary-sub'>—</p></div></div>
+                <div id='prop-outcome-cards' class='prop-cards'></div>
+            </section>
+
+            <div class='candidate-two-col'>
+                <section class='research-panel'>
+                    <div class='research-section-heading'><div><h2>Performance &amp; Timing</h2><p>Realised account results per evaluation.</p></div></div>
+                    <div id='prop-stats' class='prop-stat-list'></div>
+                </section>
+                <section class='research-panel'>
+                    <div class='research-section-heading'><div><h2>Risk Policy Diagnostics</h2><p id='prop-risk-sub'>How the sizing rule behaved.</p></div></div>
+                    <div id='prop-risk-diag' class='prop-stat-list'></div>
+                </section>
+            </div>
+
+            <div class='candidate-two-col'>
+                <section class='research-panel'>
+                    <div class='research-section-heading'><div><h2>Terminal P&amp;L Distribution</h2><p id='prop-pnl-sub'>—</p></div></div>
+                    <div id='prop-pnl-dist'></div>
+                </section>
+                <section class='research-panel'>
+                    <div class='research-section-heading'><div><h2>Max Drawdown Distribution</h2><p id='prop-dd-sub'>—</p></div></div>
+                    <div id='prop-dd-dist'></div>
+                </section>
+            </div>
+
+            <section id='prop-paths-panel' class='research-panel'>
+                <div class='research-section-heading'><div><h2>Account Paths &amp; Ending Balance</h2><p id='prop-paths-sub'>—</p></div></div>
+                <div class='prop-chart-controls' role='group' aria-label='Chart options'>
+                    <label class='prop-toggle'><input id='prop-opt-outcome' type='checkbox' checked> Color by outcome</label>
+                    <label class='prop-toggle'><input id='prop-opt-percentiles' type='checkbox'> Percentile overlay</label>
+                    <label class='prop-toggle'><input id='prop-opt-tails' type='checkbox' disabled> Include 10th / 90th</label>
+                    <label class='prop-toggle'><input id='prop-opt-normal' type='checkbox'> Fitted normal reference</label>
+                </div>
+                <div id='prop-curves' class='prop-paths-layout'></div>
+                <div id='prop-curves-legend' class='candidate-chart-legend prop-chart-legend'></div>
+                <div id='prop-focus' class='prop-focus'></div>
+                <h3 class='prop-subheading'>Ending balance distribution</h3>
+                <div id='prop-dist-stats' class='prop-stat-grid'></div>
+                <p id='prop-dist-note' class='research-note prop-dist-note'></p>
+                <details class='prop-table-view'>
+                    <summary>Histogram as a table</summary>
+                    <div class='research-table-wrap candidate-table-tall'><table id='prop-hist-table'></table></div>
+                </details>
+            </section>
+
+            <section id='prop-compare-panel' class='research-panel' hidden>
+                <div class='research-section-heading'><div><h2>Account Size Comparison</h2><p>Same historical starts and risk policy under each complete rulebook.</p></div></div>
+                <div class='research-table-wrap'><table id='prop-compare-table'></table></div>
+            </section>
+
+            <section class='research-panel'>
+                <div class='research-section-heading'>
+                    <div><h2>All Evaluations (<span id='prop-table-count'>0</span>)</h2><p>Click a header to sort. Inspect opens the trade-by-trade account trajectory. Setup IDs open the Setups workspace.</p></div>
+                </div>
+                <div class='research-table-wrap candidate-table-tall'>
+                    <table id='prop-table'>
+                        <thead><tr>
+                            <th></th>
+                            <th class='sortable' data-sort='start_date'>Start</th>
+                            <th class='sortable' data-sort='end_date'>End</th>
+                            <th class='sortable' data-sort='outcome'>Outcome</th>
+                            <th class='sortable' data-sort='outcome_date'>Outcome Date</th>
+                            <th class='sortable' data-sort='outcome_day'>Day</th>
+                            <th class='sortable' data-sort='trades_taken'>Trades</th>
+                            <th class='sortable' data-sort='trades_skipped'>Skipped</th>
+                            <th class='sortable' data-sort='dll_lockouts' title='Sessions in which the daily loss limit locked trading (the account stays active)'>DLL Locks</th>
+                            <th class='sortable' data-sort='terminal_balance'>Terminal Bal.</th>
+                            <th class='sortable' data-sort='terminal_pnl'>Terminal P&amp;L</th>
+                            <th class='sortable' data-sort='max_drawdown_usd'>Max DD</th>
+                            <th class='sortable' data-sort='max_runup_usd'>Max Runup</th>
+                            <th class='sortable' data-sort='min_remaining_buffer_usd'>Min Buffer</th>
+                            <th class='sortable' data-sort='mean_risk_usd'>Mean Risk</th>
+                            <th class='sortable' data-sort='median_risk_usd'>Median Risk</th>
+                            <th class='sortable' data-sort='max_risk_usd'>Max Risk</th>
+                            <th class='sortable' data-sort='pct_trades_at_floor'>% At Floor</th>
+                            <th>First Setup</th>
+                            <th>Last Setup</th>
+                        </tr></thead>
+                        <tbody id='prop-body'></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id='prop-detail-panel' class='research-panel' hidden>
+                <div class='research-section-heading'>
+                    <div><h2 id='prop-detail-title'>Evaluation Detail</h2><p id='prop-detail-sub'>—</p></div>
+                    <button id='prop-detail-close' type='button' class='btn btn-secondary btn-sm'>Close</button>
+                </div>
+                <div id='prop-detail-state' hidden></div>
+                <div id='prop-detail-summary' class='prop-stat-grid'></div>
+                <div id='prop-detail-curve' class='candidate-chart'></div>
+                <div class='research-table-wrap'>
+                    <table id='prop-detail-table'>
+                        <thead><tr>
+                            <th>#</th><th>Order Time (UTC)</th><th>Setup</th><th>Inst.</th>
+                            <th>Balance Before</th><th>Threshold</th><th>Buffer Before</th><th>Risk Budget</th>
+                            <th>Stop Ticks</th><th>Contracts</th><th>Fees</th><th>Gross R</th>
+                            <th>Net P&amp;L</th><th>Balance After</th><th>Buffer After</th><th>State</th>
+                        </tr></thead>
+                        <tbody id='prop-detail-body'></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>

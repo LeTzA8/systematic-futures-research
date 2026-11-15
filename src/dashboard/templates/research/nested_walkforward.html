@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Walk-Forward Validation · Research{% endblock %}
+{% block head %}
+<link rel='stylesheet' href='{{ url_for('static', filename='css/research.css') }}'>
+<link rel='stylesheet' href='{{ url_for('static', filename='css/nested-walkforward.css') }}'>
+{% endblock %}
+{% block content %}
+<section class='research-page' data-nested-walkforward>
+    {% include 'research/_nav.html' %}
+    <header class='research-hero'><div><p class='research-eyebrow'>Research · Nested selection-procedure validation</p>
+        <h1>Walk-Forward Validation</h1>
+        <p>If the Research → Automation selection procedure had only been allowed to use earlier history, what would it have chosen, and how did that frozen choice do in the next unseen year?</p></div></header>
+    <section class='research-panel'>
+        <h2>What this is — and is not</h2>
+        <p class='research-warning'>Retrospective historical process validation, not a pristine prospective experiment. The design was made after prior historical research, the candidate setups come from a registry explored on the full history, later folds reuse earlier years, account starts overlap, and no new future data was collected.</p>
+        <ul id='wf-scope'></ul>
+        <p class='research-note'><strong>Not the Combination Walk-Forward.</strong> The legacy Combination Walk-Forward re-runs a combination search on fixed-R population statistics. This page tests the modern SetupDefinition × RiskPolicy × direction → exit-policy selection with full prop-account simulation, over a small frozen candidate manifest (Level A). It does not regenerate the unrestricted Research V2 search inside each fold.</p>
+        <h3>How each fold works</h3>
+        <ol>
+            <li><strong>Training</strong> (everything up to two years before the test year): rank the manifest's setup × risk × direction arms at Fixed 2R by one lexicographic rule and keep at most two.</li>
+            <li><strong>Inner validation</strong> (the year before the test year): rank those candidates under Fixed 2R, Fixed 3R and Managed 3R and keep one.</li>
+            <li><strong>Freeze</strong> the choice and hash everything selection saw.</li>
+            <li><strong>Outer test</strong> (the test year): evaluate the frozen choice once. It is never reconsidered or replaced, and a poor fold is never dropped.</li>
+        </ol>
+        <p>Every 30-day account window must fit entirely inside the segment that uses it, so no training or validation path settles in a later segment. The ranking order is: <span id='wf-ranking'></span>.</p>
+    </section>
+    <section class='research-panel'>
+        <h2>New study</h2>
+        <form id='wf-form'>
+            <h3>Frozen candidate manifest</h3>
+            <p class='research-note'>Fixed before any fold is examined: at most 6 setups, 2 risk policies, both directions, the three controlled exits. Edit the JSON only to supply your own frozen manifest; the plan validates it and every inclusion needs a written rationale and a provenance (<code>predefined</code> or <code>retrospective</code>).</p>
+            <div class='research-table-wrap'><table class='data-table'><thead><tr><th>Candidate</th><th>Registry predicates</th><th>Provenance</th><th class='wf-prose'>Why it is included</th></tr></thead><tbody id='wf-candidates'></tbody></table></div>
+            <div class='research-table-wrap'><table class='data-table'><thead><tr><th>Risk policy</th><th>Parameters</th><th class='wf-prose'>Why</th></tr></thead><tbody id='wf-risks'></tbody></table></div>
+            <details><summary>Edit or supply the manifest as JSON</summary>
+                <textarea id='wf-manifest' class='form-input' rows='16' spellcheck='false' aria-label='Manifest JSON'></textarea>
+                <button id='wf-reset' type='button' class='btn btn-secondary'>Reset to the default manifest</button>
+            </details>
+            <h3>Test years (folds)</h3>
+            <p class='research-note'>Nothing is selected for you: a full-history study is never started automatically. Choose the folds explicitly. For a first real run choose ONE fold, benchmark it, then expand.</p>
+            <div id='wf-years' class='wf-years' role='group' aria-label='Test years'></div>
+            <div class='research-actions'>
+                <button id='wf-plan' class='btn btn-secondary' type='button' disabled>Preview plan</button>
+                <button id='wf-run' class='btn btn-primary' type='submit' disabled>Run study</button>
+                <button id='wf-cancel' class='btn btn-secondary' type='button' disabled>Cancel</button>
+            </div>
+        </form>
+        <p id='wf-plan-error' class='research-warning' role='alert' hidden></p>
+    </section>
+    <section class='research-panel' id='wf-plan-panel' hidden>
+        <h2>Plan: schedule, size and coverage</h2>
+        <p id='wf-size'></p>
+        <div class='research-table-wrap'><table class='data-table'><thead><tr><th>Test year</th><th>Training</th><th>Inner validation</th><th>Outer test</th><th>Starts (train / inner / outer)</th><th>Replay coverage</th><th>Planned account evaluations</th></tr></thead><tbody id='wf-folds-plan'></tbody></table></div>
+        <p class='research-note'>Counts only: events, bar availability and eligible 30-day starts. Nothing has been replayed or ranked yet.</p>
+    </section>
+    <div id='wf-status' class='research-status' role='status' aria-live='polite'>Loading data availability…</div>
+    <progress id='wf-progress' value='0' max='100' aria-label='Study progress'></progress>
+    <div id='wf-results' hidden>
+        <section class='research-panel'>
+            <h2>Results</h2>
+            <p id='wf-result-note'></p>
+            <a id='wf-export' class='btn btn-secondary' href='/api/research/nested-walkforward/export'>Export full JSON (complete provenance)</a>
+            <div class='research-table-wrap'><table class='data-table'><thead><tr><th>Test year</th><th>State</th><th>Frozen choice</th><th>Outer pass / fail / expiry</th><th>Outer pass %</th><th>Mean ending P&amp;L</th><th>Reference (baseline, Original, Fixed 2R) pass %</th></tr></thead><tbody id='wf-fold-table'></tbody></table></div>
+            <h3>Across folds</h3>
+            <div id='wf-aggregate' class='research-metric-grid'></div>
+            <p id='wf-interpretation' class='research-note'></p>
+        </section>
+        <section class='research-panel'>
+            <h2>Frozen selection trace</h2>
+            <label>Fold <select id='wf-fold-select' class='form-select'></select></label>
+            <div id='wf-trace'></div>
+        </section>
+        <section class='research-panel'><h2>Limitations</h2><ul id='wf-limitations'></ul></section>
+    </div>
+</section>
+{% endblock %}
+{% block page_scripts %}
+<script type='module' src='{{ url_for('static', filename='js/pages/nested-walkforward.js') }}'></script>
+{% endblock %}

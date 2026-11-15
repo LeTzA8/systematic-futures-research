@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% block title %}Results Explorer | Backtest Research Dashboard{% endblock %}
+{% block head %}
+<link rel='stylesheet' href='{{ url_for('static', filename='css/explorer.css') }}'>
+{% endblock %}
+{% block content %}
+<section id='explorer-page' class='explorer-page' aria-labelledby='explorer-title'>
+    <header class='explorer-hero'>
+        <div>
+            <p class='explorer-eyebrow'>Historical population analysis</p>
+            <h1 id='explorer-title'>Results Explorer</h1>
+            <p>Define an AND-only population, compare it with the stored-results baseline, and inspect the matching setups.</p>
+        </div>
+        <div class='explorer-context' aria-label='Replay context'>
+            <span>Fixed-R v1</span>
+            <span>1m replay</span>
+            <span>Stored outcomes only</span>
+        </div>
+    </header>
+
+    <aside id='explorer-source-notice' class='explorer-notice' role='note' hidden></aside>
+
+    <section class='explorer-panel explorer-controls' aria-labelledby='explorer-controls-title'>
+        <div class='explorer-section-heading'>
+            <div>
+                <h2 id='explorer-controls-title'>Population controls</h2>
+                <p>Chart display controls do not participate in this analysis. Explorer always reads stored 1m outcomes.</p>
+            </div>
+        </div>
+        <div class='explorer-control-row'>
+            <label for='explorer-target'>Target R
+                <select id='explorer-target' class='form-select'>
+                    <option value='1'>1.0 R</option>
+                    <option value='1.5'>1.5 R</option>
+                    <option value='2' selected>2.0 R</option>
+                    <option value='3'>3.0 R</option>
+                </select>
+            </label>
+            <label for='explorer-custom-target'>Custom target
+                <span class='explorer-inline-input'>
+                    <input id='explorer-custom-target' class='form-input' type='number' min='0.25' max='20' step='0.25' placeholder='R'>
+                    <button id='explorer-apply-target' class='btn btn-secondary btn-sm' type='button'>Apply</button>
+                </span>
+            </label>
+            <fieldset class='explorer-direction'>
+                <legend>Direction</legend>
+                <div class='explorer-segments' id='explorer-direction' role='group' aria-label='Direction mode'>
+                    <button type='button' data-direction='original' class='active' aria-pressed='true'>Original</button>
+                    <button type='button' data-direction='reverse' aria-pressed='false'>Reverse</button>
+                </div>
+            </fieldset>
+        </div>
+
+        <div class='explorer-filter-row'>
+            <div id='explorer-filter-chips' class='explorer-filter-chips' aria-live='polite'></div>
+            <div class='explorer-filter-actions'>
+                <button id='explorer-add-filter' class='btn btn-secondary btn-sm' type='button'>+ Add filter</button>
+                <button id='explorer-clear-filters' class='btn btn-secondary btn-sm' type='button' hidden>Clear all</button>
+            </div>
+        </div>
+        <div id='explorer-filter-panel' class='explorer-filter-panel' hidden></div>
+    </section>
+
+    <div id='explorer-state' class='explorer-state' role='status' aria-live='polite'>Loading stored results...</div>
+    <div id='explorer-fixed-r-card' class='explorer-panel' hidden></div>
+
+    <section id='explorer-results' class='explorer-results' hidden>
+        <section class='explorer-panel'>
+            <div class='explorer-section-heading'>
+                <div>
+                    <h2>Population summary</h2>
+                    <p id='explorer-rule'>All setups (no filters)</p>
+                </div>
+                <dl class='explorer-summary-meta'>
+                    <div><dt>Filter ID</dt><dd id='explorer-filter-id'>-</dd></div>
+                    <div><dt>Target</dt><dd id='explorer-target-label'>+2.0R</dd></div>
+                    <div><dt>Direction</dt><dd id='explorer-direction-label'>Original</dd></div>
+                </dl>
+            </div>
+            <div id='explorer-warning' class='explorer-notice' role='note' hidden></div>
+            <div class='explorer-table-wrap'>
+                <table class='explorer-metrics-table'>
+                    <thead><tr><th>Metric</th><th>Baseline</th><th>Filtered</th><th>Delta / retained</th></tr></thead>
+                    <tbody id='explorer-metrics-body'></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class='explorer-panel'>
+            <div class='explorer-section-heading'>
+                <div>
+                    <h2>Matching setups</h2>
+                    <p id='explorer-population-copy'>A bounded page from the current population.</p>
+                </div>
+                <a id='explorer-browse-first' class='btn btn-secondary btn-sm' href='/setups'>Browse population</a>
+            </div>
+            <div id='explorer-population-state' class='explorer-inline-state' role='status' aria-live='polite'></div>
+            <div class='explorer-table-wrap'>
+                <table id='explorer-population-table' class='explorer-population-table'>
+                    <thead><tr><th>Setup</th><th>Date</th><th>Side</th><th>Instrument</th><th>Outcome</th><th>R</th></tr></thead>
+                    <tbody id='explorer-population-body'></tbody>
+                </table>
+            </div>
+            <nav class='explorer-pagination' aria-label='Matching setup pages'>
+                <button id='explorer-page-prev' class='btn btn-secondary btn-sm' type='button'>Previous</button>
+                <span id='explorer-page-label'>-</span>
+                <button id='explorer-page-next' class='btn btn-secondary btn-sm' type='button'>Next</button>
+            </nav>
+        </section>
+    </section>
+</section>
+{% endblock %}
+{% block page_scripts %}
+<script type='module' src='{{ url_for('static', filename='js/pages/explorer/index.js') }}'></script>
+{% endblock %}

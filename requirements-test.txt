@@ -1,0 +1,6 @@
+-r requirements-dashboard.txt
+pytest>=8,<10
+# Optional speed-ups for development machines (scripts/test.py parallel / browser); the complete serial suite needs neither.
+pytest-xdist>=3.5
+# Browser tests
+playwright>=1.40

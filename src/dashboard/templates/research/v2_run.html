@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Research Run · Backtest Research Dashboard{% endblock %}
+{% block head %}<link rel='stylesheet' href='{{ url_for('static', filename='css/research.css') }}'>{% endblock %}
+{% block content %}
+<section class='research-page' data-research-v2-page='run' data-run-id='{{ run_id }}'>
+    {% include 'research/_nav.html' %}
+    <header class='research-hero'><div><p class='research-eyebrow'>Research run</p><h1 id='v2-run-title'>Loading…</h1><p id='v2-run-summary'>Frozen setup + risk + direction candidates.</p></div><div class='research-actions'><a id='v2-automate-run' class='btn btn-primary' href='{{ url_for('automation_new_page') }}?source=research_run&amp;research_run={{ run_id | urlencode }}'>Automate Research Run</a><a class='btn btn-secondary' href='{{ url_for('research_v2_new_page') }}'>New Research</a></div></header>
+    <div id='v2-run-status' class='research-status' role='status' aria-live='polite'>Loading results…</div>
+    <section id='v2-frozen' class='research-panel' aria-label='Frozen run conditions' hidden>
+        <p class='run-frozen-intro'>What this run searched under. Recorded when the run started; later changes to defaults or Settings never alter it.</p>
+        <div class='run-frozen'>
+            <article id='v2-risk-search' class='run-frozen-card'></article>
+            <article class='run-frozen-card'><h3>Run Conditions</h3><dl id='v2-run-conditions' class='run-conditions-list'></dl></article>
+        </div>
+    </section>
+    <section class='research-panel'>
+        <div class='research-form-grid'>
+            <label>View<select id='v2-view' class='form-select'><option value='all'>All frozen candidates</option><option value='pareto'>Pareto candidates</option></select></label>
+            <label>Period for sorting<select id='v2-period' class='form-select'><option value='discovery'>Discovery</option><option value='confirmation'>Confirmation</option></select></label>
+            <label>Sort<select id='v2-sort' class='form-select'><option value='pass'>Pass %</option><option value='fail'>Fail %</option><option value='ratio'>Pass/Fail ratio</option><option value='median_days_to_pass'>Median days to pass</option><option value='drawdown'>Median drawdown</option><option value='support'>Support</option></select></label>
+            <label>Direction<select id='v2-direction' class='form-select'><option value=''>Both</option><option value='original'>Original</option><option value='reverse'>Reverse</option></select></label>
+        </div>
+    </section>
+    <section class='research-panel'>
+        <p class='research-note'>“Pareto candidate” and “Highest pass rate in this run” are descriptive views only, never proof of a strategy.</p>
+        <div class='research-table-wrap'><table><thead><tr><th>Setup conditions</th><th>Risk policy</th><th>Direction</th><th>Support</th><th>Discovery pass / fail / expire</th><th>Confirmation pass / fail / expire</th><th>P/F ratio</th><th>Median days to pass</th><th>Median drawdown</th><th>DLL lockouts</th><th>Zero-contract rate</th><th></th></tr></thead><tbody id='v2-results'><tr><td colspan='12'>Loading…</td></tr></tbody></table></div>
+    </section>
+</section>
+{% endblock %}
+{% block page_scripts %}<script type='module' src='{{ url_for('static', filename='js/pages/research-v2-run.js') }}'></script>{% endblock %}

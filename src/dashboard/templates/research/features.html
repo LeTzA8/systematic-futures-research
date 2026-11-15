@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Feature Catalog · Backtest Research Dashboard{% endblock %}
+{% block head %}<link rel='stylesheet' href='{{ url_for('static', filename='css/research.css') }}'>{% endblock %}
+{% block content %}
+<section id='feature-dictionary' class='research-page'>
+    <nav class='candidate-breadcrumb' aria-label='Breadcrumb'><a href='{{ url_for('strategy_setups_page') }}'>Setups</a><span class='candidate-breadcrumb-sep' aria-hidden='true'>›</span><span aria-current='page'>Feature Catalog</span></nav>
+    <header class='research-hero'><div><p class='research-eyebrow'>Setups</p><h1>Feature Catalog</h1><p>Definitions, timing, allowed operators, sources and deployability come from the versioned Feature Catalog.</p></div></header>
+    <div id='feature-dictionary-state' class='research-status'>Loading Feature Catalog…</div>
+    <div id='feature-dictionary-table' class='research-table-wrap' hidden></div>
+</section>
+{% endblock %}
+{% block page_scripts %}<script type='module' src='{{ url_for('static', filename='js/pages/feature-dictionary.js') }}'></script>{% endblock %}

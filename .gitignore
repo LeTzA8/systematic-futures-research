@@ -1,0 +1,32 @@
+# Market data and local databases (never committed)
+/Databento Data/
+/data/
+*.dbn
+*.dbn.*
+*.parquet
+*.npz
+*.duckdb
+*.duckdb.wal
+*.shard
+
+# Local run output
+/artifacts/
+/runs/
+/output/
+/scratch/
+/.pytest_temp/
+/.pytest_tmp/
+*.log
+*.tmp
+
+# Python and environment
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/.venv/
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store

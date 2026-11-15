@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Setups · Backtest Research Dashboard{% endblock %}
+{% block head %}
+<link rel='stylesheet' href='{{ url_for('static', filename='css/research.css') }}'>
+<link rel='stylesheet' href='{{ url_for('static', filename='css/strategies.css') }}'>
+{% endblock %}
+{% block content %}
+<section id='setup-library' class='research-page'>
+    <header class='research-hero'>
+        <div>
+            <p class='research-eyebrow'>Setups</p>
+            <h1>Setups</h1>
+            <p>What market situations do I want to study? A Setup is an immutable list of point-in-time Conditions; its Setup Dataset is the historical Matches that satisfy every Condition. Browse the matches, then Simulate them under trading, execution, risk and account rules.</p>
+        </div>
+        <a class='btn btn-primary' href='#setup-create'>Create Setup</a>
+    </header>
+    <p class='research-note'>Every setup is matched within the <strong>Canonical Setups v1</strong> opportunity universe: the events in the canonical setup table. It cannot describe an event the table does not contain.</p>
+    <section class='research-panel'>
+        <h2>Saved setups</h2>
+        <p class='research-note setup-help'><strong>Matches</strong> are the opportunities that satisfy a Setup's Conditions, before any stateful trading or account rule.</p>
+        <div id='setup-library-state' class='research-status'>Loading saved setups…</div>
+        <div id='setup-library-list' class='setup-card-grid' hidden></div>
+    </section>
+    <section id='setup-create' class='research-panel' aria-labelledby='setup-create-title'>
+        <h2 id='setup-create-title'>Create Setup</h2>
+        <p class='research-note setup-help'>Choose Conditions from the Feature Catalog (<a href='{{ url_for('research_features_page') }}'>view the full Feature Catalog</a>). A saved Setup never changes: to edit one, <strong>Clone</strong> it, change the draft and save a new Setup.</p>
+        <div id='setup-builder'></div>
+    </section>
+</section>
+{% endblock %}
+{% block page_scripts %}<script type='module' src='{{ url_for('static', filename='js/pages/strategies/library.js') }}'></script>{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Research · Backtest Research Dashboard{% endblock %}
+{% block head %}<link rel='stylesheet' href='{{ url_for('static', filename='css/research.css') }}'>{% endblock %}
+{% block content %}
+<section class='research-page' data-research-v2-page='index'>
+    {% include 'research/_nav.html' %}
+    <header class='research-hero'>
+        <div>
+            <p class='research-eyebrow'>Research</p>
+            <h1>Research</h1>
+            <p>Which setup, risk and direction combinations are worth investigating? Search a fixed, human-readable setup vocabulary with a finite risk grid and Original / Reverse replay, then take any result into Simulate.</p>
+        </div>
+        <a class='btn btn-primary' href='{{ url_for('research_v2_new_page') }}'>New Research</a>
+    </header>
+    <section id='research-v2-active' class='research-panel' hidden></section>
+    <div id='research-v2-status' class='research-status' role='status' aria-live='polite'>Loading runs…</div>
+    <section class='research-panel'>
+        <div class='research-section-heading'><div><h2>Runs</h2><p>Each row is a frozen Setup + Risk + Direction search. Open a run to see its results.</p></div><span id='research-v2-count'>—</span></div>
+        <div class='research-table-wrap'><table><thead><tr><th>Run</th><th>Target</th><th>Risk policies</th><th>Directions</th><th>Setups</th><th>Frozen candidates</th><th>Discovery</th><th>Confirmation</th><th>Runtime</th></tr></thead><tbody id='research-v2-runs'><tr><td colspan='9'>Loading…</td></tr></tbody></table></div>
+    </section>
+    <p class='research-note'>Exploratory historical research only: a top-looking row is not a proven winner, alpha, or trading recommendation.</p>
+</section>
+{% endblock %}
+{% block page_scripts %}<script type='module' src='{{ url_for('static', filename='js/pages/research-v2-index.js') }}'></script>{% endblock %}

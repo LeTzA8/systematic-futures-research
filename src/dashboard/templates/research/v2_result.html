@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Research Result · Backtest Research Dashboard{% endblock %}
+{% block head %}<link rel='stylesheet' href='{{ url_for('static', filename='css/research.css') }}'>{% endblock %}
+{% block content %}
+<section class='research-page' data-research-v2-page='result' data-run-id='{{ run_id }}' data-result-id='{{ result_id }}'>
+    {% include 'research/_nav.html' %}
+    <nav class='candidate-breadcrumb' aria-label='Breadcrumb'><a href='{{ url_for('research_v2_page') }}'>Runs</a><span class='candidate-breadcrumb-sep' aria-hidden='true'>›</span><a href='{{ url_for('research_v2_run_page', run_id=run_id) }}'>Run</a><span class='candidate-breadcrumb-sep' aria-hidden='true'>›</span><span aria-current='page'>Result</span></nav>
+    <header class='research-hero'><div><p class='research-eyebrow'>Frozen research result</p><h1 id='v2-result-title'>Loading…</h1><p id='v2-result-subtitle'>SetupDefinition + RiskPolicy + Direction</p></div></header>
+    <div id='v2-result-status' class='research-status' role='status' aria-live='polite'>Loading result…</div>
+    <section class='research-panel'><h2>Risk Policy</h2><div id='v2-risk-policy'></div></section>
+    <section class='research-panel'><h2>Setup conditions</h2><div id='v2-conditions'></div></section>
+    <section class='research-panel'><h2>Discovery and confirmation</h2><div id='v2-period-metrics' class='research-metric-grid'></div></section>
+    <section class='research-panel'><h2>Continue in Simulate</h2><p class='research-note'>Simulate supplies account curves, the ending-balance histogram, DLL diagnostics and the path inspector. Discovery and confirmation open separately with this result’s frozen setup, risk, direction, rulebook, target, fees, penalty, DLL, one-trade/session, period and start-path settings, all shown on arrival.</p><div id='v2-actions' class='research-actions'></div></section>
+</section>
+{% endblock %}
+{% block page_scripts %}<script type='module' src='{{ url_for('static', filename='js/pages/research-v2-result.js') }}'></script>{% endblock %}

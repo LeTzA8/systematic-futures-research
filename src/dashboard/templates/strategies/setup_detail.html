@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Setup · Backtest Research Dashboard{% endblock %}
+{% block head %}
+<link rel='stylesheet' href='{{ url_for('static', filename='css/research.css') }}'>
+<link rel='stylesheet' href='{{ url_for('static', filename='css/candidate.css') }}'>
+<link rel='stylesheet' href='{{ url_for('static', filename='css/strategies.css') }}'>
+{% endblock %}
+{% block content %}
+<section id='setup-detail' class='research-page' data-setup-definition-id='{{ setup_definition_id }}'>
+    <nav class='candidate-breadcrumb' aria-label='Breadcrumb'>
+        <a href='{{ url_for('strategy_setups_page') }}'>Setups</a>
+        <span class='candidate-breadcrumb-sep' aria-hidden='true'>›</span>
+        <span aria-current='page'>Setup</span>
+    </nav>
+    <div id='setup-detail-state' class='research-status'>Loading setup…</div>
+    <div id='setup-detail-content' hidden>
+        <header class='research-panel setup-header'>
+            <div>
+                <p class='research-eyebrow'>Setup · immutable</p>
+                <h1><span id='setup-detail-name'></span> <span id='setup-detail-deployability' class='sb-deploy'></span></h1>
+                <p id='setup-detail-description' class='setup-description'></p>
+            </div>
+            <div class='setup-actions' role='group' aria-label='Setup actions'>
+                <button id='setup-action-browse' type='button' class='btn btn-secondary'>Browse Matches</button>
+                <button id='setup-action-clone' type='button' class='btn btn-secondary'>Clone Setup</button>
+                <a id='setup-action-simulate' class='btn btn-primary' href='#'>Simulate</a>
+                <a id='setup-source-link' class='btn btn-secondary' href='#' hidden>Source candidate</a>
+            </div>
+        </header>
+        <section class='research-panel'><div id='setup-detail-meta' class='research-context-grid'></div></section>
+        <section class='research-panel'>
+            <h2>Conditions</h2>
+            <p class='research-note setup-help'>All Conditions must hold (AND). Each is a fact known at decision time. Deployability is the most demanding condition; risk, execution and account choices never change it.</p>
+            <div id='setup-detail-predicates' class='research-table-wrap setup-conditions'></div>
+        </section>
+        <section id='setup-clone-panel' class='research-panel' hidden aria-labelledby='setup-clone-title'>
+            <h2 id='setup-clone-title'>Clone setup</h2>
+            <p class='research-note setup-help'>Edit the draft, then save it as a new immutable setup. The original is never changed.</p>
+            <div id='setup-clone-builder'></div>
+        </section>
+        <section id='setup-matches' class='research-panel' aria-labelledby='setup-matches-title'>
+            <div class='research-section-heading'>
+                <div>
+                    <h2 id='setup-matches-title'>Matches · <span id='setup-match-count'>—</span> opportunities</h2>
+                    <p>This Setup Dataset: the historical opportunities satisfying this setup's point-in-time Conditions. Open a match for its chart, features and stored replay. Stateful rules such as one trade per session are applied only when simulating (<strong>trades taken</strong>).</p>
+                </div>
+                <div class='setup-pager'>
+                    <button id='setup-matches-prev' type='button' class='btn btn-secondary btn-sm' disabled>Previous</button>
+                    <button id='setup-matches-next' type='button' class='btn btn-secondary btn-sm' disabled>Next</button>
+                </div>
+            </div>
+            <p id='setup-matches-status' class='research-note' role='status'></p>
+            <div id='setup-match-list' class='research-table-wrap'></div>
+        </section>
+    </div>
+</section>
+{% endblock %}
+{% block page_scripts %}<script type='module' src='{{ url_for('static', filename='js/pages/strategies/detail.js') }}'></script>{% endblock %}

@@ -1,0 +1,36 @@
+<section class='research-panel' id='exit-diagnostic-comparison' aria-labelledby='exit-diagnostic-heading'>
+    <details id='exit-diagnostic-panel'>
+        <summary><h2 id='exit-diagnostic-heading' style='display:inline'>Exit Policy Diagnostic</h2></summary>
+        <p>Separate target choice from management on the same frozen opportunities. Original, Reverse and paired Random share account rules, starts, fees and execution.</p>
+        <p class='research-note'>This deployment was selected using historical optimization. Comparisons are conditional on the chosen configuration and do not correct for the earlier search process. Confirmation has already been examined. Overlapping starts share history; trial distributions describe Monte Carlo variability, not future confidence intervals.</p>
+        <p id='exit-diagnostic-mapping'></p>
+        <div class='research-table-wrap'><table class='data-table'><thead><tr><th>Policy</th><th>Target</th><th>Management</th></tr></thead><tbody>
+            <tr><td>A — Fixed 2R</td><td>2R</td><td>None</td></tr>
+            <tr><td>B — Fixed 3R</td><td>3R</td><td>None</td></tr>
+            <tr><td>C — Managed 3R</td><td>3R</td><td>Stored BE at +2.25R + previous-bar trail at +2.25R</td></tr>
+        </tbody></table></div>
+        <p>B − A isolates target choice; C − B isolates management; C − A shows the combined change. No parameters are optimized. Requires a compatible stored managed 3R source.</p>
+        <details><summary>Inspect exact frozen source configuration</summary><pre id='exit-diagnostic-source' style='white-space:pre-wrap;overflow-wrap:anywhere'></pre></details>
+        <form id='exit-diagnostic-form' class='baseline-controls'>
+            <label>Random trials <select id='exit-diagnostic-trials'><option value='10'>10 — development smoke</option><option value='100'>100 — exploratory</option><option value='1000' selected>1,000 — preferred analysis</option><option value='custom'>Custom</option></select></label>
+            <label id='exit-diagnostic-custom-label' hidden>Custom trials <input id='exit-diagnostic-custom' type='number' min='1' max='2000' value='1000'></label>
+            <label>Seed <input id='exit-diagnostic-seed' type='number' min='0' max='9007199254740991' value='20261009'></label>
+            <button id='exit-diagnostic-start' type='submit' class='btn btn-primary' disabled>Start diagnostic</button>
+            <button id='exit-diagnostic-cancel' type='button' class='btn btn-secondary' disabled>Cancel</button>
+        </form>
+        <p>Both periods and full chronological account simulation are fixed. Results are retained only in this process, replaced by the next study and lost on restart. Export a completed report to retain it. Real-data runs and validation belong on Windows.</p>
+        <p id='exit-diagnostic-status' role='status' aria-live='polite'>Open this section to load its frozen source.</p>
+        <progress id='exit-diagnostic-progress' max='100' value='0' style='width:100%'></progress>
+        <div id='exit-diagnostic-results' hidden>
+            <label>Period <select id='exit-diagnostic-period'><option value='discovery'>Discovery</option><option value='confirmation'>Confirmation — previously examined</option></select></label>
+            <a id='exit-diagnostic-export' class='btn btn-secondary' href='#'>Export full JSON</a>
+            <p id='exit-diagnostic-result-note'></p>
+            <div class='research-table-wrap'><table class='data-table'><thead><tr><th>Exit / direction</th><th>Pass %</th><th>Fail %</th><th>Expiry %</th><th>Actual counts / starts</th><th>Mean ending P&amp;L</th><th>Trades taken</th><th>Median ending P&amp;L</th><th>Median realized drawdown</th></tr></thead><tbody id='exit-diagnostic-table'></tbody></table></div>
+            <div id='exit-diagnostic-charts' class='baseline-charts'></div>
+            <div id='exit-diagnostic-comparisons'></div>
+            <details><summary>Parity, coverage, ambiguity and statistical conventions</summary><pre id='exit-diagnostic-audit' style='white-space:pre-wrap;overflow-wrap:anywhere'></pre></details>
+        </div>
+        {% include 'automation/_sensitivity.html' %}
+        {% include 'automation/_next_bar_be.html' %}
+    </details>
+</section>

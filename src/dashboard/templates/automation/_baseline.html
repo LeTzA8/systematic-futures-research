@@ -1,0 +1,33 @@
+<section class='research-panel' id='baseline-comparison' aria-labelledby='baseline-heading'>
+    <details id='baseline-panel'>
+        <summary><h2 id='baseline-heading' style='display:inline'>Baseline Comparison</h2></summary>
+        <p>Same-opportunity random-direction baseline. Compare canonical direction, its reversal and fair Buy/Sell decisions under identical frozen account rules.</p>
+        <p class='research-note'>This deployment was selected using historical optimization. Comparisons are conditional on the chosen configuration and do not correct for the earlier search process. Confirmation has already been examined. Overlapping starts share history; trial distributions describe Monte Carlo variability, not future confidence intervals.</p>
+        <p id='baseline-mapping'></p>
+        <div class='table-responsive'><table class='data-table'><thead><tr><th>Cells</th><th>Direction</th><th>Exit policies</th></tr></thead><tbody>
+            <tr><td>A / B</td><td>Original direction</td><td>Selected Automation / Fixed 2R</td></tr>
+            <tr><td>C / D</td><td>Reverse direction</td><td>Selected Automation / Fixed 2R</td></tr>
+            <tr><td>E / F</td><td>Random 50/50, paired directions</td><td>Selected Automation / Fixed 2R</td></tr>
+        </tbody></table></div>
+        <details><summary>Inspect exact frozen source configuration</summary><pre id='baseline-source' style='white-space:pre-wrap;overflow-wrap:anywhere'></pre></details>
+        <form id='baseline-form' class='baseline-controls'>
+            <label>Random trials <select id='baseline-trials'><option value='10'>10 — development smoke</option><option value='100'>100 — exploratory</option><option value='1000' selected>1,000 — preferred analysis</option><option value='custom'>Custom</option></select></label>
+            <label id='baseline-custom-label' hidden>Custom trials <input id='baseline-custom' type='number' min='1' max='2000' value='1000'></label>
+            <label>Seed <input id='baseline-seed' type='number' min='0' max='9007199254740991' value='20261009'></label>
+            <button id='baseline-start' type='submit' class='btn btn-primary' disabled>Start baseline</button>
+            <button id='baseline-cancel' type='button' class='btn btn-secondary' disabled>Cancel</button>
+        </form>
+        <p>Both periods and full chronological account simulation are fixed. Results are retained only in this process, replaced by the next study and lost on restart. Export a completed report to retain it. Real-data runs and validation belong on Windows.</p>
+        <p id='baseline-status' role='status' aria-live='polite'>Open this section to load its frozen source.</p>
+        <progress id='baseline-progress' max='100' value='0' style='width:100%'></progress>
+        <div id='baseline-results' hidden>
+            <label>Period <select id='baseline-period'><option value='discovery'>Discovery</option><option value='confirmation'>Confirmation — previously examined</option></select></label>
+            <a id='baseline-export' class='btn btn-secondary' href='#'>Export full JSON</a>
+            <p id='baseline-result-note'></p>
+            <div class='table-responsive'><table class='data-table'><thead><tr><th>Exit / direction</th><th>Pass %</th><th>Fail %</th><th>Expiry %</th><th>Actual counts / starts</th><th>Mean ending P&amp;L</th><th>Trades taken</th></tr></thead><tbody id='baseline-table'></tbody></table></div>
+            <div id='baseline-charts' class='baseline-charts'></div>
+            <div id='baseline-comparisons'></div>
+            <details><summary>Parity, coverage, ambiguity and statistical conventions</summary><pre id='baseline-audit' style='white-space:pre-wrap;overflow-wrap:anywhere'></pre></details>
+        </div>
+    </details>
+</section>

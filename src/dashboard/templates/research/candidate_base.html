@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block title %}Candidate {{ candidate_id }} · {{ active_tab.label }} · Backtest Research Dashboard{% endblock %}
+{% block head %}
+<link rel='stylesheet' href='{{ url_for('static', filename='css/research.css') }}'>
+<link rel='stylesheet' href='{{ url_for('static', filename='css/candidate.css') }}'>
+{% block tab_head %}{% endblock %}
+{% endblock %}
+{% block content %}
+<section class='research-page candidate-page' data-candidate-page data-run-id='{{ run_id }}' data-candidate-id='{{ candidate_id }}' data-tab='{{ active_tab.key }}' data-tab-label='{{ active_tab.label }}' data-lens-direction='{{ 'supported' if active_tab.direction else 'unsupported' }}' data-lens-break-even='{{ 'supported' if active_tab.break_even else 'unsupported' }}'>
+    {% include 'research/_legacy_nav.html' %}
+    <nav class='candidate-breadcrumb' aria-label='Breadcrumb'>
+        <a href='{{ url_for('research_legacy_runs_page') }}'>Research</a>
+        <span class='candidate-breadcrumb-sep' aria-hidden='true'>›</span>
+        <a id='candidate-breadcrumb-run' class='candidate-mono' href='{{ url_for('research_run_page', run_id=run_id) }}'>{{ run_id }}</a>
+        <span class='candidate-breadcrumb-sep' aria-hidden='true'>›</span>
+        <a class='candidate-mono' href='{{ tab_urls['summary'] }}' data-candidate-tab-link='summary'>Candidate {{ candidate_id }}</a>
+        <span class='candidate-breadcrumb-sep' aria-hidden='true'>›</span>
+        <span aria-current='page'>{{ active_tab.label }}</span>
+    </nav>
+
+    <header id='candidate-header' class='research-panel candidate-header'>
+        <div class='candidate-identity'>
+            <div>
+                <p class='research-eyebrow'>Frozen research candidate</p>
+                <h1>Candidate <span class='candidate-mono'>{{ candidate_id }}</span></h1>
+                <div id='candidate-rule' class='candidate-rule'>Loading frozen rule…</div>
+                <div id='candidate-identity-meta' class='candidate-identity-meta'></div>
+            </div>
+            <div id='candidate-identity-badges' class='candidate-lens-summary'></div>
+        </div>
+        <div id='candidate-setup-actions' class='candidate-setup-actions' aria-label='Candidate as a setup' hidden>
+            <div class='candidate-setup-text'>
+                <span class='candidate-setup-kicker'>Setup</span>
+                <span id='candidate-setup-status'></span>
+            </div>
+            <label id='candidate-setup-name-wrap' class='candidate-setup-name'>Name
+                <input id='candidate-setup-name' type='text' maxlength='160' class='form-input'>
+            </label>
+            <div class='candidate-setup-buttons'>
+                <button id='candidate-save-setup' type='button' class='btn btn-secondary btn-sm'>Save as Setup</button>
+                <a id='candidate-open-setup' class='btn btn-secondary btn-sm' href='#'>Open as Setup</a>
+                <a id='candidate-simulate' class='btn btn-primary btn-sm' href='#'>Simulate</a>
+            </div>
+            <p id='candidate-setup-note' class='candidate-setup-note' role='status'></p>
+        </div>
+        <div id='candidate-context-state' hidden></div>
+        <div class='candidate-header-grid'>
+            <section aria-label='Run context'>
+                <h2>Run context</h2>
+                <div id='candidate-run-context' class='research-context-grid'></div>
+            </section>
+            <section aria-label='Selection provenance'>
+                <h2>Selection provenance</h2>
+                <div id='candidate-provenance' class='candidate-provenance'></div>
+                <p class='candidate-provenance-note'>Pareto status and selection reasons describe the original-direction discovery selection made at search time. The Reverse and break-even lenses re-evaluate outcomes of the same frozen setups; they never re-select the candidate.</p>
+            </section>
+        </div>
+    </header>
+
+    <section class='candidate-lens-bar' aria-label='Candidate lens'>
+        <div>
+            <span>Direction</span>
+            <div id='candidate-direction' class='research-segments' role='group' aria-label='Direction lens'>
+                <button type='button' data-direction='original'>Original</button>
+                <button type='button' data-direction='reverse'>Reverse</button>
+            </div>
+        </div>
+        <label>Management
+            <select id='candidate-break-even' class='form-select' aria-describedby='candidate-lens-warning'><option value='off'>Off</option></select>
+        </label>
+        <div id='candidate-lens-summary' class='candidate-lens-summary'></div>
+        <p id='candidate-lens-warning' class='candidate-lens-warning' role='alert' hidden></p>
+    </section>
+
+    <div id='candidate-managed-state' hidden></div>
+
+    <section aria-label='Candidate headline metrics'>
+        <div id='candidate-headline-caption' class='candidate-headline-caption'>Headline metrics</div>
+        <div id='candidate-headline' class='candidate-headline' aria-live='polite'>
+            <div class='research-metric'><span>Discovery Exp</span><strong id='candidate-headline-discovery-exp'>…</strong></div>
+            <div class='research-metric'><span>Confirmation Exp</span><strong id='candidate-headline-confirmation-exp'>…</strong></div>
+            <div class='research-metric'><span>Δ Exp (conf − disc)</span><strong id='candidate-headline-delta-exp'>…</strong></div>
+            <div class='research-metric'><span>Discovery N</span><strong id='candidate-headline-discovery-n'>…</strong></div>
+            <div class='research-metric'><span>Confirmation N</span><strong id='candidate-headline-confirmation-n'>…</strong></div>
+        </div>
+    </section>
+
+    <nav class='candidate-tabs' aria-label='Candidate workspace'>
+        {% for tab in candidate_tabs %}
+        <a href='{{ tab_urls[tab.key] }}' data-candidate-tab-link='{{ tab.key }}'{% if tab.key == active_tab.key %} aria-current='page'{% endif %}>{{ tab.label }}</a>
+        {% endfor %}
+    </nav>
+
+    <div id='candidate-lens-notice' class='candidate-notice' role='note' hidden></div>
+
+    {% block tab_content %}{% endblock %}
+</section>
+{% endblock %}
+{% block page_scripts %}{% block tab_script %}{% endblock %}{% endblock %}

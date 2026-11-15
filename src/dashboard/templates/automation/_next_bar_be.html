@@ -1,0 +1,41 @@
+<section class='research-panel' id='next-bar-be-section' aria-labelledby='next-bar-be-heading'>
+    <details id='next-bar-be-panel'>
+        <summary><h3 id='next-bar-be-heading' style='display:inline'>S3 — Documented next-bar BE</h3></summary>
+        <p>BE threshold remains +2.25R, reached anywhere within the completed candle. The stop at entry becomes live on the next bar. An arming bar cannot retroactively protect the trade. Existing S0 stop/target ambiguity and all other exit rules remain unchanged.</p>
+        <p class='research-note'>Separate next-bar-be-v1 study: S0 Managed 3R, S3 Managed 3R and unchanged Fixed 3R control. Fixed 2R is retained as a shared reference. Original, Reverse and paired Random use the same opportunities and exact starts.</p>
+        <div class='research-table-wrap'><table class='data-table'><thead><tr><th>Scenario</th><th class='sensitivity-prose'>Reading of an ambiguous bar</th></tr></thead><tbody id='next-bar-be-scenarios'></tbody></table></div>
+        <p>Only BE arming-bar precedence changes. Fixed controls are evaluated once and shared. S0 and S3 managed accounts are recomputed chronologically using their own immutable outcome books; later sizing, eligibility, settlement and survival can change. NO_EXIT remains unchanged.</p>
+        <p id='next-bar-be-mapping'></p>
+        <details><summary>Inspect exact frozen source configuration</summary><pre id='next-bar-be-source' style='white-space:pre-wrap;overflow-wrap:anywhere'></pre></details>
+        <form id='next-bar-be-form' class='baseline-controls'>
+            <label>Random trials <select id='next-bar-be-trials'><option value='10' selected>10 — development smoke</option><option value='100'>100 — exploratory</option><option value='1000'>1,000 — preferred analysis</option><option value='custom'>Custom</option></select></label>
+            <label id='next-bar-be-custom-label' hidden>Custom trials <input id='next-bar-be-custom' type='number' min='1' max='2000' value='1000'></label>
+            <label>Seed <input id='next-bar-be-seed' type='number' min='0' max='9007199254740991' value='20261009'></label>
+            <button id='next-bar-be-start' type='submit' class='btn btn-primary' disabled>Start S3 study</button>
+            <button id='next-bar-be-cancel' type='button' class='btn btn-secondary' disabled>Cancel</button>
+        </form>
+        <p id='next-bar-be-workload' role='note'></p>
+        <p>Each managed scenario recomputes accounts with the shared chronological simulator. Unchanged fixed controls are shared within this study only. Results are retained only in this process, replaced by the next study and lost on restart. Export a completed report to retain it. Real-data runs and validation belong on Windows; start with 10, then 100 trials.</p>
+        <p id='next-bar-be-status' role='status' aria-live='polite'>Open this section to load its frozen source.</p>
+        <progress id='next-bar-be-progress' max='100' value='0' style='width:100%'></progress>
+        <div id='next-bar-be-results' hidden>
+            <label>Period <select id='next-bar-be-period'><option value='discovery'>Discovery</option><option value='confirmation'>Confirmation — previously examined</option></select></label>
+            <a id='next-bar-be-export' class='btn btn-secondary' href='#'>Export full JSON</a>
+            <p id='next-bar-be-result-note'></p>
+            <h4>Management effect by scenario: Managed 3R − Fixed 3R (pass-rate percentage points)</h4>
+            <div class='research-table-wrap'><table class='data-table'><thead><tr><th rowspan='2'>Scenario</th><th colspan='3'>Original</th><th colspan='3'>Reverse</th><th colspan='2'>Paired Random</th></tr><tr><th>Fixed 3R %</th><th>Managed 3R %</th><th>Δ pp</th><th>Fixed 3R %</th><th>Managed 3R %</th><th>Δ pp</th><th>Median Δ [P5, P95] pp</th><th>Trials Δ &lt; 0</th></tr></thead><tbody id='next-bar-be-management'></tbody></table></div>
+            <ul id='next-bar-be-robustness'></ul>
+            <h4>S3 Managed 3R − S0 Managed 3R: pass-rate change and the accounts behind it</h4>
+            <div class='research-table-wrap'><table class='data-table'><thead><tr><th>Scenario / policy</th><th>Original Δ pp</th><th>Original accounts affected · status changed · resolution-only · propagated</th><th>Reverse Δ pp</th><th>Reverse accounts affected · status changed</th><th>Random paired median Δ [P5, P95] pp</th><th>Random accounts affected</th></tr></thead><tbody id='next-bar-be-effects'></tbody></table></div>
+            <h4>Unresolved-outcome exposure (deterministic arms: accounts whose taken trades include the outcome)</h4>
+            <div class='research-table-wrap'><table class='data-table'><thead><tr><th>Scenario / policy / direction</th><th>Accounts</th><th>With AMBIGUOUS</th><th>With NO_EXIT</th><th>With either</th><th>Passing with either</th></tr></thead><tbody id='next-bar-be-exposure'></tbody></table></div>
+            <h4>How the resolver met the ambiguous bars (eligible events, moderate-penalty layer)</h4>
+            <div class='research-table-wrap'><table class='data-table'><thead><tr><th>Policy / direction</th><th>S0 AMBIGUOUS</th><th>S0 NO_EXIT</th><th>Bars met by S3</th><th>Explicit BE timing</th><th>Canonical paths unused</th><th>Live stop/target ambiguous</th></tr></thead><tbody id='next-bar-be-bars'></tbody></table></div>
+            <p class='research-note'>S3 represents the documented next-bar execution policy. It does not establish the true live sequence, provide optimistic or pessimistic bounds, or isolate BE from trailing. Results remain conditional on OHLC, fills, account rules and historical data. Unresolved stop/target collisions remain ambiguous even at gap opens.</p>
+            <h4>Account P&amp;L and drawdown</h4>
+            <div class='research-table-wrap'><table class='data-table'><thead><tr><th>Scenario</th><th>Policy</th><th>Direction</th><th>Mean ending P&amp;L ($)</th><th>Median drawdown ($)</th></tr></thead><tbody id='next-bar-be-economics'></tbody></table></div>
+            <div id='next-bar-be-charts' class='baseline-charts'></div>
+            <details><summary>Parity, quality, NO_EXIT audit, notices and statistical conventions</summary><pre id='next-bar-be-audit' style='white-space:pre-wrap;overflow-wrap:anywhere'></pre></details>
+        </div>
+    </details>
+</section>

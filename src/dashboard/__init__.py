@@ -1,0 +1,1 @@
+"""Setup Inspector Dashboard package."""

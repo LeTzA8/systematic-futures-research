@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block title %}Automation Result {{ result_id }} · Backtest Research Dashboard{% endblock %}
+{% block head %}
+<link rel='stylesheet' href='{{ url_for('static', filename='css/research.css') }}'>
+<link rel='stylesheet' href='{{ url_for('static', filename='css/candidate.css') }}'>
+<link rel='stylesheet' href='{{ url_for('static', filename='css/strategies.css') }}'>
+<link rel='stylesheet' href='{{ url_for('static', filename='css/automation.css') }}'>
+{% endblock %}
+{% block content %}
+<section class='research-page' data-automation-page='result' data-run-id='{{ run_id }}' data-result-id='{{ result_id }}'>
+    {% set active_subpage = 'runs' %}
+    {% include 'automation/_nav.html' %}
+    <nav class='candidate-breadcrumb' aria-label='Breadcrumb'>
+        <a href='{{ url_for('automation_runs_page') }}'>Runs</a>
+        <span class='candidate-breadcrumb-sep' aria-hidden='true'>›</span>
+        <a href='{{ url_for('automation_run_page', run_id=run_id) }}'>Run {{ run_id }}</a>
+        <span class='candidate-breadcrumb-sep' aria-hidden='true'>›</span>
+        <span aria-current='page'>Result {{ result_id }}</span>
+    </nav>
+
+    <header class='research-hero'>
+        <div>
+            <p class='research-eyebrow'>Frozen deployment result</p>
+            <h1 id='auto-res-title'>Loading result…</h1>
+            <p id='auto-res-sub'>—</p>
+            <div id='auto-res-backlinks' class='auto-backlinks'>
+                <a id='auto-back-candidate' class='btn btn-secondary btn-sm' href='#' hidden>Back to Research Candidate</a>
+                <a id='auto-back-research-run' class='btn btn-secondary btn-sm' href='#' hidden>Back to Research Run</a>
+                <a id='auto-back-run' class='btn btn-secondary btn-sm' href='{{ url_for('automation_run_page', run_id=run_id) }}'>Back to Automation Run</a>
+            </div>
+        </div>
+        <div>
+            <button id='auto-res-load-sim-btn' class='btn btn-primary' type='button'>Load in Simulate</button>
+            <p id='auto-res-load-sim-msg' class='form-error-msg' role='alert' hidden></p>
+        </div>
+    </header>
+
+    <div id='auto-res-legacy' class='auto-legacy-banner' role='note' hidden>This result is from a run created when Automation also searched Direction and Risk Policy for one Setup. It is shown exactly as stored.</div>
+
+    <div class='auto-result-grid'>
+        <section class='research-panel' id='auto-res-candidate-panel'>
+            <div class='research-section-heading'><div><h2>Source Research candidate</h2><p>Fixed: never varied inside this sweep.</p></div></div>
+            <dl id='auto-res-candidate' class='candidate-summary-list'></dl>
+        </section>
+        <section class='research-panel'>
+            <div class='research-section-heading'><div><h2>Deployment configuration</h2><p>How this candidate is managed and which account rules apply.</p></div></div>
+            <dl id='auto-res-deployment' class='candidate-summary-list'></dl>
+        </section>
+        <section class='research-panel'>
+            <div class='research-section-heading'><div><h2>Fixed rulebook and execution</h2><p>The same for every configuration of the run.</p></div></div>
+            <dl id='auto-res-fixed' class='candidate-summary-list'></dl>
+        </section>
+        <section class='research-panel' id='auto-res-mix-panel'>
+            <div class='research-section-heading'><div><h2>How the trades ended</h2><p>Over every matched trade of this deployment's replay.</p></div></div>
+            <dl id='auto-res-mix' class='candidate-summary-list'></dl>
+            <p class='auto-mix-note'>Ambiguous trades are those the one-minute bars cannot order (for example a stop and a target inside one candle); the account books them flat, minus fees. Nothing is inferred inside a candle.</p>
+        </section>
+    </div>
+
+    {% include 'automation/_baseline.html' %}
+    {% include 'automation/_exit_diagnostic.html' %}
+
+    <!-- Period Selection Switch: Discovery vs Confirmation -->
+    <section class='research-panel'>
+        <div class='research-section-heading'>
+            <div>
+                <h2>Evaluation period</h2>
+                <p>Switch between the Discovery period the configuration was ranked on and the Confirmation period measured under the frozen configuration.</p>
+            </div>
+            <div class='btn-group' role='group' aria-label='Period selector'>
+                <button type='button' id='btn-period-discovery' class='btn btn-primary active'>Discovery</button>
+                <button type='button' id='btn-period-confirmation' class='btn btn-secondary'>Confirmation</button>
+            </div>
+        </div>
+        <div id='auto-res-period-info' class='research-note'>Evaluating Discovery period…</div>
+    </section>
+
+    <!-- Reconstructed Prop path visualization and distribution (the existing shared view) -->
+    <div id='auto-res-sim-loading' class='research-status' role='status' aria-live='polite'>Reconstructing simulation paths…</div>
+    <div id='auto-res-sim-container' hidden>
+        {% include 'shared/_prop_results.html' %}
+    </div>
+</section>
+{% endblock %}
+{% block page_scripts %}
+<script type='module' src='{{ url_for('static', filename='js/pages/automation/result.js') }}'></script>
+<script type='module' src='{{ url_for('static', filename='js/pages/automation/baseline.js') }}'></script>
+<script type='module' src='{{ url_for('static', filename='js/pages/automation/sensitivity.js') }}'></script>
+{% endblock %}

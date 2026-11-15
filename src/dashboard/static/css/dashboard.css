@@ -1,0 +1,465 @@
+/* Setup Inspector - TradingView-style dark aesthetic */
+
+:root {
+    --bg-primary: #0b0f19;
+    --bg-surface: #131a29;
+    --bg-surface-elevated: #1a2336;
+    --border-color: #1e293b;
+    --border-color-subtle: #172033;
+    
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    --color-green: #10b981;
+    --color-green-bg: #064e3b;
+    --color-green-text: #34d399;
+
+    --color-red: #ef4444;
+    --color-red-bg: #7f1d1d;
+    --color-red-text: #f87171;
+
+    --color-rose: #f43f5e;
+    --color-cyan: #38bdf8;
+    --color-amber: #f59e0b;
+    --color-purple: #a855f7;
+
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.4;
+    overflow-x: hidden;
+}
+
+/* --- Top Navigation Bar --- */
+
+.session-date {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+}
+
+/* --- Buttons & Inputs --- */
+.btn {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-surface-elevated);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+}
+
+.btn:hover {
+    background-color: #26334d;
+    border-color: #334155;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-primary {
+    background-color: #2563eb;
+    border-color: #3b82f6;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+    border-color: #60a5fa;
+}
+
+.form-select, .form-input {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background-color: #0a0e17;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    outline: none;
+}
+
+.form-select:focus, .form-input:focus {
+    border-color: #38bdf8;
+}
+
+.form-select-sm {
+    padding: 2px 6px;
+    font-size: 11px;
+}
+
+/* --- Status & Notice Banner --- */
+.status-banner {
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-banner.info {
+    background-color: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #7dd3fc;
+}
+
+.status-banner.warning {
+    background-color: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: #fcd34d;
+}
+
+/* --- Charts Container --- */
+
+.chart-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    min-width: 0;
+}
+
+.chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 12px;
+    background-color: #0f1624;
+    border-bottom: 1px solid var(--border-color);
+}
+.chart-title {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: #e2e8f0;
+}
+/* --- Manual Review Panel --- */
+
+.review-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.review-badge.unreviewed {
+    background-color: #1e293b;
+    color: #94a3b8;
+}
+
+.review-badge.correct {
+    background-color: var(--color-green-bg);
+    color: var(--color-green-text);
+}
+
+.review-badge.incorrect {
+    background-color: var(--color-red-bg);
+    color: var(--color-red-text);
+}
+
+.review-badge.unsure {
+    background-color: #854d0e;
+    color: #fde047;
+}
+
+/* --- Fixed-R Execution & Analysis Panel Styles --- */
+
+.badge-neutral {
+    background-color: var(--bg-surface-elevated);
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+}
+
+/* --- Results Explorer: filter builder --- */
+
+.filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #1e3a8a;
+    color: #bfdbfe;
+    border: 1px solid #3b82f6;
+    border-radius: 999px;
+    padding: 2px 6px 2px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    white-space: nowrap;
+}
+
+/* Numeric research dimensions */
+
+.filter-error {
+    font-size: 11px;
+    color: var(--color-red-text);
+}
+
+/* --- Population header --- */
+
+#pop-filter-id {
+    color: var(--color-cyan);
+}
+
+/* Shared action and metric states used by the modern Research workspaces. */
+.btn-danger {
+    background-color: #991b1b;
+    color: #fecaca;
+    border: 1px solid #ef4444;
+}
+
+.btn-danger:hover {
+    background-color: #b91c1c;
+}
+
+.combo-pos {
+    color: var(--color-green-text);
+}
+
+.combo-neg {
+    color: var(--color-red-text);
+}
+
+.combo-ci {
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Temporal Stability & Robustness Styles
+   ========================================================================== */
+
+.stability-warning-banner {
+    background: rgba(234, 179, 8, 0.12);
+    border: 1px solid rgba(234, 179, 8, 0.35);
+    color: #fef08a;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.stability-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.flag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--font-sans);
+}.flag-badge-ok {
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    color: #86efac;
+}.flag-badge-low {
+    background: rgba(234, 179, 8, 0.15);
+    border: 1px solid rgba(234, 179, 8, 0.4);
+    color: #fde047;
+}.flag-badge-very-low {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+}
+
+.flag-badge-neutral {
+    background: rgba(148, 163, 184, 0.15);
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    color: #cbd5e1;
+}
+
+.stability-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+}
+
+.stability-card {
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-color-subtle);
+    border-radius: 6px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.stability-card-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stability-card-main {
+    font-size: 22px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+}
+
+.stability-card-sub {
+    font-size: 11px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+.stability-chart-container {
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-color-subtle);
+    border-radius: 6px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stability-chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.stability-legend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 11px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.legend-cand { background: #38bdf8; }
+.legend-parent { background: #f59e0b; }
+.legend-baseline { background: #94a3b8; }
+
+.stability-tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--border-color-subtle);
+    padding-bottom: 4px;
+}
+
+.stability-tab-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.stability-tab-btn:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.stability-tab-btn.active {
+    background: var(--bg-surface-elevated);
+    color: var(--color-cyan);
+    border-color: var(--border-color);
+}
+
+.stability-table-wrap {
+    max-height: 380px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color-subtle);
+    border-radius: 4px;
+}
+
+.stability-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 11px;
+}
+
+.stability-table th, .stability-table td {
+    padding: 4px 8px;
+    text-align: right;
+    border-bottom: 1px solid var(--border-color-subtle);
+    white-space: nowrap;
+}
+
+.stability-table th {
+    position: sticky;
+    top: 0;
+    background: var(--bg-surface-elevated);
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    z-index: 2;
+}
+
+.stability-table th:first-child, .stability-table td:first-child {
+    text-align: left;
+}
+
+.period-badge {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.period-discovery {
+    background: rgba(59, 130, 246, 0.2);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.4);
+}
+
+.period-confirmation {
+    background: rgba(234, 179, 8, 0.2);
+    color: #fde047;
+    border: 1px solid rgba(234, 179, 8, 0.4);
+}

@@ -1,0 +1,55 @@
+{# Execution analysis results shared by /execution and the Candidate Workspace Execution tab. #}
+<section id='exec-candidate-card' class='execution-panel execution-candidate-card' hidden>
+    <div class='execution-card-heading'>
+        <div><strong id='exec-cand-id-badge'>Candidate —</strong><p id='exec-cand-rule-text'>—</p></div>
+        <div><span id='exec-cand-period-badge'>—</span><span id='exec-cand-target-badge'>—</span></div>
+    </div>
+    <div class='execution-mini-grid'>
+        <div><span>Matched</span><strong id='exec-cand-matched'>—</strong></div>
+        <div><span>Tradeable</span><strong id='exec-cand-tradeable'>—</strong></div>
+        <div><span>Tradeability</span><strong id='exec-cand-tradeability-rate'>—</strong></div>
+        <div><span>Gross Exp</span><strong id='exec-cand-gross-exp'>—</strong></div>
+        <div><span>Fees Only</span><strong id='exec-cand-fees-exp'>—</strong></div>
+        <div><span>1t Net Exp</span><strong id='exec-cand-1t-exp'>—</strong></div>
+        <div><span>2t Net Exp</span><strong id='exec-cand-2t-exp'>—</strong></div>
+        <div><span>4t Net Exp</span><strong id='exec-cand-4t-exp'>—</strong></div>
+        <div><span>8t Net Exp</span><strong id='exec-cand-8t-exp'>—</strong></div>
+        <div><span>Avg Stop</span><strong id='exec-cand-avg-stop'>—</strong></div>
+        <div><span>Avg Contracts</span><strong id='exec-cand-avg-contracts'>—</strong></div>
+        <div><span>Shift @2t</span><strong id='exec-cand-shift-2t'>—</strong></div>
+    </div>
+</section>
+
+<section id='exec-summary-cards' class='execution-kpis' aria-label='Execution summary'>
+    <article><span>Tradeability Rate</span><strong id='exec-kpi-tradeability'>—</strong></article>
+    <article><span>Gross WR → Net WR</span><strong id='exec-kpi-wr'>—</strong></article>
+    <article><span>Gross Exp → Net Exp</span><strong id='exec-kpi-expectancy'>—</strong></article>
+    <article><span>Execution Drag (R)</span><strong id='exec-kpi-drag-r'>—</strong></article>
+    <article><span>Execution Drag (USD)</span><strong id='exec-kpi-drag-usd'>—</strong></article>
+    <article><span>Net P&amp;L (USD)</span><strong id='exec-kpi-net-pnl'>—</strong></article>
+</section>
+
+<section class='execution-panel'>
+    <h2>Population Detail</h2>
+    <div id='exec-detail-metrics' class='execution-mini-grid'>
+        <div><span>Eligible</span><strong data-metric='eligible_setups'>—</strong></div>
+        <div><span>Tradeable</span><strong data-metric='tradeable_setups'>—</strong></div>
+        <div><span>Untradeable</span><strong data-metric='untradeable_setups'>—</strong></div>
+        <div><span>Gross Decided</span><strong data-metric='gross_decided_trades'>—</strong></div>
+        <div><span>Net Decided</span><strong data-metric='slipped_decided_trades'>—</strong></div>
+        <div><span>Gross Total R</span><strong data-metric='gross_total_r'>—</strong></div>
+        <div><span>Net Total R</span><strong data-metric='net_total_r'>—</strong></div>
+        <div><span>Outcome Changes</span><strong data-metric='outcome_changed_count'>—</strong></div>
+        <div><span>Zero Contracts</span><strong data-metric='zero_contract_setups'>—</strong></div>
+        <div><span>Invalid</span><strong data-metric='invalid_setups'>—</strong></div>
+        <div><span>Gross P&amp;L</span><strong data-metric='gross_pnl_usd'>—</strong></div>
+        <div><span>Avg Planned Risk</span><strong data-metric='avg_planned_risk_usd'>—</strong></div>
+    </div>
+</section>
+
+<section class='execution-panel'>
+    <h2>Scenario Comparison</h2>
+    <div class='execution-table-wrap'><table id='exec-scenarios-table'><thead><tr>
+        <th>Scenario</th><th>Penalty</th><th>Fees</th><th>Tradeable</th><th>Decided</th><th>Win Rate</th><th>Expectancy</th><th>Fee Drag</th><th>Execution Drag</th><th>Total Drag</th><th>Net Total R</th><th>Net P&amp;L</th><th>Outcome Shift</th>
+    </tr></thead><tbody id='exec-scenarios-tbody'><tr><td colspan='13'>Run an analysis to load scenarios.</td></tr></tbody></table></div>
+</section>

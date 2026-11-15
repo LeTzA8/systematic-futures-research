@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Execution Cost Analysis · Backtest Research Dashboard{% endblock %}
+
+{% block head %}
+<link rel='stylesheet' href='{{ url_for('static', filename='css/execution.css') }}'>
+{% endblock %}
+
+{% block content %}
+<section class='execution-page' id='execution-cost-section'>
+    <header class='execution-hero'>
+        <div>
+            <p class='execution-eyebrow'>Replay economics</p>
+            <h1>Execution Cost Analysis</h1>
+            <p>Measure position sizing, fees, and adverse execution against the canonical replay population or a frozen research candidate.</p>
+        </div>
+    </header>
+
+    <div id='execution-status' class='execution-status' role='status' aria-live='polite'>Choose a scope and analyze execution costs.</div>
+
+    <section class='execution-panel execution-controls' aria-label='Analysis controls'>
+        <div class='execution-control-grid'>
+            <label>Scope
+                <select id='exec-scope' class='form-select'>
+                    <option value='all'>All Setups</option>
+                    <option value='candidate'>Combination Candidate</option>
+                </select>
+            </label>
+            <label>Target
+                <select id='exec-target' class='form-select' aria-describedby='exec-target-lock'></select>
+                <span id='exec-target-lock' class='execution-field-note'>Editable for population analysis.</span>
+            </label>
+            <label>Risk Budget (USD)
+                <input id='exec-budget' class='form-select' type='number' min='1' step='25' value='300'>
+            </label>
+            <label>Fee Profile
+                <select id='exec-fee-profile' class='form-select'></select>
+                <span id='exec-fee-description' class='execution-field-note'></span>
+            </label>
+            <label>Adverse Execution
+                <select id='exec-slippage-profile' class='form-select'></select>
+                <span id='exec-penalty-description' class='execution-field-note'></span>
+            </label>
+        </div>
+
+        <div id='exec-candidate-selectors' class='execution-candidate-controls' hidden>
+            <label>Research Run
+                <select id='exec-candidate-run' class='form-select'></select>
+            </label>
+            <label>Candidate Set
+                <select id='exec-candidate-view' class='form-select'>
+                    <option value='pareto'>Pareto Candidates</option>
+                    <option value='confirmation'>Confirmation Tested</option>
+                    <option value='all'>All Candidates</option>
+                </select>
+            </label>
+            <label>Candidate
+                <select id='exec-candidate-id' class='form-select'></select>
+            </label>
+            <label>Period
+                <select id='exec-period-scope' class='form-select'>
+                    <option value='all'>All Historical</option>
+                    <option value='discovery'>Discovery Only</option>
+                    <option value='confirmation'>Confirmation Only</option>
+                </select>
+            </label>
+        </div>
+
+        <div class='execution-actions'>
+            <button id='btn-run-exec-analysis' class='btn btn-primary' type='button'>Analyze Execution Costs</button>
+            <button id='btn-load-batch-candidates' class='btn btn-secondary' type='button' hidden>Load Candidate Table</button>
+        </div>
+    </section>
+
+    <aside class='execution-context' aria-label='Current analysis context'>
+        <span>Scope <strong id='exec-context-scope'>All setups</strong></span>
+        <span>Target <strong id='exec-context-target'>—</strong></span>
+        <span>Budget <strong id='exec-context-budget'>—</strong></span>
+        <span>Fee <strong id='exec-context-fee'>—</strong></span>
+        <span>Penalty <strong id='exec-context-penalty'>—</strong></span>
+        <span id='exec-context-candidate-wrap' hidden>Candidate <strong id='exec-context-candidate'>—</strong></span>
+    </aside>
+
+    {% include 'execution/_results_summary.html' %}
+
+    <section id='exec-batch-container' class='execution-panel' hidden>
+        <div class='execution-section-title'><h2>Batch Candidate Comparison <small id='exec-batch-run-label'></small></h2><span id='exec-batch-count-label'>—</span></div>
+        <div class='execution-table-wrap execution-batch-wrap'><table id='exec-batch-table'><thead><tr>
+            <th class='sortable' data-sort='candidate_id'>Candidate</th><th>Rule Summary</th><th class='sortable' data-sort='gross_n'>Gross N</th><th class='sortable' data-sort='tradeable_n'>Tradeable N</th><th class='sortable' data-sort='tradeability_pct'>Tradeability</th><th class='sortable' data-sort='gross_exp'>Gross Exp</th><th class='sortable' data-sort='fees_only_exp'>Fees Only</th><th class='sortable' data-sort='exp_1t'>1t</th><th class='sortable' data-sort='exp_2t'>2t</th><th class='sortable' data-sort='exp_4t'>4t</th><th class='sortable' data-sort='exp_8t'>8t</th><th class='sortable' data-sort='avg_risk_ticks'>Avg Stop</th><th class='sortable' data-sort='outcome_shift_2t'>Shift @2t</th><th class='sortable' data-sort='conf_gross_exp'>Conf Gross</th><th class='sortable' data-sort='conf_exp_1t'>Conf 1t</th><th class='sortable' data-sort='conf_exp_2t'>Conf 2t</th>
+        </tr></thead><tbody id='exec-batch-tbody'><tr><td colspan='16'>Load the candidate table to compare the selected run.</td></tr></tbody></table></div>
+    </section>
+
+    {% include 'execution/_results_diagnostics.html' %}
+</section>
+{% endblock %}
+
+{% block page_scripts %}
+<script type='module' src='{{ url_for('static', filename='js/pages/execution.js') }}'></script>
+{% endblock %}

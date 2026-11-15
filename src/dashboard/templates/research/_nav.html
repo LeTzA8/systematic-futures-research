@@ -1,0 +1,6 @@
+<nav class='research-nav' aria-label='Research navigation'>
+    <a href='{{ url_for('research_v2_page') }}' {% if research_section == 'runs' %}aria-current='page'{% endif %}>Runs</a>
+    <a href='{{ url_for('research_v2_new_page') }}' {% if research_section == 'new' %}aria-current='page'{% endif %}>New Research</a>
+    <a href='{{ url_for('signal_validation_page') }}' {% if research_section == 'signal_validation' %}aria-current='page'{% endif %}>Signal Validation</a>
+    <a href='{{ url_for('nested_walkforward_page') }}' {% if research_section == 'nested_walkforward' %}aria-current='page'{% endif %}>Walk-Forward Validation</a>
+</nav>

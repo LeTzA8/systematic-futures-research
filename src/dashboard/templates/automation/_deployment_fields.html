@@ -1,0 +1,105 @@
+{# The deployment search form shared by New Automation and the Research → Automation pipeline planner (js/core/deployment-form.js). #}
+        <!-- 2. Deployment: target + exit management -->
+        <section class='research-panel'>
+            <div class='research-section-heading'>
+                <div>
+                    <h2>Exit management</h2>
+                    <p>How each candidate's trades are managed on the way to a hard target. Break-even and trailing updates use completed one-minute bars and take effect on the next bar; nothing is inferred inside a candle.</p>
+                </div>
+            </div>
+            <div class='sweep-group'>
+                <h3>Target R <small>(the hard target every strategy keeps)</small></h3>
+                <div class='value-picker' id='auto-target-rs' data-picker='target_rs'></div>
+            </div>
+            <div id='auto-strategies' class='auto-strategies'></div>
+            <p class='research-note'>Only valid combinations are tested: an arm point must be below its target, and BE → Trail needs the trail arm at or after the break-even arm. Excluded combinations are counted, never silently dropped.</p>
+        </section>
+
+        <!-- 3. Account rules -->
+        <section class='research-panel'>
+            <div class='research-section-heading'>
+                <div>
+                    <h2>Account rules</h2>
+                    <p>These change the prop account simulation for the same trades, not the trades themselves.</p>
+                </div>
+            </div>
+            <div class='sweep-group'>
+                <h3>Daily Loss Limit (DLL)</h3>
+                <p class='sub-label'>Off / absolute dollars</p>
+                <div class='value-picker' id='auto-dll-usd' data-picker='dlls_usd' data-allow-off='1'></div>
+                <p class='sub-label'>Fraction of the max loss (MLL), resolved to exact dollars when the run is created</p>
+                <div class='value-picker' id='auto-dll-fractions' data-picker='dll_fractions_of_mll'></div>
+                <p id='auto-dll-resolved' class='research-note'></p>
+            </div>
+            <div class='sweep-group'>
+                <h3>One trade per session</h3>
+                <div class='checkbox-row' id='auto-onetrade'>
+                    <label><input type='checkbox' value='off' checked> Off (trade all matches)</label>
+                    <label><input type='checkbox' value='on'> On (at most one taken trade per session)</label>
+                </div>
+            </div>
+            <div class='sweep-group'>
+                <h3>Minimum trading days</h3>
+                <div class='value-picker' id='auto-min-days' data-picker='min_trading_days' data-integer='1'></div>
+            </div>
+        </section>
+
+        <!-- 4. Base rulebook -->
+        <section class='research-panel'>
+            <div class='research-section-heading'>
+                <div>
+                    <h2>Base account rulebook</h2>
+                    <p>Fixed evaluation account rules. DLL and minimum trading days come from the account rules above and override these fields per configuration.</p>
+                </div>
+            </div>
+            <div class='research-grid-form'>
+                <div class='form-group'>
+                    <label for='auto-base-balance'>Starting Balance ($)</label>
+                    <input type='number' id='auto-base-balance' class='form-control' value='50000' step='1000' min='1000' required>
+                </div>
+                <div class='form-group'>
+                    <label for='auto-base-target'>Profit Target ($)</label>
+                    <input type='number' id='auto-base-target' class='form-control' value='3000' step='100' min='100' required>
+                </div>
+                <div class='form-group'>
+                    <label for='auto-base-maxloss'>Max Loss / MLL ($)</label>
+                    <input type='number' id='auto-base-maxloss' class='form-control' value='2000' step='100' min='100' required>
+                </div>
+                <div class='form-group'>
+                    <label for='auto-base-trailing'>Trailing Mode</label>
+                    <select id='auto-base-trailing' class='form-control'>
+                        <option value='static'>Static max loss (threshold never moves)</option>
+                        <option value='eod'>Trailing on end-of-session realised balance</option>
+                        <option value='realized'>Trailing on realised balance after every closed trade</option>
+                    </select>
+                </div>
+                <div class='form-group'>
+                    <label for='auto-base-traillock'>Trailing Lock Threshold ($ or none)</label>
+                    <input type='text' id='auto-base-traillock' class='form-control' placeholder='none'>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Fixed execution -->
+        <section class='research-panel'>
+            <div class='research-section-heading'>
+                <div>
+                    <h2>Fixed execution environment</h2>
+                    <p>One fee profile and one execution-penalty profile for the whole run. They are robustness scenarios, not strategy knobs, so they are never swept.</p>
+                </div>
+            </div>
+            <div class='research-grid-form'>
+                <div class='form-group'>
+                    <label for='auto-fee-profile'>Fee profile</label>
+                    <select id='auto-fee-profile' class='form-control'></select>
+                </div>
+                <div class='form-group'>
+                    <label for='auto-penalty-profile'>Execution penalty (fixed for this run)</label>
+                    <select id='auto-penalty-profile' class='form-control'></select>
+                </div>
+                <div class='form-group'>
+                    <label>Replay resolution</label>
+                    <input type='text' class='form-control' value='1m (complete one-minute bars)' disabled>
+                </div>
+            </div>
+        </section>

@@ -1,0 +1,7 @@
+<nav class='research-nav research-nav-legacy' aria-label='Legacy Combination Research navigation'>
+    <a href='{{ url_for('research_v2_page') }}'>← Research</a>
+    <a href='{{ url_for('research_legacy_runs_page') }}' {% if research_section == 'legacy_runs' %}aria-current='page'{% endif %}>Legacy runs</a>
+    <a href='{{ url_for('research_new_page') }}' {% if research_section == 'legacy_new' %}aria-current='page'{% endif %}>Legacy new experiment</a>
+    <a href='{{ url_for('research_walkforward_page') }}' {% if research_section == 'legacy_walkforward' %}aria-current='page'{% endif %}>Walk-Forward</a>
+</nav>
+<p class='research-note research-legacy-note'>Legacy Combination Research, kept for compatibility. New work starts from <a href='{{ url_for('research_v2_new_page') }}'>New Research</a>.</p>

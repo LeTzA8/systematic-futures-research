@@ -1,0 +1,246 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if initial_setup_id|default('', true) %}{{ initial_setup_id }} · {% endif %}Setups · Backtest Research Dashboard{% endblock %}
+
+{% block head %}
+<link rel='stylesheet' href='{{ url_for('static', filename='css/setups.css') }}'>
+<script src='{{ url_for('static', filename='js/vendor/lightweight-charts.standalone.production.js') }}'></script>
+{% endblock %}
+
+{% block content %}
+<section
+    id='setups-workspace'
+    class='setups-page'
+    data-setup-id='{{ initial_setup_id|default('', true)|e }}'
+    data-setup-not-found='{{ true if setup_not_found|default(false) else false }}'
+    aria-labelledby='setups-page-title'
+>
+    <header class='setups-hero'>
+        <div>
+            <nav class='candidate-breadcrumb' aria-label='Breadcrumb' id='opportunity-breadcrumb'>
+                <a href='{{ url_for('strategy_setups_page') }}'>Setups</a>
+                {% if origin_setup %}
+                <span class='candidate-breadcrumb-sep' aria-hidden='true'>›</span>
+                <a id='opportunity-origin-setup' href='{{ url_for('strategy_setup_detail_page', setup_definition_id=origin_setup.id) }}'>{{ origin_setup.name }}</a>
+                <span class='candidate-breadcrumb-sep' aria-hidden='true'>›</span>
+                <a id='opportunity-origin-matches' href='{{ url_for('strategy_setup_detail_page', setup_definition_id=origin_setup.id) }}#setup-matches'>Matches</a>
+                {% endif %}
+                <span class='candidate-breadcrumb-sep' aria-hidden='true'>›</span>
+                <span aria-current='page'>Opportunity</span>
+            </nav>
+            <p class='setups-eyebrow'>Opportunity detail</p>
+            <h1 id='setups-page-title'>Opportunity</h1>
+            <p>Inspect an individual opportunity, its point-in-time features, chart evidence, replay economics, and audit review.</p>
+        </div>
+        <div class='setups-hero-actions'>
+            {% if origin_setup %}<a id='opportunity-back-to-matches' class='btn btn-secondary setups-return-link' href='{{ url_for('strategy_setup_detail_page', setup_definition_id=origin_setup.id) }}#setup-matches'>Back to matches</a>{% endif %}
+            <a class='btn btn-secondary setups-return-link' href='{{ url_for('strategy_setups_page') }}'>Setups</a>
+            <a id='setups-return-explorer' class='btn btn-secondary setups-return-link' href='/explorer' hidden>Return to Explorer</a>
+        </div>
+    </header>
+
+    <section id='setups-landing' class='setups-landing-panel' aria-labelledby='setups-landing-title'>
+        <div>
+            <p class='setups-kicker'>Open an opportunity directly</p>
+            <h2 id='setups-landing-title'>Find an opportunity by ID</h2>
+            <p id='setups-landing-copy'>Enter a canonical opportunity ID, or open one from a Setup's matches. Population links from Explorer open the first matching opportunity automatically.</p>
+        </div>
+        <form class='setups-search-form' data-setup-search novalidate>
+            <label for='setup-id-search'>Setup ID</label>
+            <div>
+                <input id='setup-id-search' class='form-input' name='setup_id' type='text' autocomplete='off' spellcheck='false' placeholder='e.g. NQ-2025-04-01-…' required>
+                <button class='btn btn-primary' type='submit'>Open setup</button>
+            </div>
+        </form>
+        <div id='setups-landing-status' class='setups-local-status' role='status' aria-live='polite'>Enter a setup ID to begin.</div>
+    </section>
+
+    <div id='setups-detail-shell' hidden>
+        <section class='setups-panel setups-navigator' aria-label='Setup navigation'>
+            <div class='setups-nav-actions'>
+                <button id='setup-prev' class='btn btn-secondary' type='button' disabled>← Previous</button>
+                <button id='setup-next' class='btn btn-secondary' type='button' disabled>Next →</button>
+                <button id='setup-random' class='btn btn-secondary' type='button' title='Open random setup from active population'>Random</button>
+                <button id='setup-first-in-population' class='btn btn-secondary' type='button' hidden>Open first matching setup</button>
+            </div>
+            <div class='setups-nav-review' style='display:flex;align-items:center;gap:0.4rem;'>
+                <label for='setup-review-filter' style='font-size:0.875rem;margin:0;white-space:nowrap;'>Review</label>
+                <select id='setup-review-filter' class='form-select form-select-sm'>
+                    <option value='all'>All</option>
+                    <option value='unreviewed'>Unreviewed</option>
+                    <option value='Correct'>Correct</option>
+                    <option value='Incorrect'>Incorrect</option>
+                    <option value='Unsure'>Unsure</option>
+                </select>
+            </div>
+            <div class='setups-nav-position'>
+                <span id='setup-population-label'>Canonical population</span>
+                <strong id='setup-position'>— / —</strong>
+            </div>
+            <form class='setups-search-form setups-search-compact' data-setup-search novalidate>
+                <label for='setup-id-search-detail'>Jump to ID</label>
+                <div>
+                    <input id='setup-id-search-detail' class='form-input' name='setup_id' type='text' autocomplete='off' spellcheck='false' placeholder='Setup ID' required>
+                    <button class='btn btn-secondary' type='submit'>Go</button>
+                </div>
+            </form>
+            <p id='setup-navigation-note' class='setups-nav-note' role='status' aria-live='polite'></p>
+        </section>
+
+        <div id='setup-page-state' class='setups-page-state' role='status' aria-live='polite'></div>
+
+        <div id='setup-detail-content' hidden>
+            <section class='setups-panel setups-identity' aria-labelledby='setup-title'>
+                <div>
+                    <p class='setups-kicker'>Authoritative setup row</p>
+                    <h2 id='setup-title'>—</h2>
+                    <p id='setup-session-date' class='setups-muted'>—</p>
+                </div>
+                <div class='setups-badges'>
+                    <span id='setup-side-badge' class='setups-badge'>—</span>
+                    <span id='setup-review-badge' class='setups-badge'>Unreviewed</span>
+                    <span id='setup-resolution-badge' class='setups-badge'>Chart 1m</span>
+                </div>
+            </section>
+
+            <section class='setups-panel' aria-labelledby='setup-metadata-title'>
+                <div class='setups-section-heading'>
+                    <div><p class='setups-kicker'>Signal record</p><h2 id='setup-metadata-title'>Setup metadata</h2></div>
+                </div>
+                <dl id='setup-metadata-grid' class='setups-metric-grid'>
+                    <div><dt>Traded instrument</dt><dd id='setup-instrument'>—</dd></div>
+                    <div><dt>Entry reference</dt><dd id='setup-entry-price'>—</dd></div>
+                    <div><dt>Structural stop</dt><dd id='setup-stop-price'>—</dd></div>
+                    <div><dt>Risk</dt><dd id='setup-risk-points'>—</dd></div>
+                    <div><dt>Risk ticks</dt><dd id='setup-risk-ticks'>—</dd></div>
+                </dl>
+                <dl class='setups-time-grid'>
+                    <div><dt>Signal</dt><dd id='setup-signal-time'>—</dd></div>
+                    <div><dt>Confirm</dt><dd id='setup-confirm-time'>—</dd></div>
+                    <div><dt>Order active</dt><dd id='setup-order-time'>—</dd></div>
+                </dl>
+            </section>
+
+            <section class='setups-panel' aria-labelledby='setup-features-title'>
+                <div class='setups-section-heading'>
+                    <div><p class='setups-kicker'>Stored point-in-time values</p><h2 id='setup-features-title'>Setup features</h2></div>
+                    <span id='setup-features-version' class='setups-muted'></span>
+                </div>
+                <div id='setup-features-state' class='setups-inline-state' role='status'></div>
+                <div id='setup-features-grid' class='setups-feature-grid'></div>
+            </section>
+
+            <section class='setups-panel setups-chart-panel' aria-labelledby='setup-chart-title'>
+                <div class='setups-section-heading setups-chart-controls'>
+                    <div><p class='setups-kicker'>Display evidence</p><h2 id='setup-chart-title'>NQ / ES charts</h2></div>
+                    <div class='setups-chart-control-groups'>
+                        <div id='setup-timeframes' class='setups-segments' role='group' aria-label='Chart timeframe'>
+                            <button type='button' data-chart-timeframe='1s'>1s</button>
+                            <button type='button' data-chart-timeframe='1m' class='active'>1m</button>
+                            <button type='button' data-chart-timeframe='5m'>5m</button>
+                            <button type='button' data-chart-timeframe='15m'>15m</button>
+                            <button type='button' data-chart-timeframe='30m'>30m</button>
+                            <button type='button' data-chart-timeframe='1h'>1h</button>
+                        </div>
+                        <label>Lookback
+                            <select id='setup-chart-lookback' class='form-select'>
+                                <option value='15'>15m</option><option value='30' selected>30m</option><option value='60'>1h</option>
+                                <option value='120'>2h</option><option value='240'>4h</option><option value='720'>12h</option>
+                                <option value='1440'>1 day</option><option value='4320'>3 days</option><option value='10080'>1 week</option>
+                            </select>
+                        </label>
+                        <label>Lookforward
+                            <select id='setup-chart-lookforward' class='form-select'>
+                                <option value='15'>15m</option><option value='30'>30m</option><option value='60' selected>1h</option>
+                                <option value='120'>2h</option><option value='240'>4h</option><option value='720'>12h</option>
+                                <option value='1440'>1 day</option><option value='2880'>2 days</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+                <p class='setups-chart-note'>Chart timeframe changes display bars only. Numerical replay remains on canonical 1-minute data.</p>
+                <div id='setup-chart-status' class='setups-inline-state' role='status' aria-live='polite'></div>
+                <div class='setups-charts'>
+                    <article class='setups-chart-card'>
+                        <header><strong id='setup-nq-title'>NQ</strong><span id='setup-nq-role'>—</span></header>
+                        <div id='setup-chart-nq' class='setups-chart-canvas'></div>
+                    </article>
+                    <article class='setups-chart-card'>
+                        <header><strong id='setup-es-title'>ES</strong><span id='setup-es-role'>—</span></header>
+                        <div id='setup-chart-es' class='setups-chart-canvas'></div>
+                    </article>
+                </div>
+                <p class='setups-chart-attribution' id='chart-attribution'>
+                    TradingView Lightweight Charts™ · Copyright (с) 2025 TradingView, Inc.
+                    <a href='https://www.tradingview.com/' target='_blank' rel='noopener noreferrer'>https://www.tradingview.com/</a>
+                    · <a href='{{ url_for('static', filename='js/vendor/lightweight-charts-LICENSE.txt') }}'>Apache License 2.0</a>
+                    · <a href='{{ url_for('static', filename='js/vendor/lightweight-charts-NOTICE.txt') }}'>Notice</a>
+                    · <a href='{{ url_for('static', filename='js/vendor/THIRD_PARTY_NOTICES.txt') }}'>Third-party notices</a>
+                </p>
+            </section>
+
+            <section class='setups-panel' aria-labelledby='setup-replay-title'>
+                <div class='setups-section-heading'>
+                    <div><p class='setups-kicker'>Canonical 1m numerical evaluation</p><h2 id='setup-replay-title'>Fixed-R replay & execution</h2></div>
+                    <span id='setup-replay-outcome' class='setups-badge'>—</span>
+                </div>
+                <div class='setups-replay-controls'>
+                    <label>Target R
+                        <input id='setup-target-r' class='form-input' type='number' min='0.25' max='20' step='0.25' value='2'>
+                    </label>
+                    <label>Risk budget (USD)
+                        <input id='setup-risk-budget' class='form-input' type='number' min='1' step='25' value='300'>
+                    </label>
+                    <label>Fee profile
+                        <select id='setup-fee-profile' class='form-select'><option value='none'>No fees</option></select>
+                    </label>
+                    <label>Adverse execution
+                        <select id='setup-slippage-profile' class='form-select'><option value='none'>Reference / zero</option></select>
+                    </label>
+                </div>
+                <div id='setup-replay-status' class='setups-inline-state' role='status' aria-live='polite'></div>
+                <div id='setup-fixed-r-card' hidden></div>
+                <dl class='setups-metric-grid setups-replay-grid'>
+                    <div><dt>Fill price</dt><dd id='setup-replay-fill-price'>—</dd></div>
+                    <div><dt>Fill time</dt><dd id='setup-replay-fill-time'>—</dd></div>
+                    <div><dt>Stop</dt><dd id='setup-replay-stop'>—</dd></div>
+                    <div><dt>Target</dt><dd id='setup-replay-target'>—</dd></div>
+                    <div><dt>Exit time</dt><dd id='setup-replay-exit-time'>—</dd></div>
+                    <div><dt>Exit reason</dt><dd id='setup-replay-exit-reason'>—</dd></div>
+                    <div><dt>Contracts</dt><dd id='setup-replay-contracts'>—</dd></div>
+                    <div><dt>Planned risk</dt><dd id='setup-replay-planned-risk'>—</dd></div>
+                    <div><dt>Unused budget</dt><dd id='setup-replay-unused-budget'>—</dd></div>
+                    <div><dt>Gross P&amp;L</dt><dd id='setup-replay-gross-pnl'>—</dd></div>
+                    <div><dt>Total fees</dt><dd id='setup-replay-fees'>—</dd></div>
+                    <div><dt>Net P&amp;L / R</dt><dd id='setup-replay-net'>—</dd></div>
+                </dl>
+            </section>
+
+            <section class='setups-panel setups-review' aria-labelledby='setup-review-title'>
+                <div class='setups-section-heading'>
+                    <div><p class='setups-kicker'>Manual audit</p><h2 id='setup-review-title'>Review</h2></div>
+                    <span id='setup-review-form-badge' class='setups-badge'>Unreviewed</span>
+                </div>
+                <fieldset id='setup-review-statuses' class='setups-review-statuses'>
+                    <legend>Status</legend>
+                    <label><input type='radio' name='setup_review_status' value='Correct'> Correct</label>
+                    <label><input type='radio' name='setup_review_status' value='Incorrect'> Incorrect</label>
+                    <label><input type='radio' name='setup_review_status' value='Unsure'> Unsure</label>
+                </fieldset>
+                <label class='setups-review-notes'>Audit notes
+                    <textarea id='setup-review-notes' class='form-input' rows='3' placeholder='Record the evidence behind this review.'></textarea>
+                </label>
+                <div class='setups-review-actions'>
+                    <button id='setup-review-save' class='btn btn-primary' type='button'>Save review</button>
+                    <span id='setup-review-meta' class='setups-muted'></span>
+                </div>
+                <div id='setup-review-save-status' class='setups-inline-state' role='status' aria-live='polite'></div>
+            </section>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block page_scripts %}
+<script type='module' src='{{ url_for('static', filename='js/pages/setups/detail.js') }}'></script>
+{% endblock %}

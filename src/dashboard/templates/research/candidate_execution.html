@@ -1,0 +1,45 @@
+{% extends 'research/candidate_base.html' %}
+{% block tab_head %}<link rel='stylesheet' href='{{ url_for('static', filename='css/execution.css') }}'>{% endblock %}
+{% block tab_content %}
+<section id='candidate-execution' class='execution-page' data-candidate-tab='execution'>
+    <section class='execution-panel execution-controls' aria-label='Cost assumptions'>
+        <div class='execution-card-heading'>
+            <div><h2>Cost Assumptions</h2><p>The same sizing, fee and adverse-execution model as the Execution page, applied to this frozen candidate.</p></div>
+            <div id='cand-exec-semantics' class='candidate-semantics'></div>
+        </div>
+        <div class='execution-control-grid'>
+            <label>Period
+                <select id='cand-exec-period' class='form-select'>
+                    <option value='all'>All Historical</option>
+                    <option value='discovery'>Discovery Only</option>
+                    <option value='confirmation'>Confirmation Only</option>
+                </select>
+            </label>
+            <label>Target
+                <input id='cand-exec-target' class='form-select' type='text' value='—' disabled aria-describedby='cand-exec-target-lock'>
+                <span id='cand-exec-target-lock' class='execution-field-note'>Locked to the research run target.</span>
+            </label>
+            <label>Risk Budget (USD)
+                <input id='cand-exec-budget' class='form-select' type='number' min='1' step='25' value='300'>
+            </label>
+            <label>Fee Profile
+                <select id='cand-exec-fee-profile' class='form-select'></select>
+                <span id='cand-exec-fee-description' class='execution-field-note'></span>
+            </label>
+            <label>Adverse Execution
+                <select id='cand-exec-penalty-profile' class='form-select'></select>
+                <span id='cand-exec-penalty-description' class='execution-field-note'></span>
+            </label>
+        </div>
+    </section>
+
+    <div id='cand-exec-untested-notice' class='candidate-notice' role='note' hidden></div>
+    <div id='cand-exec-state' hidden></div>
+
+    <div id='cand-exec-results' class='execution-page' hidden>
+        {% include 'execution/_results_summary.html' %}
+        {% include 'execution/_results_diagnostics.html' %}
+    </div>
+</section>
+{% endblock %}
+{% block tab_script %}<script type='module' src='{{ url_for('static', filename='js/pages/candidate/execution.js') }}'></script>{% endblock %}

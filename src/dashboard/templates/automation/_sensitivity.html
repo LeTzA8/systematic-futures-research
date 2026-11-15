@@ -1,0 +1,39 @@
+<section class='research-panel' id='sensitivity-section' aria-labelledby='sensitivity-heading'>
+    <details id='sensitivity-panel'>
+        <summary><h3 id='sensitivity-heading' style='display:inline'>Sensitivity — does the treatment of ambiguous bars change the conclusion?</h3></summary>
+        <p>Re-reads the same frozen policies, opportunities, accounts and random decisions under alternative, explicitly versioned readings of the bars the simulator cannot order. A scenario describes uncertainty about market execution; it is never a strategy and nothing here picks the most favourable model.</p>
+        <p class='research-note'>Scenario sensitivity — not confidence intervals and not bounds. Account outcomes are stateful (position size, survival and settlement order change with every booked trade), so a better single-trade booking does not guarantee a better account, and S0 is not guaranteed to lie between S1 and S2. This deployment was selected using historical optimization, Confirmation was already examined, and overlapping starts share history.</p>
+        <div class='research-table-wrap'><table class='data-table'><thead><tr><th>Scenario</th><th class='sensitivity-prose'>Reading of an ambiguous bar</th></tr></thead><tbody id='sensitivity-scenarios'></tbody></table></div>
+        <p><strong>Frozen in every scenario:</strong> the Automation source and its three policies above, the setup and its opportunities, fills, fees, slippage, position sizing, the prop rulebook, evaluation starts, periods and the paired random Buy/Sell decisions. <strong>Changed:</strong> only how a bar whose intrabar order matters is booked. NO_EXIT is unchanged in every scenario and is audited below, not re-booked.</p>
+        <p id='sensitivity-mapping'></p>
+        <details><summary>Inspect exact frozen source configuration</summary><pre id='sensitivity-source' style='white-space:pre-wrap;overflow-wrap:anywhere'></pre></details>
+        <form id='sensitivity-form' class='baseline-controls'>
+            <label>Random trials <select id='sensitivity-trials'><option value='10'>10 — development smoke</option><option value='100'>100 — exploratory</option><option value='1000' selected>1,000 — preferred analysis</option><option value='custom'>Custom</option></select></label>
+            <label id='sensitivity-custom-label' hidden>Custom trials <input id='sensitivity-custom' type='number' min='1' max='2000' value='1000'></label>
+            <label>Seed <input id='sensitivity-seed' type='number' min='0' max='9007199254740991' value='20261009'></label>
+            <button id='sensitivity-start' type='submit' class='btn btn-primary' disabled>Start sensitivity study</button>
+            <button id='sensitivity-cancel' type='button' class='btn btn-secondary' disabled>Cancel</button>
+        </form>
+        <p id='sensitivity-workload' role='note'></p>
+        <p>Every scenario recomputes every account from its own trade book with the shared chronological simulator; no account state is reused between scenarios. Results are retained only in this process, replaced by the next study and lost on restart. Export a completed report to retain it. Real-data runs and validation belong on Windows; start with 10, then 100 trials.</p>
+        <p id='sensitivity-status' role='status' aria-live='polite'>Open this section to load its frozen source.</p>
+        <progress id='sensitivity-progress' max='100' value='0' style='width:100%'></progress>
+        <div id='sensitivity-results' hidden>
+            <label>Period <select id='sensitivity-period'><option value='discovery'>Discovery</option><option value='confirmation'>Confirmation — previously examined</option></select></label>
+            <a id='sensitivity-export' class='btn btn-secondary' href='#'>Export full JSON</a>
+            <p id='sensitivity-result-note'></p>
+            <h4>Management effect by scenario: Managed 3R − Fixed 3R (pass-rate percentage points)</h4>
+            <div class='research-table-wrap'><table class='data-table'><thead><tr><th rowspan='2'>Scenario</th><th colspan='3'>Original</th><th colspan='3'>Reverse</th><th colspan='2'>Paired Random</th></tr><tr><th>Fixed 3R %</th><th>Managed 3R %</th><th>Δ pp</th><th>Fixed 3R %</th><th>Managed 3R %</th><th>Δ pp</th><th>Median Δ [P5, P95] pp</th><th>Trials Δ &lt; 0</th></tr></thead><tbody id='sensitivity-management'></tbody></table></div>
+            <ul id='sensitivity-robustness'></ul>
+            <h4>Alternative scenario − S0: pass-rate change and the accounts behind it</h4>
+            <div class='research-table-wrap'><table class='data-table'><thead><tr><th>Scenario / policy</th><th>Original Δ pp</th><th>Original accounts affected · status changed · resolution-only · propagated</th><th>Reverse Δ pp</th><th>Reverse accounts affected · status changed</th><th>Random paired median Δ [P5, P95] pp</th><th>Random accounts affected</th></tr></thead><tbody id='sensitivity-effects'></tbody></table></div>
+            <h4>Unresolved-outcome exposure (deterministic arms: accounts whose taken trades include the outcome)</h4>
+            <div class='research-table-wrap'><table class='data-table'><thead><tr><th>Scenario / policy / direction</th><th>Accounts</th><th>With AMBIGUOUS</th><th>With NO_EXIT</th><th>With either</th><th>Passing with either</th></tr></thead><tbody id='sensitivity-exposure'></tbody></table></div>
+            <h4>How the resolver met the ambiguous bars (eligible events, moderate-penalty layer)</h4>
+            <div class='research-table-wrap'><table class='data-table'><thead><tr><th>Policy / direction</th><th>S0 AMBIGUOUS</th><th>S0 NO_EXIT</th><th>Bars met by S1 / S2</th><th>Both canonical sequences agree</th><th>Sequence-dependent (unknowable)</th><th>Left ambiguous</th></tr></thead><tbody id='sensitivity-bars'></tbody></table></div>
+            <p class='research-note'>The resolver compares two monotone canonical price paths. Their agreement (the export's determinate count) does not prove a unique execution from OHLC: additional oscillations can cross the break-even arm and entry before the later high or low. These scenarios use first-touch break-even activation; they do not establish the intended live order-management timing.</p>
+            <div id='sensitivity-charts' class='baseline-charts'></div>
+            <details><summary>Parity, quality, NO_EXIT audit, notices and statistical conventions</summary><pre id='sensitivity-audit' style='white-space:pre-wrap;overflow-wrap:anywhere'></pre></details>
+        </div>
+    </details>
+</section>

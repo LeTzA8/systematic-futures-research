@@ -1,0 +1,136 @@
+{% extends 'research/candidate_base.html' %}
+{% block tab_content %}
+<section id='candidate-paths' class='research-page' data-candidate-tab='paths'>
+    <div class='paths-analysis-switch'>
+        <span class='paths-analysis-label'>Analysis</span>
+        <div id='paths-analysis' class='research-segments' role='group' aria-label='Path analysis'>
+            <button type='button' data-analysis='strategy' class='active' aria-pressed='true'>Strategy</button>
+            <button type='button' data-analysis='prop' aria-pressed='false'>Prop Evaluation</button>
+        </div>
+        <span id='paths-analysis-hint' class='text-muted paths-analysis-hint'>How the candidate performed over each historical 30-day window.</span>
+    </div>
+    <section class='research-panel'>
+        <div class='candidate-controls' style='display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end;'>
+            <div>
+                <span style='font-size: 0.8rem; font-weight: 600; text-transform: uppercase; color: var(--text-secondary); display: block; margin-bottom: 4px;'>Window</span>
+                <span class='badge' style='background: rgba(255,255,255,0.08); padding: 6px 10px; border-radius: 4px; font-weight: 600;'>30 Calendar Days (Fixed)</span>
+            </div>
+            <div>
+                <span style='font-size: 0.8rem; font-weight: 600; text-transform: uppercase; color: var(--text-secondary); display: block; margin-bottom: 4px;'>Start Points</span>
+                <div style='display: flex; gap: 6px; align-items: center;'>
+                    <div id='paths-starts-buttons' class='research-segments' role='group' aria-label='Start points'>
+                        <button type='button' data-starts='all' class='active'>All</button>
+                        <button type='button' data-starts='250'>250</button>
+                        <button type='button' data-starts='100'>100</button>
+                        <button type='button' data-starts='50'>50</button>
+                        <button type='button' data-starts='custom'>Custom</button>
+                    </div>
+                    <input id='paths-custom-input' type='number' min='1' class='form-control form-control-sm' style='width: 75px; padding: 4px 6px; display: none;' placeholder='N'>
+                    <span id='paths-eligible-count' class='text-muted' style='font-size: 0.8rem;'>Eligible: —</span>
+                </div>
+            </div>
+            <div>
+                <span style='font-size: 0.8rem; font-weight: 600; text-transform: uppercase; color: var(--text-secondary); display: block; margin-bottom: 4px;'>Period</span>
+                <div id='paths-period' class='research-segments' role='group' aria-label='Path period'>
+                    <button type='button' data-period='confirmation' class='active'>Confirmation</button>
+                    <button type='button' data-period='discovery'>Discovery</button>
+                    <button type='button' data-period='all'>All</button>
+                </div>
+            </div>
+            <label id='paths-risk-budget-field' style='font-size: 0.8rem; font-weight: 600; text-transform: uppercase; color: var(--text-secondary);'>Risk Budget ($)
+                <input id='paths-risk-budget' type='number' min='50' step='50' value='300' class='form-control form-control-sm' style='width: 85px; margin-top: 4px;'>
+            </label>
+            <label style='font-size: 0.8rem; font-weight: 600; text-transform: uppercase; color: var(--text-secondary);'>Fee Schedule
+                <select id='paths-fee-profile' class='form-select form-select-sm' style='margin-top: 4px;'></select>
+            </label>
+            <label style='font-size: 0.8rem; font-weight: 600; text-transform: uppercase; color: var(--text-secondary);'>Execution Penalty
+                <select id='paths-penalty-profile' class='form-select form-select-sm' style='margin-top: 4px;'></select>
+            </label>
+        </div>
+    </section>
+
+    <div id='paths-strategy'>
+    <div id='paths-semantics' class='candidate-semantics'></div>
+
+    <aside id='paths-dependence' class='candidate-notice' data-tone='info'>
+        <strong>Historical start windows overlap and are not independent trials.</strong>
+        <p id='paths-dependence-text'>This analysis measures historical start-date sensitivity under fixed 30-calendar-day evaluation windows, not Monte Carlo independent random trials. Realized chronological trade sequence is strictly preserved.</p>
+    </aside>
+    <aside id='paths-horizon-migration' class='candidate-notice' data-tone='info' hidden>
+        The old trade-count horizon parameter was retired. This page now always uses fixed 30-calendar-day windows.
+    </aside>
+    <div id='paths-net-notice' class='candidate-notice' data-tone='warn' hidden></div>
+    <div id='paths-untested-notice' class='candidate-notice' role='note' hidden></div>
+    <div id='paths-state' hidden></div>
+
+    {% include 'shared/_paths_results.html' %}
+    </div><!-- /#paths-strategy -->
+
+    <div id='paths-prop' class='prop-analysis' hidden>
+        <section class='research-panel prop-config' aria-labelledby='prop-config-title'>
+            <div class='research-section-heading'>
+                <div><h2 id='prop-config-title'>Prop Evaluation Account</h2>
+                <p>Start an evaluation on every selected historical date and run it trade by trade, resizing risk after each trade, until it passes, fails, or the 30 calendar days expire.</p></div>
+            </div>
+            <div class='prop-config-grid'>
+                <fieldset class='prop-fieldset'>
+                    <legend>Prop Account</legend>
+                    <label>Rulebook
+                        <select id='prop-rulebook' class='form-select form-select-sm'>
+                            <option value='custom_50k'>Custom 50K</option>
+                            <option value='custom_100k'>Custom 100K</option>
+                            <option value='custom_150k'>Custom 150K</option>
+                            <option value='custom'>Custom (edited)</option>
+                        </select>
+                    </label>
+                    <label>Starting balance ($)<input id='prop-balance' type='number' min='1' step='1000' class='form-input'></label>
+                    <label>Profit target ($)<input id='prop-target' type='number' min='1' step='100' class='form-input'></label>
+                    <label>Max loss / MLL ($)<input id='prop-max-loss' type='number' min='1' step='100' class='form-input'></label>
+                    <label>Trailing drawdown
+                        <select id='prop-trailing' class='form-select form-select-sm'></select>
+                    </label>
+                    <label>Trail lock level ($)<input id='prop-trail-lock' type='number' min='0' step='100' class='form-input' placeholder='None'></label>
+                    <label class='prop-dll' title='Reaching the limit locks trading for the rest of that session. It does not fail the evaluation; the next session continues.'>Daily loss limit (session lockout)
+                        <span class='prop-dll-row'>
+                            <input id='prop-dll-enabled' type='checkbox' aria-label='Enable daily loss limit'>
+                            <input id='prop-dll' type='number' min='1' step='100' class='form-input' placeholder='Off' disabled>
+                        </span>
+                    </label>
+                    <label>Min trading days<input id='prop-min-days' type='number' min='0' step='1' class='form-input'></label>
+                </fieldset>
+                <fieldset class='prop-fieldset'>
+                    <legend>Risk Policy</legend>
+                    <label>Policy
+                        <select id='prop-risk-policy' class='form-select form-select-sm'>
+                            <option value='buffer_divisor'>Remaining Buffer / Divisor + Floor</option>
+                            <option value='fixed'>Fixed Dollar</option>
+                        </select>
+                    </label>
+                    <label data-risk-field='buffer_divisor'>Buffer divisor<input id='prop-divisor' type='number' min='0.1' step='0.5' class='form-input'></label>
+                    <label data-risk-field='buffer_divisor'>Minimum risk ($)<input id='prop-floor' type='number' min='0' step='50' class='form-input'></label>
+                    <label data-risk-field='fixed' hidden>Risk per trade ($)<input id='prop-risk-usd' type='number' min='1' step='50' class='form-input'></label>
+                    <p id='prop-risk-explain' class='prop-risk-explain'></p>
+                </fieldset>
+                <fieldset class='prop-fieldset'>
+                    <legend>Execution &amp; Run</legend>
+                    <p class='prop-execution-note'>Fee schedule, execution penalty, historical starts and period are set in the controls above and shared with Strategy mode.</p>
+                    <label class='prop-check'><input id='prop-compare' type='checkbox'> Compare account sizes (50K / 100K / 150K)</label>
+                    <button id='prop-run' type='button' class='btn btn-primary' disabled>Run Prop Simulation</button>
+                </fieldset>
+            </div>
+            <p id='prop-config-note' class='research-note'>Rulebook results are only as accurate as the configured rules. Bundled presets are editable research placeholders, not official provider rulebooks.</p>
+        </section>
+
+        <aside id='prop-lens-notice' class='candidate-notice' data-tone='warn' hidden></aside>
+        <aside class='candidate-notice' data-tone='info' id='prop-warnings'>
+            <strong>Historical 30-day windows overlap and are not independent trials.</strong>
+            <p>Pass / fail / expire frequencies are descriptive history for this frozen candidate, not a probability of passing. Candidate selection was performed separately and may be subject to multiple-testing / selection bias. Execution penalties are deterministic sensitivity assumptions, not measured bid/ask slippage.</p>
+        </aside>
+        <div id='prop-stale' class='candidate-notice' data-tone='warn' role='status' hidden>Settings changed since the last run. Run the simulation again to refresh these results.</div>
+        <div id='prop-state' hidden></div>
+
+        {% include 'shared/_prop_results.html' %}
+    </div>
+</section>
+{% endblock %}
+{% block tab_script %}<script type='module' src='{{ url_for('static', filename='js/pages/candidate/paths.js') }}'></script>{% endblock %}

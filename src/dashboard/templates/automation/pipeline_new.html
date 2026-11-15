@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}New Research → Automation · Backtest Research Dashboard{% endblock %}
+{% block head %}
+<link rel='stylesheet' href='{{ url_for('static', filename='css/research.css') }}'>
+<link rel='stylesheet' href='{{ url_for('static', filename='css/strategies.css') }}'>
+<link rel='stylesheet' href='{{ url_for('static', filename='css/automation.css') }}'>
+{% endblock %}
+{% block content %}
+<section class='research-page' data-automation-page='pipeline-new'>
+    {% set active_subpage = 'pipelines' %}
+    {% include 'automation/_nav.html' %}
+    <header class='research-hero'>
+        <div>
+            <p class='research-eyebrow'>Orchestration</p>
+            <h1>New Research → Automation</h1>
+            <p>Configure Research, choose which of its candidates are handed over, and configure the Automation deployment search. Pressing Run starts Research; when it completes the candidates are frozen, replay coverage is checked and Automation runs. The engines are not merged.</p>
+        </div>
+    </header>
+    <div id='pipe-new-status' class='research-status' role='status' aria-live='polite'>Loading configuration…</div>
+
+    <form id='pipe-form' novalidate>
+        <header class='pipe-stage-heading'><h2>1 · Research</h2><p class='research-note'>The same configuration New Research takes: <em>what should I trade?</em></p></header>
+        {% include 'research/_v2_config_fields.html' %}
+
+        <header class='pipe-stage-heading'><h2>2 · Candidate hand-off</h2></header>
+        <section class='research-panel'>
+            <div class='research-section-heading'>
+                <div>
+                    <h2>Candidate selection</h2>
+                    <p>Which of the finished Research run's candidates Automation receives. They are frozen the moment Research completes.</p>
+                </div>
+            </div>
+            <fieldset class='auto-selection pipeline-handoff' id='pipe-handoff' aria-label='Candidate hand-off'>
+                <legend>Candidate hand-off</legend>
+                <label><input type='radio' name='pipe-handoff' value='pareto' checked> <span><strong>Pareto candidates</strong> <small>the Discovery-only Pareto status Research stores when it freezes the run</small></span></label>
+                <label><input type='radio' name='pipe-handoff' value='all_retained'> <span><strong>All retained candidates</strong> <small>every candidate the run retained: a much larger Automation search</small></span></label>
+            </fieldset>
+            <p class='research-note'>Candidates are never chosen with Confirmation. Automation periods default to the Research run's own Discovery / Confirmation periods unless you set them explicitly below.</p>
+        </section>
+
+        <header class='pipe-stage-heading'><h2>3 · Automation</h2><p class='research-note'>The same deployment search New Automation takes: <em>how should I deploy and manage them?</em></p></header>
+        {% include 'automation/_deployment_fields.html' %}
+        <section class='research-panel'>
+            <div class='research-section-heading'>
+                <div>
+                    <h2>Automation evaluation period</h2>
+                    <p>By default Automation evaluates over the Research run's own Discovery and Confirmation periods.</p>
+                </div>
+            </div>
+            <label class='research-check'><input type='checkbox' id='pipe-explicit-periods'> Use explicit Automation periods</label>
+            <div class='research-grid-form' id='pipe-periods' hidden>
+                <div class='form-group'>
+                    <label for='pipe-discovery-end'>Discovery ends</label>
+                    <input type='date' id='pipe-discovery-end' class='form-control'>
+                </div>
+            </div>
+        </section>
+
+        <header class='pipe-stage-heading'><h2>4 · Replay coverage</h2></header>
+        <section class='research-panel'>
+            <div class='research-section-heading'>
+                <div>
+                    <h2>Missing replay</h2>
+                    <p>If the frozen candidates need fixed-target replay that is not stored yet, the pipeline pauses and shows exactly what would be built; you confirm it. Managed exits are generated from the one-minute bars and never need a build.</p>
+                </div>
+            </div>
+            <label class='research-check'><input type='checkbox' id='pipe-auto-build'> Automatically build exact missing fixed-target replay</label>
+            <p class='research-note' id='pipe-auto-build-note'>Off by default. When on, the pipeline builds only the layers the existing coverage planner lists as missing (never managed-strategy replay), at most once automatically, and re-runs the coverage preflight afterwards.</p>
+        </section>
+
+        <section class='research-panel'>
+            <div class='research-section-heading'>
+                <div>
+                    <h2>Plan</h2>
+                    <p>What this pipeline will do, sized before anything runs.</p>
+                </div>
+            </div>
+            <div id='pipe-plan' class='experiment-size-box' hidden></div>
+            <p id='pipe-existing' class='research-note' hidden></p>
+            <p id='pipe-error' class='form-error-msg' role='alert' hidden></p>
+            <div class='research-actions'>
+                <button id='pipe-estimate' class='btn btn-secondary' type='button'>Plan pipeline</button>
+                <button id='pipe-run' class='btn btn-primary btn-lg' type='submit'>Run Research → Automation</button>
+            </div>
+        </section>
+    </form>
+</section>
+{% endblock %}
+{% block page_scripts %}
+<script type='module' src='{{ url_for('static', filename='js/pages/automation/pipeline-new.js') }}'></script>
+{% endblock %}

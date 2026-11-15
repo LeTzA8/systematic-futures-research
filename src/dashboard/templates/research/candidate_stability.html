@@ -1,0 +1,48 @@
+{% extends 'research/candidate_base.html' %}
+{% block tab_content %}
+<section id='candidate-stability' class='research-page' data-candidate-tab='stability'>
+    <div id='stability-state' hidden></div>
+    <div id='stability-content' class='research-page' hidden>
+        <section class='research-panel'>
+            <div class='research-section-heading'>
+                <div><h2>Audit Scope</h2><p id='stability-scope-text'>Stored Mode A frozen-candidate stability audit.</p></div>
+                <div id='stability-semantics' class='candidate-semantics'></div>
+            </div>
+            <div id='stability-audit' class='research-context-grid'></div>
+            <div id='stability-flags' class='stability-badge-row'></div>
+        </section>
+
+        <div id='stability-warning' class='stability-warning-banner'></div>
+
+        <div id='stability-cards' class='stability-cards-grid'></div>
+
+        <div class='stability-chart-container'>
+            <div class='stability-chart-header'>
+                <span>Year-by-Year Expectancy (R) with Sample Size N</span>
+                <div id='stability-legend' class='stability-legend'></div>
+            </div>
+            <div id='stability-chart' class='candidate-chart'></div>
+        </div>
+
+        <section class='research-panel'>
+            <div class='stability-tabs' role='group' aria-label='Stability tables'>
+                <button type='button' class='stability-tab-btn' id='stability-tab-annual' data-view='annual'>Annual Decomposition</button>
+                <button type='button' class='stability-tab-btn' id='stability-tab-rolling' data-view='rolling'>Rolling Windows &amp; Eras</button>
+            </div>
+            <div class='stability-table-wrap' id='stability-panel-annual'>
+                <table class='stability-table' id='stability-annual-table'>
+                    <thead><tr><th>Year</th><th>Period</th><th>Setups</th><th>Decided</th><th>WR</th><th>95% CI</th><th>Exp (R)</th><th>Cov %</th><th>Sample</th><th>Base Exp</th><th>Δ Base</th><th>Parent Exp</th><th>Child Exp</th><th>Δ Exp</th><th>Retained %</th></tr></thead>
+                    <tbody id='stability-annual-body'></tbody>
+                </table>
+            </div>
+            <div class='stability-table-wrap' id='stability-panel-rolling' hidden>
+                <table class='stability-table' id='stability-rolling-table'>
+                    <thead><tr><th>Window</th><th>Type</th><th>Decided</th><th>WR</th><th>95% CI</th><th>Exp (R)</th><th>Cov %</th><th>Sample</th><th>Base Exp</th><th>Δ Base</th><th>Parent Exp</th><th>Δ Exp</th><th>Retained %</th></tr></thead>
+                    <tbody id='stability-rolling-body'></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</section>
+{% endblock %}
+{% block tab_script %}<script type='module' src='{{ url_for('static', filename='js/pages/candidate/stability.js') }}'></script>{% endblock %}

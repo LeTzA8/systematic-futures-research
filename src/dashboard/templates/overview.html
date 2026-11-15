@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Overview · Backtest Research Dashboard{% endblock %}
+
+{% block head %}
+<link rel='stylesheet' href='{{ url_for('static', filename='css/status.css') }}'>
+{% endblock %}
+
+{% block content %}
+<section class='status-page' id='overview-page' data-overview-page>
+    <header class='status-hero'>
+        <div>
+            <p class='status-eyebrow'>Research environment</p>
+            <h1>Overview</h1>
+            <p>The state of the research environment, and what to open next. Counts here describe the stored data, not any strategy's performance.</p>
+        </div>
+        <button id='overview-refresh' class='btn btn-secondary' type='button'>Refresh</button>
+    </header>
+
+    <div id='overview-status' class='status-banner' role='status' aria-live='polite'>Loading overview…</div>
+
+    <section class='status-panel' aria-labelledby='overview-dataset-title'>
+        <div class='status-panel-heading'>
+            <h2 id='overview-dataset-title'>Dataset snapshot</h2>
+            <a href='{{ url_for('settings_page') }}#system'>System details</a>
+        </div>
+        <div id='overview-dataset-body' class='status-metrics' data-section='dataset'><p class='status-loading'>Loading…</p></div>
+    </section>
+
+    <div class='status-columns'>
+        <section class='status-panel' aria-labelledby='overview-activity-title'>
+            <div class='status-panel-heading'><h2 id='overview-activity-title'>Research activity</h2></div>
+            <div id='overview-activity-body' data-section='activity'><p class='status-loading'>Loading…</p></div>
+        </section>
+
+        <section class='status-panel' aria-labelledby='overview-actions-title'>
+            <div class='status-panel-heading'><h2 id='overview-actions-title'>Quick actions</h2></div>
+            <nav class='status-actions' aria-label='Quick actions' data-section='actions'>
+                <a href='{{ url_for('strategy_setups_page') }}'><strong>Setups</strong><span>What market situations am I studying? Browse and create setups and their matches.</span></a>
+                <a href='{{ url_for('simulate_page') }}'><strong>Simulate</strong><span>What happens if I trade a setup under these rules?</span></a>
+                <a href='{{ url_for('research_page') }}'><strong>Research</strong><span>Which setup, risk and direction combinations are worth investigating?</span></a>
+                <a href='{{ url_for('settings_page') }}'><strong>Settings</strong><span>Reusable rulebooks, risk policies, execution profiles and system health.</span></a>
+            </nav>
+        </section>
+    </div>
+
+    <section class='status-panel' aria-labelledby='overview-runs-title'>
+        <div class='status-panel-heading'>
+            <div><h2 id='overview-runs-title'>Recent runs</h2><p>Newest first. Runs are listed by when they ran, never ranked.</p></div>
+            <span id='overview-runs-count' class='status-count'>—</span>
+        </div>
+        <div id='overview-runs-body' data-section='recent_runs'><p class='status-loading'>Loading…</p></div>
+    </section>
+
+    <div class='status-columns'>
+        <section class='status-panel' aria-labelledby='overview-jobs-title'>
+            <div class='status-panel-heading'><h2 id='overview-jobs-title'>Active and recent jobs</h2></div>
+            <div id='overview-jobs-body' data-section='jobs'><p class='status-loading'>Loading…</p></div>
+        </section>
+
+        <section class='status-panel' aria-labelledby='overview-health-title'>
+            <div class='status-panel-heading'>
+                <h2 id='overview-health-title'>Data health</h2>
+                <a href='{{ url_for('settings_page') }}#system'>Diagnostics</a>
+            </div>
+            <div id='overview-health-body' data-section='health'><p class='status-loading'>Loading…</p></div>
+        </section>
+    </div>
+</section>
+{% endblock %}
+
+{% block page_scripts %}
+<script type='module' src='{{ url_for('static', filename='js/pages/overview.js') }}'></script>
+{% endblock %}

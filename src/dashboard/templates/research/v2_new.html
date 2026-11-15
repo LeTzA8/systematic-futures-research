@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}New Research · Backtest Research Dashboard{% endblock %}
+{% block head %}<link rel='stylesheet' href='{{ url_for('static', filename='css/research.css') }}'>{% endblock %}
+{% block content %}
+<section class='research-page' data-research-v2-page='new'>
+    {% include 'research/_nav.html' %}
+    <header class='research-hero'><div><p class='research-eyebrow'>Research</p><h1>New Research</h1><p>Search Setup, Risk and Direction combinations. Everything else is frozen before the confirmation period is measured.</p></div></header>
+    <div id='research-v2-new-status' class='research-status' role='status' aria-live='polite'>Loading configuration…</div>
+    <form id='research-v2-form' novalidate>
+        {% include 'research/_v2_config_fields.html' %}
+        <section class='research-panel'>
+            <div class='research-actions'><button id='v2-estimate' class='btn btn-secondary' type='button'>Estimate Search</button><button id='v2-run' class='btn btn-primary' type='submit'>Run Research</button></div>
+            <div id='v2-plan' class='research-period-preview' hidden></div>
+            <div id='v2-job' class='research-status' hidden></div>
+        </section>
+    </form>
+</section>
+{% endblock %}
+{% block page_scripts %}<script type='module' src='{{ url_for('static', filename='js/pages/research-v2-new.js') }}'></script>{% endblock %}

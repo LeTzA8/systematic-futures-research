@@ -1,0 +1,86 @@
+/* Setup Library, Setup detail and the setup Simulate page. Builds on research.css and candidate.css. */
+.setup-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; min-width: 0; }
+.setup-card { display: grid; gap: 10px; align-content: start; min-width: 0; padding: 14px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-surface-elevated); }
+.setup-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; min-width: 0; }
+.setup-card-name { min-width: 0; color: var(--text-primary); font-weight: 700; overflow-wrap: anywhere; text-decoration: none; }
+.setup-card-name:hover { color: var(--color-cyan); }
+.setup-card-description { margin: 0; color: var(--text-secondary); font-size: 12px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.setup-card-facts { display: grid; gap: 4px; margin: 0; font-size: 12px; }
+.setup-card-facts div { display: flex; justify-content: space-between; gap: 10px; min-width: 0; }
+.setup-card-facts dt { color: var(--text-muted); }
+.setup-card-facts dd { margin: 0; min-width: 0; text-align: right; overflow-wrap: anywhere; }
+.setup-card-actions, .setup-actions, .setup-pager { display: flex; flex-wrap: wrap; gap: 8px; }
+.setup-card-actions .btn, .setup-actions .btn { text-decoration: none; }
+.setup-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; flex-wrap: wrap; }
+.setup-header h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.1rem); overflow-wrap: anywhere; }
+.setup-description, .setup-help { color: var(--text-secondary); }
+.setup-help { margin: 0 0 12px; }
+.setup-conditions th, .setup-conditions td { text-align: left; white-space: normal; vertical-align: top; }
+.setup-conditions td:nth-child(3) { min-width: 260px; }
+#setup-detail-meta strong { overflow-wrap: anywhere; }
+.sb-deploy { display: inline-block; padding: 1px 8px; border: 1px solid var(--border-color); border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .04em; vertical-align: middle; white-space: nowrap; }
+.sb-deploy-manual { border-color: rgba(52, 211, 153, .5); color: #34d399; }
+.sb-deploy-assisted { border-color: rgba(251, 191, 36, .5); color: #fbbf24; }
+.sb-deploy-automated { border-color: rgba(248, 113, 113, .5); color: #f87171; }
+.sb-form { display: grid; gap: 12px; min-width: 0; }
+.sb-editor { margin-bottom: 0; }
+.sb-value { display: inline-flex; gap: 6px; min-width: 0; }
+.sb-value input, .sb-value select { min-width: 0; max-width: 100%; }
+.sb-help { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 6px 14px; margin: 0; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 7px; font-size: 12px; }
+.sb-help-row { min-width: 0; }
+.sb-help-row dt { color: var(--text-muted); font-size: 10px; text-transform: uppercase; letter-spacing: .04em; }
+.sb-help-row dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.sb-chip-edit { border: 0; background: transparent; color: inherit; cursor: pointer; font: inherit; padding: 0; text-align: left; overflow-wrap: anywhere; }
+.sb-summary { margin: 0; }
+.sb-status[data-tone='error'] { color: var(--color-rose); }
+.sb-status[data-tone='loading'] { color: var(--color-cyan); }
+.setup-pager { align-items: center; }
+
+/* ---- Simulate page ---- */
+.sim-header-main { display: grid; gap: 8px; min-width: 0; flex: 1 1 420px; }
+.sim-header-main > p { margin: 0; }
+.sim-setup-picker { display: grid; gap: 4px; max-width: 480px; color: var(--text-secondary); font-size: 0.75rem; font-weight: 600; }
+.sim-setup-picker select { width: 100%; min-width: 0; box-sizing: border-box; }
+#sim-import dl { margin-top: 8px; }
+#sim-account-card { grid-column: 1 / -1; }
+#setup-library .research-note a { color: var(--accent-cyan, #58a6ff); }
+.sim-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; flex-wrap: wrap; }
+.sim-header h1 { margin: 0; font-size: clamp(1.4rem, 3vw, 2rem); overflow-wrap: anywhere; }
+.sim-header-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.sim-header .btn, .sim-run-row .btn { text-decoration: none; }
+.sim-form { display: grid; gap: 14px; min-width: 0; }
+.sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; min-width: 0; }
+.sim-card { display: grid; align-content: start; gap: 10px; min-width: 0; margin: 0; padding: 12px 14px 14px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-surface); }
+.sim-card legend { padding: 0 6px; color: var(--text-secondary); font-size: 0.75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.sim-card label { display: grid; gap: 4px; min-width: 0; color: var(--text-secondary); font-size: 0.75rem; font-weight: 600; }
+.sim-card select, .sim-card input[type='number'], .sim-card input[type='date'], .sim-card input[type='text'] { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
+.sim-card .sim-check { display: flex; align-items: flex-start; gap: 8px; font-weight: 500; }
+.sim-card .sim-check input { margin-top: 3px; }
+.sim-help { margin: 0; color: var(--text-muted); font-size: 11px; line-height: 1.45; overflow-wrap: anywhere; }
+.sim-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); gap: 8px; min-width: 0; }
+.sim-risk-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.sim-risk-save { display: grid; gap: 6px; }
+.sim-risk-note { min-height: 1.2em; }
+.sim-risk-note[data-tone='error'] { color: var(--color-rose); }
+.sim-risk-note[data-tone='success'] { color: var(--color-green); }
+.sim-run-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+#sim-run[disabled] { opacity: .55; cursor: not-allowed; }
+.sim-results-wrap { display: grid; gap: 16px; min-width: 0; }
+.sim-results-stale { opacity: .55; }
+.sim-provenance { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 8px 16px; margin: 0; }
+.sim-provenance div { min-width: 0; padding: 8px 10px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-surface-elevated); }
+.sim-provenance dt { color: var(--text-muted); font-size: 10px; text-transform: uppercase; letter-spacing: .04em; }
+.sim-provenance dd { margin: 3px 0 0; font-size: 12px; overflow-wrap: anywhere; }
+.sim-layers { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+.sim-layer { display: grid; gap: 2px; min-width: 130px; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 7px; background: var(--bg-surface-elevated); }
+.sim-layer span { color: var(--text-muted); font-size: 10px; text-transform: uppercase; letter-spacing: .04em; }
+.sim-layer strong { font-size: 1.15rem; }
+.sim-layer small { color: var(--text-muted); font-size: 10px; }
+.sim-layer-arrow { align-self: center; color: var(--text-muted); }
+.sim-coverage-list { margin: 6px 0 0; padding-left: 18px; }
+.sim-scale-note { margin: 0; }
+@media (max-width: 760px) { .sim-layer-arrow { display: none; } }
+
+/* Simulate: exit management parameters (only the chosen strategy's fields are shown) */
+.sim-exit-params { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 12px; }
+.sim-exit-params[hidden], .sim-exit-params label[hidden] { display: none; }

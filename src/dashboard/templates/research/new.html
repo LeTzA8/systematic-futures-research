@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}New Research Experiment · Backtest Research Dashboard{% endblock %}
+{% block head %}<link rel='stylesheet' href='{{ url_for('static', filename='css/research.css') }}'>{% endblock %}
+{% block content %}
+<section class='research-page' data-research-page='new'>
+    {% include 'research/_legacy_nav.html' %}
+    <header class='research-hero'><div><p class='research-eyebrow'>New experiment</p><h1>Configure Combination Research</h1><p>Search rules on discovery data, then evaluate only the frozen selected candidates on confirmation.</p></div></header>
+    <div id='research-new-status' class='research-status' role='status' aria-live='polite'>Loading configuration…</div>
+    <section class='research-panel'>
+        <h2>Dataset / Population</h2>
+        <div class='research-form-grid'>
+            <label>Dataset<select id='research-dataset' class='form-select'></select><small>Canonical stored setup population.</small></label>
+            <label>Target R
+                <div class='research-target-select-row' style='display:flex;gap:0.5rem;align-items:center;'>
+                    <select id='research-target' class='form-select' style='flex:1;'></select>
+                    <button id='research-target-new-btn' class='btn btn-secondary btn-sm' type='button' title='Generate results for a new target'>+ New Target</button>
+                </div>
+                <small>Select a stored target or generate fixed-R results for a new target.</small>
+            </label>
+        </div>
+        <div id='research-target-generate-panel' class='research-panel' hidden style='margin-top:1rem;'>
+            <div style='display:flex;gap:0.5rem;align-items:center;margin-bottom:0.75rem;flex-wrap:wrap;'>
+                <label for='research-custom-target-input' style='margin:0;font-size:0.875rem;'>Target R to generate:</label>
+                <input id='research-custom-target-input' class='form-input' type='number' min='0.25' max='20' step='0.25' placeholder='e.g. 2.5' style='max-width:120px;'>
+                <button id='research-custom-target-check' class='btn btn-primary btn-sm' type='button'>Check / Generate</button>
+                <button id='research-custom-target-cancel' class='btn btn-secondary btn-sm' type='button'>Cancel</button>
+            </div>
+            <div id='research-fixed-r-card' hidden></div>
+        </div>
+        <div id='research-period-preview' class='research-period-preview'>Estimate the experiment to resolve discovery and confirmation dates.</div>
+    </section>
+    <section class='research-panel'>
+        <h2>Search Configuration</h2>
+        <form id='research-experiment-form'>
+            <div class='research-form-grid'>
+                <label>Discovery end<input id='research-discovery-end' class='form-input' type='date' required></label>
+                <label>Max depth<select id='research-max-depth' class='form-select'></select></label>
+                <label>Minimum total<input id='research-min-total' class='form-input' type='number' min='0' step='1' required></label>
+                <label>Minimum decided<input id='research-min-decided' class='form-input' type='number' min='1' step='1' required></label>
+                <label>Minimum retained %<input id='research-min-retained' class='form-input' type='number' min='0' max='100' step='0.5' required></label>
+                <label>Top K<input id='research-top-k' class='form-input' type='number' min='1' max='1000' step='1' required></label>
+                <label>Backend<select id='research-backend' class='form-select'><option value='auto'>Auto (CPU)</option><option value='cpu'>CPU</option></select></label>
+            </div>
+            <div class='research-option-row'>
+                <label class='research-check'><input id='research-force' type='checkbox'> Force recomputation</label>
+            </div>
+            <div class='research-actions'><button id='research-estimate' class='btn btn-secondary' type='button'>Estimate Search</button><button id='research-run' class='btn btn-primary' type='submit'>Run Research</button></div>
+        </form>
+    </section>
+    <section id='research-estimate-panel' class='research-panel' hidden>
+        <div class='research-section-heading'><div><p class='research-kicker'>Pre-run estimate</p><h2>Search Plan</h2></div><strong id='research-estimate-total'>—</strong></div>
+        <div id='research-estimate-metrics' class='research-metric-grid'></div>
+        <div id='research-depth-estimate' class='research-depth-grid'></div>
+        <div id='research-estimate-warnings'></div>
+        <p class='research-note'>Runtime estimate unavailable until the run starts. Live ETA uses measured combination throughput.</p>
+    </section>
+    <section id='research-progress-panel' class='research-panel' hidden>
+        <div class='research-section-heading'><div><p class='research-kicker'>Live job</p><h2>Combination Search</h2></div><button id='research-cancel' class='btn btn-danger' type='button'>Cancel</button></div>
+        <div data-job-progress></div>
+        <div id='research-completion' class='research-completion' hidden></div>
+    </section>
+</section>
+{% endblock %}
+{% block page_scripts %}<script type='module' src='{{ url_for('static', filename='js/pages/research-new.js') }}'></script>{% endblock %}

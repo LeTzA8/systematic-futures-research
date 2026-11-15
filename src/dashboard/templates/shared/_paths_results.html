@@ -1,0 +1,51 @@
+{# Strategy 30-day path results. Shared by the Candidate Workspace and the setup Simulate page; element IDs are
+   the contract of the exported renderers in static/js/pages/candidate/paths-render.js. #}
+    <div id='paths-content' class='research-page' hidden>
+        <!-- Gross vs Net Summary Matrix -->
+        <section class='research-panel'>
+            <div class='research-section-heading'>
+                <div><h2>30-Day Evaluation Summary</h2><p id='paths-summary-sub'>Performance across historical 30-calendar-day start points.</p></div>
+            </div>
+            <div id='paths-summary-container'></div>
+        </section>
+
+        <!-- Visualizations -->
+        <div class='candidate-two-col'>
+            <section class='research-panel'>
+                <div class='research-section-heading'><div><h2>Representative Real Paths</h2><p>Actual historical windows closest to key percentiles (Gross and Net).</p></div></div>
+                <div id='paths-chart' class='candidate-chart'></div>
+                <div id='paths-legend' class='candidate-chart-legend'></div>
+            </section>
+            <section class='research-panel'>
+                <div class='research-section-heading'><div><h2>Terminal-R Distribution</h2><p id='paths-dist-sub'>—</p></div></div>
+                <div id='paths-distribution'></div>
+                <p id='paths-benchmark' class='research-note'></p>
+            </section>
+        </div>
+
+        <!-- Historical Evaluation Window Table -->
+        <section class='research-panel'>
+            <div class='research-section-heading'>
+                <div><h2>All Historical Start Windows (<span id='paths-table-count'>0</span>)</h2><p>Click a header to sort. Setup IDs open the Setups workspace.</p></div>
+            </div>
+            <div class='research-table-wrap candidate-table-tall'>
+                <table id='paths-table'>
+                    <thead><tr>
+                        <th class='sortable' data-sort='path_id'>#</th>
+                        <th class='sortable' data-sort='start_date'>Start Date</th>
+                        <th class='sortable' data-sort='end_date'>End Date</th>
+                        <th class='sortable' data-sort='trade_count'>Trades</th>
+                        <th class='sortable' data-sort='gross_terminal_r'>Gross Term R</th>
+                        <th class='sortable' data-sort='net_terminal_r'>Net Term R</th>
+                        <th class='sortable' data-sort='gross_max_drawdown_r'>Gross Max DD</th>
+                        <th class='sortable' data-sort='net_max_drawdown_r'>Net Max DD</th>
+                        <th class='sortable' data-sort='gross_max_runup_r'>Gross Runup</th>
+                        <th class='sortable' data-sort='net_max_runup_r'>Net Runup</th>
+                        <th>First Setup</th>
+                        <th>Last Setup</th>
+                    </tr></thead>
+                    <tbody id='paths-body'></tbody>
+                </table>
+            </div>
+        </section>
+    </div>

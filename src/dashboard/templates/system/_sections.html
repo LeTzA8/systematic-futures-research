@@ -1,0 +1,65 @@
+{# The System status sections, rendered by system.js. Included by /system and by Settings > System: one implementation. #}
+    <div class='status-hero-actions'>
+        <span id='system-checked' class='status-muted' aria-live='polite'></span>
+        <button id='system-refresh' class='btn btn-secondary' type='button'>Refresh</button>
+    </div>
+
+    <div id='system-status' class='status-banner' role='status' aria-live='polite'>Loading system status…</div>
+
+    <nav class='status-anchors' aria-label='System sections'>
+        <a href='#system-health'>Health</a>
+        <a href='#system-database'>Database</a>
+        <a href='#system-datasets'>Canonical data</a>
+        <a href='#system-derived'>Derived data</a>
+        <a href='#system-replay'>Replay coverage</a>
+        <a href='#system-research'>Research stores</a>
+        <a href='#system-versions'>Versions</a>
+        <a href='#system-jobs'>Jobs</a>
+        <a href='#system-diagnostics'>Diagnostics</a>
+    </nav>
+
+    <section class='status-panel' id='system-health' aria-labelledby='system-health-title'>
+        <div class='status-panel-heading'><h2 id='system-health-title'>Health</h2><span id='system-health-chip'></span></div>
+        <div id='system-health-body' data-section='health'><p class='status-loading'>Loading…</p></div>
+    </section>
+
+    <section class='status-panel' id='system-database' aria-labelledby='system-database-title'>
+        <div class='status-panel-heading'><h2 id='system-database-title'>Database</h2></div>
+        <div id='system-database-body' data-section='database'><p class='status-loading'>Loading…</p></div>
+    </section>
+
+    <section class='status-panel' id='system-datasets' aria-labelledby='system-datasets-title'>
+        <div class='status-panel-heading'><div><h2 id='system-datasets-title'>Canonical datasets</h2><p>Setups and market bars. Bar timestamps are UTC.</p></div></div>
+        <div id='system-datasets-body' data-section='datasets'><p class='status-loading'>Loading…</p></div>
+    </section>
+
+    <section class='status-panel' id='system-derived' aria-labelledby='system-derived-title'>
+        <div class='status-panel-heading'><div><h2 id='system-derived-title'>Derived datasets and feature stores</h2><p>Rebuildable from the canonical data; never canonical truth.</p></div></div>
+        <div id='system-derived-body' data-section='derived'><p class='status-loading'>Loading…</p></div>
+    </section>
+
+    <section class='status-panel' id='system-replay' aria-labelledby='system-replay-title'>
+        <div class='status-panel-heading'><div><h2 id='system-replay-title'>Replay coverage</h2><p>Stored outcomes only. Nothing is generated from this page.</p></div></div>
+        <div id='system-replay-body' data-section='replay'><p class='status-loading'>Loading…</p></div>
+    </section>
+
+    <section class='status-panel' id='system-research' aria-labelledby='system-research-title'>
+        <div class='status-panel-heading'><div><h2 id='system-research-title'>Research stores</h2><p>Counts of what has been saved; not an assessment of any result.</p></div></div>
+        <div id='system-research-body' data-section='research'><p class='status-loading'>Loading…</p></div>
+    </section>
+
+    <section class='status-panel' id='system-versions' aria-labelledby='system-versions-title'>
+        <div class='status-panel-heading'><div><h2 id='system-versions-title'>Versions</h2><p>Versions defined in code compared with those stored alongside the data.</p></div></div>
+        <div id='system-versions-body' data-section='versions'><p class='status-loading'>Loading…</p></div>
+    </section>
+
+    <section class='status-panel' id='system-jobs' aria-labelledby='system-jobs-title'>
+        <div class='status-panel-heading'><h2 id='system-jobs-title'>Background jobs</h2></div>
+        <div id='system-jobs-body' data-section='jobs'><p class='status-loading'>Loading…</p></div>
+    </section>
+
+    <section class='status-panel' id='system-diagnostics' aria-labelledby='system-diagnostics-title'>
+        <div class='status-panel-heading'><h2 id='system-diagnostics-title'>Environment and diagnostics</h2></div>
+        <div id='system-diagnostics-body' data-section='warnings'><p class='status-loading'>Loading…</p></div>
+        <div id='system-environment-body' data-section='environment'></div>
+    </section>

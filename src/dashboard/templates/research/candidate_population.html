@@ -1,0 +1,49 @@
+{% extends 'research/candidate_base.html' %}
+{% block tab_content %}
+<section id='candidate-population' class='research-page' data-candidate-tab='population'>
+    <section class='research-panel'>
+        <div class='candidate-controls'>
+            <div>
+                <span>Period</span>
+                <div id='population-period' class='research-segments' role='group' aria-label='Population period'>
+                    <button type='button' data-period='all'>All</button>
+                    <button type='button' data-period='discovery'>Discovery</button>
+                    <button type='button' data-period='confirmation'>Confirmation</button>
+                </div>
+            </div>
+            <div id='population-semantics' class='candidate-semantics'></div>
+        </div>
+    </section>
+
+    <div id='population-untested-notice' class='candidate-notice' role='note' hidden></div>
+
+    <section class='research-panel'>
+        <div class='research-section-heading'>
+            <div><h2>Candidate Rule (read-only)</h2><p>The frozen rule plus the run's persisted period bounds. Membership never changes with the lens.</p></div>
+            <div class='candidate-actions'>
+                <a id='population-browse' class='btn btn-secondary' aria-disabled='true' tabindex='-1' style='pointer-events:none;opacity:0.6;'>Browse Setups</a>
+                <a id='population-explorer' class='btn btn-secondary' aria-disabled='true' tabindex='-1' style='pointer-events:none;opacity:0.6;'>Open Editable Copy in Explorer</a>
+            </div>
+        </div>
+        <div id='population-filters' class='candidate-rule'>Loading…</div>
+        <p class='research-note'>Browse Setups keeps this exact period and population. Explorer opens an editable copy; changing its filters never modifies the frozen candidate. When a break-even lens is active, both destinations clearly use unmanaged population outcomes.</p>
+    </section>
+
+    <div id='population-state' hidden></div>
+
+    <section id='population-results' class='research-panel' hidden>
+        <div class='research-section-heading'>
+            <div><h2 id='population-title'>Matched Population vs Baseline</h2><p id='population-subtitle'>Stored replay outcomes; no replay is run.</p></div>
+            <span id='population-period-badge' class='candidate-badge'></span>
+        </div>
+        <div class='research-table-wrap'>
+            <table id='population-table' class='candidate-compare-table'>
+                <thead><tr><th>Metric</th><th>Candidate population</th><th>Baseline (all setups, same period)</th><th>Candidate − Baseline</th></tr></thead>
+                <tbody id='population-body'></tbody>
+            </table>
+        </div>
+        <p id='population-features-warning' class='research-note' hidden></p>
+    </section>
+</section>
+{% endblock %}
+{% block tab_script %}<script type='module' src='{{ url_for('static', filename='js/pages/candidate/population.js') }}'></script>{% endblock %}

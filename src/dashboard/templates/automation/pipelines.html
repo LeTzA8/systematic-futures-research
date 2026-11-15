@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Research → Automation · Backtest Research Dashboard{% endblock %}
+{% block head %}
+<link rel='stylesheet' href='{{ url_for('static', filename='css/research.css') }}'>
+<link rel='stylesheet' href='{{ url_for('static', filename='css/automation.css') }}'>
+{% endblock %}
+{% block content %}
+<section class='research-page' data-automation-page='pipelines'>
+    {% set active_subpage = 'pipelines' %}
+    {% include 'automation/_nav.html' %}
+    <header class='research-hero'>
+        <div>
+            <p class='research-eyebrow'>Orchestration</p>
+            <h1>Research → Automation</h1>
+            <p>One button runs Research, freezes the Research candidates you selected and hands them to Automation. It orchestrates the two existing engines, which stay separate: Research decides <em>what to trade</em>, Automation decides <em>how to deploy and manage it</em>.</p>
+        </div>
+        <div>
+            <a class='btn btn-primary' id='pipe-new-link' href='{{ url_for('automation_pipeline_new_page') }}'>New Research → Automation</a>
+        </div>
+    </header>
+
+    <section class='research-panel'>
+        <div class='research-section-heading'>
+            <div>
+                <h2>Research → Automation Pipelines</h2>
+                <p>Each row only links to its Research run and its Automation run; their results are never copied.</p>
+            </div>
+        </div>
+        <div id='pipe-list-status' class='research-status' role='status' aria-live='polite'>Loading pipelines…</div>
+        <div class='research-table-wrap'>
+            <table id='pipe-table' hidden>
+                <thead>
+                    <tr><th>Created</th><th>Pipeline</th><th>Research</th><th>Candidates</th><th>Automation</th><th>Final</th><th></th></tr>
+                </thead>
+                <tbody id='pipe-body'></tbody>
+            </table>
+        </div>
+        <p id='pipe-empty' class='research-note' hidden>No Research → Automation pipeline yet.</p>
+    </section>
+</section>
+{% endblock %}
+{% block page_scripts %}
+<script type='module' src='{{ url_for('static', filename='js/pages/automation/pipelines.js') }}'></script>
+{% endblock %}

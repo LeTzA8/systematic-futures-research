@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Research · Backtest Research Dashboard{% endblock %}
+{% block head %}<link rel='stylesheet' href='{{ url_for('static', filename='css/research.css') }}'>{% endblock %}
+{% block content %}
+<section class='research-page' data-research-page='landing'>
+    {% include 'research/_legacy_nav.html' %}
+    <header class='research-hero'>
+        <div><p class='research-eyebrow'>Research workspace</p><h1>Research Runs</h1><p>Review saved combination searches, monitor the active job, or define the next experiment.</p></div>
+        <a class='btn btn-primary' href='{{ url_for('research_new_page') }}'>New Experiment</a>
+    </header>
+    <section id='research-active-job' class='research-panel' hidden>
+        <div class='research-section-heading'><div><p class='research-kicker'>Active job</p><h2>Combination Research</h2></div><a href='{{ url_for('research_new_page') }}'>Open progress view</a></div>
+        <div data-job-progress></div>
+    </section>
+    <div id='research-landing-status' class='research-status' role='status' aria-live='polite'>Loading research runs…</div>
+    <section class='research-panel'>
+        <div class='research-section-heading'><div><h2>Saved Runs</h2><p>Frozen configurations and their persisted candidate results.</p></div><span id='research-run-count'>—</span></div>
+        <div class='research-table-wrap'><table id='research-runs-table'><thead><tr><th>Run</th><th>Target</th><th>Discovery</th><th>Confirmation</th><th>Evaluated</th><th>Eligible</th><th>Pareto</th><th>Confirmed</th><th>Runtime</th><th>Created</th></tr></thead><tbody id='research-runs-body'><tr><td colspan='10'>Loading…</td></tr></tbody></table></div>
+    </section>
+</section>
+{% endblock %}
+{% block page_scripts %}<script type='module' src='{{ url_for('static', filename='js/pages/research-index.js') }}'></script>{% endblock %}

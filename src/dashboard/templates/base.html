@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>{% block title %}Backtest Research Dashboard{% endblock %}</title>
+    <link rel='icon' href='data:,'>
+    <link rel='stylesheet' href='{{ url_for('static', filename='css/dashboard.css') }}'>
+    <link rel='stylesheet' href='{{ url_for('static', filename='css/shell.css') }}'>
+    {% block head %}{% endblock %}
+</head>
+<body class='shell-body'>
+    <header class='shell-header'>
+        <a class='shell-brand' href='{{ url_for('strategy_setups_page') }}' aria-label='Backtest Research Dashboard'>
+            <span class='shell-brand-mark' aria-hidden='true'>BT</span>
+            <span>Research Dashboard</span>
+        </a>
+        <nav class='shell-nav' aria-label='Primary navigation'>
+            <a href='{{ url_for('strategy_setups_page') }}' {% if active_page in ('setups', 'strategy_setups') %}aria-current='page'{% endif %}>Setups</a>
+            <a href='{{ url_for('simulate_page') }}' {% if active_page == 'simulate' %}aria-current='page'{% endif %}>Simulate</a>
+            <a href='{{ url_for('research_page') }}' {% if active_page == 'research' %}aria-current='page'{% endif %}>Research</a>
+            <a href='{{ url_for('automation_page') }}' {% if active_page == 'automation' %}aria-current='page'{% endif %}>Automation</a>
+            <a href='{{ url_for('settings_page') }}' {% if active_page == 'settings' %}aria-current='page'{% endif %}>Settings</a>
+        </nav>
+        <a class='shell-jobs' data-job-indicator role='status' aria-live='polite' href='{{ url_for('research_page') }}'>Jobs: checking</a>
+    </header>
+    <main class='shell-main'>
+        {% block content %}{% endblock %}
+    </main>
+    <script type='module' src='{{ url_for('static', filename='js/shell.js') }}'></script>
+    {% block page_scripts %}{% endblock %}
+</body>
+</html>

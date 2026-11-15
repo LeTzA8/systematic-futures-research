@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+{% block title %}Simulate · Backtest Research Dashboard{% endblock %}
+{% block head %}
+<link rel='stylesheet' href='{{ url_for('static', filename='css/research.css') }}'>
+<link rel='stylesheet' href='{{ url_for('static', filename='css/candidate.css') }}'>
+<link rel='stylesheet' href='{{ url_for('static', filename='css/strategies.css') }}'>
+{% endblock %}
+{% block content %}
+<section id='simulate-page' class='research-page' data-setup-definition-id='{{ initial_setup_id }}'>
+    <nav class='candidate-breadcrumb' aria-label='Breadcrumb'>
+        <a href='{{ url_for('strategy_setups_page') }}'>Setups</a>
+        <span class='candidate-breadcrumb-sep' aria-hidden='true'>›</span>
+        <a id='sim-setup-link' href='{{ url_for('strategy_setups_page') }}' hidden>Setup</a>
+        <span id='sim-setup-link-sep' class='candidate-breadcrumb-sep' aria-hidden='true' hidden>›</span>
+        <span aria-current='page'>Simulate</span>
+    </nav>
+
+    <header class='research-panel sim-header'>
+        <div class='sim-header-main'>
+            <p class='research-eyebrow'>Simulate</p>
+            <h1>Simulate <span id='sim-setup-name'>{{ '…' if initial_setup_id else '' }}</span></h1>
+            <p class='research-note setup-help'>What happens if I trade these opportunities under these rules? Choose a Setup Dataset, then the trading, execution, risk and account rules; outcomes come from stored replay.</p>
+            <label class='sim-setup-picker' for='sim-setup-select'>Setup Dataset
+                <select id='sim-setup-select' class='form-select' aria-label='Setup Dataset'>
+                    <option value=''>Loading setups…</option>
+                </select>
+            </label>
+            <div id='sim-setup-badges' class='sim-header-badges'></div>
+            <p class='research-note setup-help'><strong>Setup matches</strong>: historical opportunities satisfying this setup's point-in-time conditions. <strong>Trades taken</strong>: opportunities actually traded after stateful trading and account rules.</p>
+        </div>
+        <a id='sim-view-setup' class='btn btn-secondary' href='{{ url_for('strategy_setups_page') }}' hidden>View Setup</a>
+    </header>
+    <aside id='sim-import' class='candidate-notice' data-tone='info' role='note' hidden></aside>
+    <div id='sim-load-state' hidden></div>
+    <div id='sim-pick-prompt' class='research-status' hidden>Choose a Setup Dataset above to configure and run a simulation. <a href='{{ url_for('strategy_setups_page') }}'>Create or review setups</a>.</div>
+
+    <form id='sim-form' class='sim-form' novalidate hidden>
+        <div class='sim-grid'>
+            <fieldset class='sim-card' id='sim-mode-card'>
+                <legend>Simulation mode</legend>
+                <div id='sim-mode' class='research-segments' role='group' aria-label='Simulation mode'>
+                    <button type='button' data-mode='strategy' class='active' aria-pressed='true'>Strategy</button>
+                    <button type='button' data-mode='prop' aria-pressed='false'>Prop Evaluation</button>
+                </div>
+                <p id='sim-mode-help' class='sim-help'>How the setup performed over each historical 30-day window, in R and net of fees and execution penalty.</p>
+            </fieldset>
+
+            <fieldset class='sim-card' id='sim-trading-card'>
+                <legend>Trading policy</legend>
+                <label class='sim-check'><input id='sim-one-trade' type='checkbox'> <span>One trade per session</span></label>
+                <p class='sim-help'>A trading policy decides whether a matched opportunity may be traded, given what was already traded. It is not a setup condition. Off: every matched opportunity is traded (the existing behaviour). On: the first trade taken in each session is the only one; later matches that session are skipped.</p>
+            </fieldset>
+
+            <fieldset class='sim-card' id='sim-execution-card'>
+                <legend>Execution</legend>
+                <label>Direction
+                    <select id='sim-direction' class='form-select form-select-sm'><option value='original'>Original</option><option value='reverse'>Reverse</option></select>
+                </label>
+                <label>Break-even
+                    <select id='sim-break-even' class='form-select form-select-sm'><option value='off'>Off</option></select>
+                </label>
+                <label id='sim-exit-wrap' hidden>Exit management
+                    <select id='sim-exit' class='form-select form-select-sm'></select>
+                </label>
+                <div id='sim-exit-params' class='sim-exit-params' hidden>
+                    <label data-exit-field='be_arm'>Break-even arm (R)<input id='sim-exit-be-arm' class='form-input' type='number' min='0.05' step='0.05'></label>
+                    <label data-exit-field='trail_arm'>Trail arm (R)<input id='sim-exit-trail-arm' class='form-input' type='number' min='0.05' step='0.05'></label>
+                    <label data-exit-field='trail_mode'>Trail type
+                        <select id='sim-exit-trail-mode' class='form-select form-select-sm'></select>
+                    </label>
+                    <label data-exit-field='trail_dist'>Trail distance (R)<input id='sim-exit-trail-dist' class='form-input' type='number' min='0.05' step='0.05'></label>
+                    <label data-exit-field='lock_arm'>Lock arm (R)<input id='sim-exit-lock-arm' class='form-input' type='number' min='0.05' step='0.05'></label>
+                    <label data-exit-field='lock_r'>Locked profit (R)<input id='sim-exit-lock' class='form-input' type='number' min='0' step='0.05'></label>
+                </div>
+                <p id='sim-exit-help' class='sim-help' hidden></p>
+                <label>Fee profile
+                    <select id='sim-fee-profile' class='form-select form-select-sm'></select>
+                </label>
+                <label>Execution penalty
+                    <select id='sim-penalty-profile' class='form-select form-select-sm'></select>
+                </label>
+                <label>Replay target
+                    <select id='sim-target-r' class='form-select form-select-sm'></select>
+                </label>
+                <p id='sim-execution-note' class='sim-help'>Outcomes come from stored replay results; nothing is re-replayed.</p>
+                <p id='sim-lens-notice' class='candidate-notice' data-tone='warn' role='note' hidden></p>
+            </fieldset>
+
+            <fieldset class='sim-card' id='sim-risk-card'>
+                <legend>Risk</legend>
+                <label>Risk preset
+                    <select id='sim-risk-preset' class='form-select form-select-sm'></select>
+                </label>
+                <p id='sim-risk-type' class='sim-help'></p>
+                <label data-risk-field='fixed'>Risk amount ($)<input id='sim-risk-usd' class='form-input' type='number' min='1' step='50'></label>
+                <label data-risk-field='buffer_divisor'>Divisor<input id='sim-risk-divisor' class='form-input' type='number' min='0.1' step='0.5'></label>
+                <label data-risk-field='buffer_divisor'>Minimum risk ($)<input id='sim-risk-floor' class='form-input' type='number' min='0' step='50'></label>
+                <div class='sim-risk-actions'>
+                    <button id='sim-risk-edit' type='button' class='btn btn-secondary btn-sm'>Edit Draft</button>
+                    <button id='sim-risk-discard' type='button' class='btn btn-secondary btn-sm' hidden>Discard Draft</button>
+                </div>
+                <div id='sim-risk-save' class='sim-risk-save' hidden>
+                    <label>Preset name<input id='sim-risk-name' class='form-input' type='text' maxlength='120' placeholder='e.g. Buffer / 6 · no floor'></label>
+                    <button id='sim-risk-save-button' type='button' class='btn btn-secondary btn-sm'>Save New Preset</button>
+                </div>
+                <p id='sim-risk-note' class='sim-help sim-risk-note' role='status'></p>
+                <p class='sim-help'>Saved presets are immutable: to change a value, edit a draft and save it as a new preset.</p>
+            </fieldset>
+
+            <fieldset class='sim-card' id='sim-account-card' hidden>
+                <legend>Account</legend>
+                <div id='sim-rulebook-editor'></div>
+                <label class='sim-check'><input id='sim-compare' type='checkbox'> <span>Compare account sizes (50K / 100K / 150K)</span></label>
+                <p class='sim-help'>The account only matters in Prop Evaluation. Comparing account sizes runs the built-in 50K / 100K / 150K templates side by side.</p>
+            </fieldset>
+
+            <fieldset class='sim-card' id='sim-period-card'>
+                <legend>Period</legend>
+                <label>Period
+                    <select id='sim-period' class='form-select form-select-sm'>
+                        <option value='full'>Full available period</option>
+                        <option value='custom'>Custom range</option>
+                    </select>
+                </label>
+                <div id='sim-period-custom' class='sim-row' hidden>
+                    <label>From<input id='sim-period-start' class='form-input' type='date'></label>
+                    <label>To<input id='sim-period-end' class='form-input' type='date'></label>
+                </div>
+                <p id='sim-period-help' class='sim-help'>Windows are fixed 30 calendar days, [D, D+30). Start dates come from the CME session calendar, limited to the period and to dates with market data.</p>
+            </fieldset>
+
+            <fieldset class='sim-card' id='sim-starts-card'>
+                <legend>Start paths</legend>
+                <label>Start paths
+                    <select id='sim-starts' class='form-select form-select-sm'>
+                        <option value='all'>All eligible paths</option>
+                        <option value='250'>250</option>
+                        <option value='100'>100</option>
+                        <option value='50'>50</option>
+                        <option value='custom'>Custom</option>
+                    </select>
+                </label>
+                <label id='sim-starts-custom-wrap' hidden>Number of paths<input id='sim-starts-custom' class='form-input' type='number' min='1' step='1' placeholder='N'></label>
+                <p id='sim-starts-help' class='sim-help'>All eligible paths is the default. Sampling is an optional speed choice: it picks evenly spaced start dates deterministically.</p>
+            </fieldset>
+        </div>
+
+        <div class='sim-run-row'>
+            <button id='sim-run' type='submit' class='btn btn-primary' disabled>Run Simulation</button>
+            <span id='sim-run-hint' class='sim-help'>One setup, one configuration, one run.</span>
+        </div>
+    </form>
+
+    <div id='sim-stale' class='candidate-notice' data-tone='warn' role='status' hidden>Settings changed since the last run. Run Simulation again to refresh these results.</div>
+    <div id='sim-state' hidden></div>
+
+    <div id='sim-results' class='sim-results-wrap' hidden>
+        <section class='research-panel' aria-labelledby='sim-provenance-title'>
+            <h2 id='sim-provenance-title'>Simulation provenance</h2>
+            <dl id='sim-provenance' class='sim-provenance'></dl>
+        </section>
+        <section class='research-panel' aria-labelledby='sim-layers-title'>
+            <h2 id='sim-layers-title'>Opportunity layers</h2>
+            <div id='sim-layers' class='sim-layers'></div>
+            <p class='research-note sim-scale-note'><strong>Setup matches</strong> are the raw historical population. <strong>Trades taken</strong> are the opportunities actually traded after the trading policy and the account's own rules. Different layers, deliberately.</p>
+        </section>
+        <div id='sim-coverage' class='candidate-notice' data-tone='warn' role='note' hidden></div>
+
+        <div id='sim-strategy-results' hidden>
+            <aside class='candidate-notice' data-tone='info'>
+                <strong>Historical start windows overlap and are not independent trials.</strong>
+                <p id='sim-strategy-dependence'>This analysis measures historical start-date sensitivity under fixed 30-calendar-day evaluation windows, not Monte Carlo independent random trials. The realised chronological trade sequence is preserved.</p>
+            </aside>
+            <div id='paths-net-notice' class='candidate-notice' data-tone='warn' hidden></div>
+            {% include 'shared/_paths_results.html' %}
+        </div>
+
+        <div id='sim-prop-results' class='prop-analysis' hidden>
+            <aside id='prop-lens-notice' class='candidate-notice' data-tone='warn' hidden></aside>
+            <aside class='candidate-notice' data-tone='info'>
+                <strong>Historical 30-day windows overlap and are not independent trials.</strong>
+                <p>Pass / fail / expire frequencies are descriptive history for this setup, not a probability of passing. Setups chosen after looking at history may carry selection bias. Execution penalties are deterministic sensitivity assumptions, not measured bid/ask slippage.</p>
+            </aside>
+            {% include 'shared/_prop_results.html' %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+{% block page_scripts %}<script type='module' src='{{ url_for('static', filename='js/pages/strategies/simulate.js') }}'></script>{% endblock %}

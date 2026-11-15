@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+{% block title %}Automation Run {{ run_id }} · Backtest Research Dashboard{% endblock %}
+{% block head %}
+<link rel='stylesheet' href='{{ url_for('static', filename='css/research.css') }}'>
+<link rel='stylesheet' href='{{ url_for('static', filename='css/automation.css') }}'>
+{% endblock %}
+{% block content %}
+<section class='research-page' data-automation-page='run' data-run-id='{{ run_id }}'>
+    {% set active_subpage = 'runs' %}
+    {% include 'automation/_nav.html' %}
+    <nav class='candidate-breadcrumb' aria-label='Breadcrumb'>
+        <a href='{{ url_for('automation_runs_page') }}'>Runs</a>
+        <span class='candidate-breadcrumb-sep' aria-hidden='true'>›</span>
+        <span aria-current='page'>Run {{ run_id }}</span>
+    </nav>
+
+    <header class='research-hero'>
+        <div>
+            <p class='research-eyebrow'>Frozen Automation run</p>
+            <h1 id='auto-run-title'>Loading run…</h1>
+            <p id='auto-run-sub'>—</p>
+            <div id='auto-run-backlinks' class='auto-backlinks'></div>
+        </div>
+    </header>
+
+    <div id='auto-legacy-banner' class='auto-legacy-banner' role='note' hidden></div>
+
+    <section class='research-panel auto-pool-card' id='auto-pool-card' hidden>
+        <div class='research-section-heading'>
+            <div>
+                <h2 id='auto-pool-card-title'>Candidate Pool</h2>
+                <p>The candidates this run froze, taken from the Research runs below. Their Setup, Risk Policy and Direction never varied; only how to deploy them did.</p>
+            </div>
+        </div>
+        <dl class='auto-pool-grid' id='auto-pool-card-counts'></dl>
+        <div class='research-table-wrap'>
+            <table id='auto-pool-card-runs'>
+                <thead><tr><th>Research run</th><th>Taken from the run</th><th>Discovery Pareto</th><th>Unique candidates</th><th>Also found in another run</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <p id='auto-pool-card-note' class='research-note' hidden></p>
+        <div id='auto-pool-card-context' class='auto-context-warning' role='note' hidden></div>
+    </section>
+
+    <section class='research-panel'>
+        <div class='research-section-heading'>
+            <div>
+                <h2>What this run froze</h2>
+                <p>The fixed Research candidates and the exact deployment search space evaluated by this run. Later changes to defaults, Research or Settings never alter it.</p>
+            </div>
+        </div>
+        <div id='auto-frozen-space' class='research-metric-grid'></div>
+        <p class='research-note'>
+            <strong>Anti-overfitting reminder:</strong> Sweeping many historical deployment configurations can select historical noise. Confirmation is evaluated under the frozen configuration to assess stability; it is not another tuning dimension.
+        </p>
+    </section>
+
+    <section class='research-panel' id='auto-frozen-candidates-panel'>
+        <div class='research-section-heading'>
+            <div>
+                <h2>Research candidates (<span id='auto-candidate-total'>0</span>)</h2>
+                <p>Each candidate's Setup, Risk Policy and Direction stayed fixed for every deployment configuration tested on it.</p>
+            </div>
+        </div>
+        <div class='auto-pick-tools' id='auto-cand-tools'>
+            <input id='auto-cand-search' class='form-control form-control-sm' type='search' placeholder='Filter candidates…' aria-label='Filter candidates'>
+            <select id='auto-cand-source-run' class='form-control form-control-sm' aria-label='Source Research run' hidden><option value=''>All source runs</option></select>
+        </div>
+        <div class='research-table-wrap auto-frozen-candidates'>
+            <table id='auto-frozen-candidates'>
+                <thead><tr><th>Setup</th><th>Direction</th><th>Risk policy</th><th>Matched opportunities</th><th>Research sources</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div class='auto-pager' id='auto-cand-pager'>
+            <button type='button' class='btn btn-secondary btn-sm' id='auto-cand-prev'>Previous</button>
+            <span id='auto-cand-info'>Page 1 of 1</span>
+            <button type='button' class='btn btn-secondary btn-sm' id='auto-cand-next'>Next</button>
+        </div>
+    </section>
+
+    <section class='research-panel'>
+        <div class='research-section-heading'>
+            <div>
+                <h2>Filter configurations</h2>
+                <p>Filters run on the server, so they work across the whole run, not just the rows on this page.</p>
+            </div>
+        </div>
+        <div class='filter-bar' id='auto-filter-bar'></div>
+        <div class='filter-bar auto-filter-actions'>
+            <div class='filter-item filter-actions'>
+                <button id='filter-reset-btn' type='button' class='btn btn-secondary btn-sm'>Reset filters</button>
+            </div>
+        </div>
+    </section>
+
+    <section class='research-panel'>
+        <div class='research-section-heading'>
+            <div>
+                <h2><span id='auto-results-title'>Results</span> (<span id='auto-results-count'>0</span>)</h2>
+                <p id='auto-results-sub'>Default order: <strong>Discovery pass rate</strong>, highest first. Confirmation is shown as evaluation and is never the default ranking.</p>
+            </div>
+            <div class='research-segments auto-view-toggle' id='auto-view-toggle' role='group' aria-label='View'>
+                <button type='button' data-view='results' class='active' aria-pressed='true'>Configurations</button>
+                <button type='button' data-view='groups' aria-pressed='false'>Group by Research candidate</button>
+                <button type='button' data-view='source_runs' aria-pressed='false' id='auto-view-source-runs' hidden>Group by source Research run</button>
+            </div>
+        </div>
+        <div id='auto-results-status' class='research-status' role='status' aria-live='polite'>Loading results…</div>
+
+        <div class='research-table-wrap candidate-table-tall'>
+            <table id='auto-results-table' hidden>
+                <thead>
+                    <tr>
+                        <th class='sortable' data-sort='setup_label'>Research candidate</th>
+                        <th class='sortable' data-sort='direction'>Direction</th>
+                        <th>Risk policy</th>
+                        <th class='sortable' data-sort='exit_strategy'>Exit management</th>
+                        <th class='sortable' data-sort='target_r'>Target R</th>
+                        <th>Arm / trail</th>
+                        <th class='sortable' data-sort='dll_usd'>DLL</th>
+                        <th>1 trade / session</th>
+                        <th class='sortable' data-sort='minimum_trading_days'>Min days</th>
+                        <th class='sortable' data-sort='discovery_pass_pct'>Discovery pass %</th>
+                        <th class='sortable auto-eval-col' data-sort='confirmation_pass_pct'>Confirmation pass % (evaluation)</th>
+                        <th class='sortable' data-sort='discovery_fail_pct'>Discovery fail %</th>
+                        <th class='sortable auto-eval-col' data-sort='confirmation_fail_pct'>Confirmation fail %</th>
+                        <th class='sortable' data-sort='discovery_expire_pct'>Expire %</th>
+                        <th>Median days</th>
+                        <th>Median DD</th>
+                        <th title='Share of trades the one-minute bars cannot order (stop vs target in one bar)'>Ambiguous %</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id='auto-results-body'></tbody>
+            </table>
+            <table id='auto-source-runs-table' hidden>
+                <thead>
+                    <tr>
+                        <th>Source Research run</th>
+                        <th>Candidates from this run</th>
+                        <th>Configurations of those candidates</th>
+                        <th>Highest Discovery pass rate among them</th>
+                        <th class='auto-eval-col'>Its Confirmation pass % (evaluation)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id='auto-source-runs-body'></tbody>
+            </table>
+            <table id='auto-groups-table' hidden>
+                <thead>
+                    <tr>
+                        <th>Research candidate</th>
+                        <th>Direction</th>
+                        <th>Risk policy</th>
+                        <th>Research sources</th>
+                        <th>Configurations</th>
+                        <th>Highest Discovery pass rate within this candidate</th>
+                        <th class='auto-eval-col'>Its Confirmation pass % (evaluation)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id='auto-groups-body'></tbody>
+            </table>
+        </div>
+        <div class='auto-pager' id='auto-pager'>
+            <button type='button' class='btn btn-secondary btn-sm' id='auto-page-prev'>Previous</button>
+            <span id='auto-page-info'>Page 1 of 1</span>
+            <button type='button' class='btn btn-secondary btn-sm' id='auto-page-next'>Next</button>
+            <label>Rows per page
+                <select id='auto-page-size' class='form-control form-control-sm'>
+                    <option value='25'>25</option><option value='50' selected>50</option><option value='100'>100</option><option value='200'>200</option>
+                </select>
+            </label>
+        </div>
+    </section>
+</section>
+{% endblock %}
+{% block page_scripts %}
+<script type='module' src='{{ url_for('static', filename='js/pages/automation/run.js') }}'></script>
+{% endblock %}

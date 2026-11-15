@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Research Run {{ run_id }} · Backtest Research Dashboard{% endblock %}
+{% block head %}<link rel='stylesheet' href='{{ url_for('static', filename='css/research.css') }}'>{% endblock %}
+{% block content %}
+<section class='research-page' data-research-page='run' data-run-id='{{ run_id }}'>
+    {% include 'research/_legacy_nav.html' %}
+    <header class='research-hero'><div><p class='research-eyebrow'>Saved research run</p><h1 id='research-run-title'>{{ run_id }}</h1><div id='research-run-subid' class='research-run-subid text-muted font-mono' style='font-size: 0.85rem; margin-top: -0.25rem; margin-bottom: 0.5rem;'>{{ run_id }}</div><p>Frozen candidate membership with optional direction and break-even analysis lenses.</p></div></header>
+    <div id='research-run-status' class='research-status' role='status' aria-live='polite'>Loading run…</div>
+    <div id='research-managed-state' hidden></div>
+    <section class='research-panel'><div id='research-run-context' class='research-context-grid'></div></section>
+    <aside class='research-warning'><strong>Multiple-testing notice.</strong> Combination search explores many historical rules. Discovery performance is expected to be optimistic; confirmation history is later and was not used to generate or select the rule.</aside>
+    <section class='research-panel'>
+        <div class='research-toolbar'>
+            <div class='research-search-box'>
+                <input id='research-candidate-search-input' type='search' class='form-input' placeholder='Search candidate ID or rule...' autocomplete='off' spellcheck='false' style='min-width: 240px;'>
+            </div>
+            <div><span>Candidate view</span><div id='research-view-buttons' class='research-segments'><button data-view='confirmation' type='button'>Confirmed</button><button data-view='pareto' type='button'>Pareto</button><button data-view='eligible' type='button'>All Eligible</button></div></div>
+            <div><span>Direction</span><div id='research-direction-buttons' class='research-segments'><button data-direction='original' type='button'>Original</button><button data-direction='reverse' type='button'>Reverse</button></div></div>
+            <label>Break-Even<select id='research-break-even' class='form-select'><option value='off'>Off</option></select></label>
+            <span id='research-candidate-count'>—</span>
+        </div>
+        <div id='research-structured-search' class='research-structured' role='group' aria-label='Rule structure filters'>
+            <label class='research-count-field'>Conditions<select id='research-condition-count' class='form-select'><option value=''>Any</option></select></label>
+            <div class='research-condition-field'>
+                <label for='research-condition-input'>Rule conditions</label>
+                <div class='research-picker'>
+                    <input id='research-condition-input' type='text' class='form-input' role='combobox' aria-autocomplete='list' aria-expanded='false' aria-controls='research-condition-listbox' placeholder='Search/add condition...' autocomplete='off' spellcheck='false'>
+                    <ul id='research-condition-listbox' class='research-picker-list' role='listbox' aria-label='Matching conditions' hidden></ul>
+                </div>
+            </div>
+            <label class='research-match-field'>Match<select id='research-predicate-match' class='form-select'><option value='contains'>Contains these conditions</option><option value='exact'>Exact conjunction</option></select></label>
+            <button id='research-clear-search' class='btn btn-secondary btn-sm' type='button' hidden>Clear search</button>
+        </div>
+        <div id='research-condition-chips' class='research-chips' aria-label='Selected rule conditions' hidden></div>
+        <div id='research-search-conflict' class='research-search-conflict' role='alert' hidden></div>
+        <div id='research-search-summary' class='research-search-summary' aria-live='polite' hidden></div>
+        <div id='research-exact-match-banner' class='research-exact-banner' hidden></div>
+        <div class='research-table-wrap'><table id='research-candidate-table'><thead><tr class='research-group-row'><th colspan='2'></th><th colspan='6'>Discovery</th><th colspan='5'>Confirmation</th><th colspan='4'></th></tr><tr><th>Rule / Candidate</th><th data-sort='depth'>D</th><th data-sort='discovery_decided'>N</th><th data-sort='discovery_win_rate'>WR</th><th data-sort='discovery_wilson_low'>95% CI</th><th data-sort='discovery_wilson_low'>Wilson low</th><th data-sort='discovery_expectancy_r'>Exp</th><th data-sort='discovery_retained_pct'>Cov</th><th data-sort='confirmation_decided'>N</th><th data-sort='confirmation_win_rate'>WR</th><th data-sort='confirmation_wilson_low'>95% CI</th><th data-sort='confirmation_expectancy_r'>Exp</th><th data-sort='confirmation_retained_pct'>Cov</th><th data-sort='confirmation_minus_discovery_expectancy_r'>Δ Exp</th><th data-sort='is_pareto'>Pareto</th><th>Selection</th><th>Actions</th></tr></thead><tbody id='research-candidate-body'><tr><td colspan='17'>Loading candidates…</td></tr></tbody></table></div>
+        <nav class='research-pagination' aria-label='Candidate result pages'>
+            <button id='research-candidate-previous' class='btn btn-secondary btn-sm' type='button' disabled>Previous</button>
+            <span id='research-candidate-page-label'>—</span>
+            <button id='research-candidate-next' class='btn btn-secondary btn-sm' type='button' disabled>Next</button>
+        </nav>
+    </section>
+    <section id='research-stability' class='research-panel'>
+        <div class='research-section-heading'><div><h2>Run-Level Stability</h2><p>Existing audits for this frozen run. Per-candidate detail lives in each Candidate Workspace › Stability.</p></div><div class='research-actions'><button id='research-stability-run' class='btn btn-secondary' type='button'>Launch Confirmation Audit</button><button id='research-stability-cancel' class='btn btn-danger' type='button' hidden>Cancel Audit</button></div></div>
+        <div id='research-stability-summary'>Loading stability audits…</div>
+    </section>
+    <details class='research-panel research-details'><summary>Details</summary><div id='research-run-details'></div><h3>Frozen Predicates</h3><div class='research-table-wrap'><table><thead><tr><th>Label</th><th>Group</th><th>Source</th><th>Discovery Support</th></tr></thead><tbody id='research-predicate-body'></tbody></table></div></details>
+</section>
+{% endblock %}
+{% block page_scripts %}<script type='module' src='{{ url_for('static', filename='js/pages/research-run.js') }}'></script>{% endblock %}

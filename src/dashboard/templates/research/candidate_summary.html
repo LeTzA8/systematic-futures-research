@@ -1,0 +1,52 @@
+{% extends 'research/candidate_base.html' %}
+{% block tab_content %}
+<section id='candidate-summary' class='research-page' data-candidate-tab='summary'>
+    <aside id='summary-interpretation-warning' class='research-warning'>
+        <strong>Interpretation notice.</strong> This candidate was selected from a large combination search (<span id='candidate-search-size'>many</span> rules evaluated). Discovery metrics are selection-biased and expected to be optimistic. Confirmation history is later and was not used to generate or select the rule, so it is the more informative period. Every further post-hoc diagnostic in this workspace (lenses, stability, cost scenarios, start paths) adds researcher degrees of freedom. None of it validates the rule.
+    </aside>
+
+    <section class='research-panel'>
+        <div class='research-section-heading'>
+            <div><h2>Discovery vs Confirmation</h2><p>The same frozen setups, evaluated in each period against that period's own baseline.</p></div>
+            <div id='summary-semantics' class='candidate-semantics'></div>
+        </div>
+        <div id='summary-metrics-state' hidden></div>
+        <div class='research-table-wrap' id='summary-metrics-wrap'>
+            <table id='summary-metrics-table' class='candidate-compare-table'>
+                <thead><tr><th>Metric</th><th>Discovery</th><th>Confirmation</th><th>Confirmation − Discovery</th></tr></thead>
+                <tbody id='summary-metrics-body'><tr><td colspan='4'>Loading candidate metrics…</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class='candidate-two-col'>
+        <section class='research-panel'>
+            <h2>Identity</h2>
+            <div id='summary-identity' class='candidate-provenance'></div>
+        </section>
+    </div>
+
+    <section class='research-panel'>
+        <div class='research-section-heading'>
+            <div><h2>Frozen Predicates</h2><p>Exact persisted definitions. Thresholds were fixed from discovery data and are never recomputed.</p></div>
+            <span id='summary-predicate-count'>—</span>
+        </div>
+        <div class='research-table-wrap'>
+            <table id='summary-predicate-table' class='candidate-left-table'>
+                <thead><tr><th>Predicate</th><th>Label</th><th>Field</th><th>Data source</th><th>Timeframe</th><th>Operator</th><th>Exact value</th><th>Threshold origin</th><th>Discovery support</th></tr></thead>
+                <tbody id='summary-predicate-body'><tr><td colspan='9'>Loading predicates…</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class='research-panel'>
+        <div class='research-section-heading'>
+            <div><h2>Full Setup Definition</h2><p>Origin conditions plus this candidate's frozen research conditions. This is the conjunction a promoted setup preserves.</p></div>
+            <button id='summary-promote-setup' class='btn btn-primary' type='button' disabled>Save as Setup</button>
+        </div>
+        <div id='summary-full-setup-state' class='research-status'>Loading full setup definition…</div>
+        <div id='summary-full-setup-body' hidden></div>
+    </section>
+</section>
+{% endblock %}
+{% block tab_script %}<script type='module' src='{{ url_for('static', filename='js/pages/candidate/summary.js') }}'></script>{% endblock %}

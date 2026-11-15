@@ -1,0 +1,9 @@
+[data-nested-walkforward] p, [data-nested-walkforward] li, [data-nested-walkforward] label, [data-nested-walkforward] .research-metric { overflow-wrap:anywhere; }
+[data-nested-walkforward] .wf-years { display:flex; flex-wrap:wrap; gap:.5rem 1rem; margin:.5rem 0 1rem; }
+[data-nested-walkforward] .wf-years label { display:flex; align-items:center; gap:.35rem; }
+[data-nested-walkforward] textarea { width:100%; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; }
+[data-nested-walkforward] .research-table-wrap { overflow-x:auto; }
+[data-nested-walkforward] .research-table-wrap .wf-prose { white-space:normal; text-align:left; min-width:16rem; font-size:12px; line-height:1.45; }
+[data-nested-walkforward] .wf-trace-block { margin:1rem 0; }
+[data-nested-walkforward] pre { max-height:360px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; }
+[data-nested-walkforward] h3 { margin:1.25rem 0 .5rem; }

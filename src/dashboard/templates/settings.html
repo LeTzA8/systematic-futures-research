@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Settings · Backtest Research Dashboard{% endblock %}
+
+{% block head %}
+<link rel='stylesheet' href='{{ url_for('static', filename='css/research.css') }}'>
+<link rel='stylesheet' href='{{ url_for('static', filename='css/status.css') }}'>
+<link rel='stylesheet' href='{{ url_for('static', filename='css/settings.css') }}'>
+{% endblock %}
+
+{% block content %}
+<section id='settings-page' class='research-page'>
+    <header class='research-hero'>
+        <div>
+            <p class='research-eyebrow'>Settings</p>
+            <h1>Settings</h1>
+            <p>Reusable account, risk and execution definitions. Nothing here is required: Simulate and Research accept the same choices inline, and a run always keeps the exact values it used.</p>
+        </div>
+    </header>
+
+    <nav class='settings-tabs' role='tablist' aria-label='Settings sections'>
+        <a role='tab' href='#rulebooks' data-settings-tab='rulebooks'>Prop Rulebooks</a>
+        <a role='tab' href='#risk' data-settings-tab='risk'>Risk Policies</a>
+        <a role='tab' href='#execution' data-settings-tab='execution'>Execution Profiles</a>
+        <a role='tab' href='#data' data-settings-tab='data'>Data / Signal</a>
+        <a role='tab' href='#system' data-settings-tab='system'>System</a>
+    </nav>
+
+    <section id='settings-rulebooks' class='research-panel settings-section' data-settings-section='rulebooks' role='tabpanel' aria-labelledby='settings-rulebooks-title' hidden>
+        <div class='research-section-heading'>
+            <div><h2 id='settings-rulebooks-title'>Prop Rulebooks</h2><p>The rules of a prop-style evaluation account. Built-in templates are never edited; to change one, clone it and save a new rulebook.</p></div>
+            <div class='settings-heading-actions'><span id='rb-count' class='settings-muted'>—</span><button id='rb-new' class='btn btn-primary btn-sm' type='button'>New rulebook</button></div>
+        </div>
+        <p id='rb-notice' class='research-note'></p>
+        <div id='rb-status' class='research-status' role='status'>Loading rulebooks…</div>
+        <div id='rb-table-wrap' class='research-table-wrap'></div>
+        <section id='rb-editor-panel' class='settings-card' hidden>
+            <h3 id='rb-editor-title'>New rulebook</h3>
+            <div id='st-rulebook-editor'></div>
+        </section>
+    </section>
+
+    <section id='settings-risk' class='research-panel settings-section' data-settings-section='risk' role='tabpanel' aria-labelledby='settings-risk-title' hidden>
+        <div class='research-section-heading'>
+            <div><h2 id='settings-risk-title'>Risk Policies</h2><p>How much is risked per trade. Saved policies are immutable and identified by their parameters. Simulate chooses risk inline; Research searches a finite risk grid.</p></div>
+            <div class='settings-heading-actions'><span id='risk-count' class='settings-muted'>—</span><button id='risk-new' class='btn btn-primary btn-sm' type='button'>New policy</button></div>
+        </div>
+        <div id='risk-status' class='research-status' role='status'>Loading risk policies…</div>
+        <div id='risk-table-wrap' class='research-table-wrap'></div>
+        <section id='risk-form-panel' class='settings-card' hidden>
+            <h3 id='risk-form-title'>New risk policy</h3>
+            <form id='risk-form' class='settings-form' novalidate>
+                <div class='research-form-grid'>
+                    <label>Policy name<input id='risk-name' class='form-input' type='text' maxlength='120' placeholder='e.g. Buffer / 6 · $200 floor'></label>
+                    <label>Type<select id='risk-type' class='form-select form-select-sm'></select></label>
+                </div>
+                <p id='risk-type-help' class='rb-help'></p>
+                <div id='risk-parameters' class='research-form-grid'></div>
+                <div class='research-actions'><button class='btn btn-primary btn-sm' type='submit'>Save policy</button></div>
+                <p id='risk-save-note' class='research-status' role='status' hidden></p>
+            </form>
+        </section>
+    </section>
+
+    <section id='settings-execution' class='research-panel settings-section' data-settings-section='execution' role='tabpanel' aria-labelledby='settings-execution-title' hidden>
+        <div class='research-section-heading'>
+            <div><h2 id='settings-execution-title'>Execution Profiles</h2><p>Fee schedules and deterministic execution-penalty scenarios. These are defined in code and selected inline in Simulate and Research; they are listed here for inspection.</p></div>
+        </div>
+        <div id='exec-status' class='research-status' role='status'>Loading execution profiles…</div>
+        <h3>Fees</h3>
+        <div id='exec-fees-wrap' class='research-table-wrap'></div>
+        <h3>Execution penalty</h3>
+        <div id='exec-penalties-wrap' class='research-table-wrap'></div>
+        <p class='research-note'>Execution penalties are deterministic sensitivity assumptions, not measured bid/ask slippage.</p>
+    </section>
+
+    <section id='settings-data' class='research-panel settings-section' data-settings-section='data' role='tabpanel' aria-labelledby='settings-data-title' hidden>
+        <div class='research-section-heading'>
+            <div><h2 id='settings-data-title'>Data / Signal</h2><p>The opportunity universe and what it was built from. Read-only: the signal source is not a preference.</p></div>
+        </div>
+        <div id='data-status' class='research-status' role='status'>Loading data and signal facts…</div>
+        <div id='data-body' class='settings-stack'></div>
+    </section>
+
+    <section id='settings-system' class='settings-section' data-settings-section='system' role='tabpanel' aria-labelledby='settings-system-title' data-system-page hidden>
+        <h2 id='settings-system-title' class='settings-system-title'>System / Health</h2>
+        {% include 'system/_sections.html' %}
+    </section>
+</section>
+{% endblock %}
+
+{% block page_scripts %}
+<script type='module' src='{{ url_for('static', filename='js/pages/settings/index.js') }}'></script>
+{% endblock %}

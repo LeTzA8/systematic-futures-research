@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Pipeline {{ pipeline_id }} · Backtest Research Dashboard{% endblock %}
+{% block head %}
+<link rel='stylesheet' href='{{ url_for('static', filename='css/research.css') }}'>
+<link rel='stylesheet' href='{{ url_for('static', filename='css/automation.css') }}'>
+{% endblock %}
+{% block content %}
+<section class='research-page' data-automation-page='pipeline' data-pipeline-id='{{ pipeline_id }}'>
+    {% set active_subpage = 'pipelines' %}
+    {% include 'automation/_nav.html' %}
+    <nav class='candidate-breadcrumb' aria-label='Breadcrumb'>
+        <a href='{{ url_for('automation_pipelines_page') }}'>Research → Automation</a>
+        <span class='candidate-breadcrumb-sep' aria-hidden='true'>›</span>
+        <span aria-current='page'>{{ pipeline_id }}</span>
+    </nav>
+
+    <header class='research-hero'>
+        <div>
+            <p class='research-eyebrow'>Research → Automation pipeline</p>
+            <h1 id='pipe-title'>{{ pipeline_id }}</h1>
+            <p id='pipe-sub'>Loading…</p>
+            <div id='pipe-links' class='auto-backlinks'></div>
+        </div>
+        <div><span id='pipe-badge' class='pipeline-status-badge' data-state=''>—</span></div>
+    </header>
+
+    <div id='pipe-load-error' class='form-error-msg' role='alert' hidden></div>
+    <div id='pipe-error' class='pipeline-error' role='alert' hidden></div>
+
+    <section class='research-panel'>
+        <div class='research-section-heading'>
+            <div>
+                <h2>Stages</h2>
+                <p>Each stage is run by its own engine; the pipeline only starts them in order and links to their results.</p>
+            </div>
+        </div>
+        <ol id='pipe-stages' class='pipeline-stages'></ol>
+        <div id='pipe-actions' class='pipeline-actions'></div>
+        <p id='pipe-action-error' class='form-error-msg' role='alert' hidden></p>
+    </section>
+
+    <section class='research-panel'>
+        <div class='research-section-heading'><div><h2>State transitions</h2><p>Every move the pipeline made, in order.</p></div></div>
+        <ol id='pipe-history' class='pipeline-history'></ol>
+    </section>
+</section>
+{% endblock %}
+{% block page_scripts %}
+<script type='module' src='{{ url_for('static', filename='js/pages/automation/pipeline.js') }}'></script>
+{% endblock %}

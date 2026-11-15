@@ -1,0 +1,5 @@
+databento>=0.50,<1
+numpy>=2.0,<3
+pandas>=2.2,<4
+pyarrow>=18,<26
+pytest>=8,<10

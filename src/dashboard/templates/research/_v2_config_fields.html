@@ -1,0 +1,49 @@
+{# The Research configuration controls shared by New Research and the Research → Automation pipeline planner (js/core/research-form.js). #}
+        <section class='research-panel'>
+            <h2>Setup Search</h2>
+            <p id='research-v2-universe' class='research-note'></p>
+            <div id='research-v2-families' class='research-check-group' aria-label='Allowed predicate families'></div>
+            <p class='research-note'>Up to three additional conditions. Arbitrary thresholds, exact timestamps, account/risk state, and post-entry fields are excluded.</p>
+            <div class='research-form-grid'>
+                <label>Search depth<select id='v2-max-depth' class='form-select'></select><small>Up to three additional conditions.</small></label>
+            </div>
+        </section>
+        <section class='research-panel'>
+            <h2>Risk Search</h2>
+            <div class='research-form-grid'>
+                <label>Fixed dollar risks<input id='v2-fixed-risk' class='form-input' type='text' aria-describedby='v2-risk-help'><small id='v2-risk-help'>Comma-separated USD values. No continuous optimizer.</small></label>
+                <label>Buffer divisors<input id='v2-divisors' class='form-input' type='text'></label>
+                <label>Buffer floors<input id='v2-floors' class='form-input' type='text'></label>
+            </div>
+        </section>
+        <section class='research-panel'>
+            <h2>Direction</h2>
+            <div id='v2-directions' class='research-check-group' aria-label='Directions to search'></div>
+            <p class='research-note'>Original trades the setup as detected; Reverse trades the opposite side with the same entry and stop geometry. Reverse results come from stored reverse replay.</p>
+        </section>
+        <section class='research-panel'>
+            <h2>Rulebook</h2>
+            <p class='research-note'>Pick a template, then edit any field inline. The run freezes the exact values below, so it never depends on a template that changes later. Nothing needs to be saved first.</p>
+            <div id='v2-rulebook-editor'></div>
+        </section>
+        <section class='research-panel'>
+            <h2>Execution</h2>
+            <div class='research-form-grid'>
+                <label>Target R<select id='v2-target' class='form-select'></select></label>
+                <label>Fees<select id='v2-fee' class='form-select'></select></label>
+                <label>Execution penalty<select id='v2-penalty' class='form-select'></select></label>
+            </div>
+            <label class='research-check'><input id='v2-one-trade' type='checkbox'> One trade per session</label>
+            <p class='research-note'>Break-even is Off. The daily loss limit is a rulebook session lockout, not an account failure.</p>
+        </section>
+        <section class='research-panel'>
+            <h2>Discovery and Confirmation</h2>
+            <div class='research-form-grid'>
+                <label>Discovery end<input id='v2-discovery-end' class='form-input' type='date' required></label>
+                <label>Confirmation end (optional)<input id='v2-confirmation-end' class='form-input' type='date'></label>
+                <label>Minimum discovery support<input id='v2-min-support' class='form-input' type='number' min='1' required></label>
+                <label>Screening starts<input id='v2-screening-starts' class='form-input' type='number' min='20' required></label>
+                <label>Max retained candidates<input id='v2-max-survivors' class='form-input' type='number' min='1' required></label>
+            </div>
+            <p class='research-note'>Screening samples discovery starts only; full discovery and confirmation use every eligible start. Confirmation never affects which candidates are selected.</p>
+        </section>

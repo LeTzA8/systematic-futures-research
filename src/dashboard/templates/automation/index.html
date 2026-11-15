@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}Automation Runs · Backtest Research Dashboard{% endblock %}
+{% block head %}
+<link rel='stylesheet' href='{{ url_for('static', filename='css/research.css') }}'>
+<link rel='stylesheet' href='{{ url_for('static', filename='css/automation.css') }}'>
+{% endblock %}
+{% block content %}
+<section id='automation-runs-page' class='research-page' data-automation-page='index'>
+    {% set active_subpage = 'runs' %}
+    {% include 'automation/_nav.html' %}
+    <header class='research-hero'>
+        <div>
+            <p class='research-eyebrow'>Deployment search</p>
+            <h1>Automation Runs</h1>
+            <p>Automation takes fixed Research candidates (Setup + Risk + Direction) and exhaustively tests how to deploy them: target R, exit management, break-even, trailing stops, arming thresholds, DLL, one trade per session and minimum trading days.</p>
+        </div>
+        <div>
+            <a class='btn btn-primary' href='{{ url_for('automation_new_page') }}'>New Automation</a>
+        </div>
+    </header>
+
+    <div id='auto-active-job' class='research-panel' hidden>
+        <div class='research-section-heading'>
+            <div>
+                <h2 id='auto-job-title'>Active Automation Run</h2>
+                <p id='auto-job-sub'>Running…</p>
+            </div>
+            <button id='auto-job-cancel' class='btn btn-secondary btn-sm' type='button'>Cancel Run</button>
+        </div>
+        <div class='research-progress-track'><div id='auto-job-progress-fill' class='research-progress-bar' style='width: 0%'></div></div>
+        <div class='research-job-meta'>
+            <span id='auto-job-stage'>Stage: —</span>
+            <span id='auto-job-pct'>0%</span>
+            <span id='auto-job-elapsed'>Elapsed: —</span>
+        </div>
+    </div>
+
+    <section class='research-panel'>
+        <div class='research-section-heading'>
+            <div>
+                <h2>Saved Automation Runs</h2>
+                <p>Frozen historical runs with stored configurations and summary evaluation metrics.</p>
+            </div>
+        </div>
+        <div id='auto-runs-status' class='research-status' role='status' aria-live='polite'>Loading runs…</div>
+        <div class='research-table-wrap candidate-table-tall'>
+            <table id='auto-runs-table' hidden>
+                <thead>
+                    <tr>
+                        <th>Created</th>
+                        <th>Research candidates</th>
+                        <th>Source</th>
+                        <th>Configurations</th>
+                        <th>Status</th>
+                        <th>Runtime</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id='auto-runs-body'></tbody>
+            </table>
+        </div>
+        <div id='auto-runs-empty' class='research-status' hidden>
+            <p>No Automation runs have been saved yet.</p>
+            <a class='btn btn-primary' href='{{ url_for('automation_new_page') }}'>Start an Automation Run</a>
+        </div>
+    </section>
+</section>
+{% endblock %}
+{% block page_scripts %}
+<script type='module' src='{{ url_for('static', filename='js/pages/automation/runs.js') }}'></script>
+{% endblock %}

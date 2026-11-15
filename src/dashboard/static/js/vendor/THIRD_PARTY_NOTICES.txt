@@ -1,0 +1,54 @@
+Third-party notices for lightweight-charts.standalone.production.js
+=====================================================================
+
+This directory holds one third-party file: TradingView Lightweight Charts v5.2.1, unmodified.
+The licenses below apply to that file only. They are not the license of this repository's own code.
+
+File:     lightweight-charts.standalone.production.js
+Source:   https://www.npmjs.com/package/lightweight-charts/v/5.2.1 (dist/lightweight-charts.standalone.production.js)
+          https://github.com/tradingview/lightweight-charts/tree/v5.2.1
+SHA-256:  e21cc5caa0226ef30bd8549c50b9ef926615f2a4ee6b4e486353477a55f598cf (identical to the npm file)
+
+The file keeps its original copyright header. The upstream license and notice files for v5.2.1 are copied here unchanged:
+  lightweight-charts-LICENSE.txt   Apache License 2.0 (upstream file LICENSE)
+  lightweight-charts-NOTICE.txt    TradingView attribution notice (upstream file NOTICE)
+The ".txt" suffix is only so the dashboard serves them as readable text; the contents are byte-identical to upstream.
+
+Attribution (required by the license)
+-------------------------------------
+The license requires naming TradingView as the product creator, showing the attribution notice from the NOTICE file,
+and linking to https://www.tradingview.com/ on a page of the app that users can reach. The dashboard does this on
+every page that draws a chart (the setup detail page): the chart's attribution logo (the `attributionLogo` option,
+left on) and a notice under the charts that repeats the NOTICE text, links to https://www.tradingview.com/ and links to these files.
+
+Components bundled inside the file
+----------------------------------
+1. TradingView Lightweight Charts 5.2.1 - Apache License 2.0 (lightweight-charts-LICENSE.txt).
+   Copyright (c) 2026 TradingView, Inc. (as stated in the bundle header).
+
+2. fancy-canvas 2.1.0 - MIT License. https://github.com/tradingview/fancy-canvas (tag 2.1.0)
+   Declared as the only runtime dependency of lightweight-charts 5.2.1 and compiled into the standalone bundle.
+
+Copyright (c) 2019 TradingView, Inc
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+3. tslib 2.8.1 - BSD Zero Clause License (0BSD). https://github.com/microsoft/tslib (tag v2.8.1)
+   The upstream README states that the bundle incorporates several parts of tslib.
+
+Copyright (c) Microsoft Corporation.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.

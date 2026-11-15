@@ -1,0 +1,13 @@
+[data-signal-validation] #sv-results { display: grid; gap: 16px; min-width: 0; }
+[data-signal-validation] [hidden] { display: none !important; }
+[data-signal-validation] details { margin: 16px 0; }
+[data-signal-validation] summary { cursor: pointer; margin-bottom: 12px; }
+[data-signal-validation] input, [data-signal-validation] select { width: 100%; min-width: 0; box-sizing: border-box; }
+[data-signal-validation] pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; }
+[data-signal-validation] progress { width: 100%; }
+.sv-chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 18px; }
+.sv-plot svg { width: 100%; max-width: 640px; height: auto; background: var(--bg-surface-elevated); }
+.sv-plot svg text { fill: var(--text-secondary); font-size: 11px; }
+#sv-scatter { display: block; width: 100%; max-width: 800px; height: auto; background: var(--bg-surface-elevated); }
+.sv-chart-grid p, #sv-chart-note, #sv-scatter-note { color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
+[data-signal-validation] li { margin: 8px 0; color: var(--text-secondary); }

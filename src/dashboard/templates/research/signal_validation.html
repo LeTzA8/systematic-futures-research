@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Signal Validation · Research{% endblock %}
+{% block head %}
+<link rel='stylesheet' href='{{ url_for('static', filename='css/research.css') }}'>
+<link rel='stylesheet' href='{{ url_for('static', filename='css/signal-validation.css') }}'>
+{% endblock %}
+{% block content %}
+<section class='research-page' data-signal-validation>
+    {% include 'research/_nav.html' %}
+    <header class='research-hero'><div><p class='research-eyebrow'>Research · Directional event study</p>
+        <h1>Signal Validation</h1><p>Does a completed signal predict future direction? Inspect fixed-horizon price movement, uncertainty and the full distribution.</p></div></header>
+    <section class='research-panel'>
+        <h2>Study configuration</h2>
+        <form id='sv-form'>
+            <div class='research-form-grid'>
+                <label>Event universe<select class='form-select' id='sv-setup'><option value=''>All canonical events</option></select></label>
+                <label>Horizons (minutes)<input class='form-input' id='sv-horizons' value='5,15,30,60' required></label>
+                <label>Primary horizon<input class='form-input' id='sv-primary-horizon' type='number' min='1' max='240' value='15' required></label>
+                <label>Analysis period<select class='form-select' id='sv-period'><option value='all'>All</option><option value='discovery'>Discovery</option><option value='confirmation'>Confirmation</option></select></label>
+            </div>
+            <details><summary>Reproducibility and period settings</summary><div class='research-form-grid'>
+                <label>Discovery ends<input class='form-input' id='sv-split' type='date' value='2019-12-31' required></label>
+                <label>Anchor date from<input class='form-input' id='sv-start' type='date'></label>
+                <label>Anchor date through<input class='form-input' id='sv-end' type='date'></label>
+                <label>Random-direction trials<input class='form-input' id='sv-random-reps' type='number' min='100' max='10000' value='1000' required></label>
+                <label>Bootstrap replications<input class='form-input' id='sv-bootstrap-reps' type='number' min='100' max='10000' value='1000' required></label>
+                <label>Random seed<input class='form-input' id='sv-seed' type='number' min='0' max='4294967295' value='1729' required></label>
+                <label>Bootstrap seed<input class='form-input' id='sv-bootstrap-seed' type='number' min='0' max='4294967295' value='1730' required></label>
+                <label>Cluster unit<select class='form-select' id='sv-cluster'><option value='day'>Trading day</option><option value='week'>ISO week</option></select></label>
+            </div></details>
+            <p class='research-note'>Primary question is frozen before execution: median Original signed structural-risk R at the selected primary horizon &gt; 0. Other horizons and subgroups are descriptive. These are market outcomes, with no exits, costs or prop rules.</p>
+            <p id='sv-selection' class='research-warning' hidden>This setup may have been selected using the same historical data. Statistical comparisons do not correct for the earlier search process.</p>
+            <div class='research-actions'><button id='sv-run' class='btn btn-primary' type='submit'>Run study</button><button id='sv-cancel' class='btn btn-secondary' type='button' disabled>Cancel</button><a id='sv-export' href='/api/research/signal-validation/export' hidden>Export compact summary</a></div>
+        </form>
+    </section>
+    <div id='sv-status' class='research-status' role='status' aria-live='polite'>Loading data availability…</div>
+    <progress id='sv-progress' value='0' max='100' aria-label='Study progress'></progress>
+    <div id='sv-results' hidden>
+        <section class='research-panel'><h2>Data quality</h2><div id='sv-quality' class='research-metric-grid'></div><div id='sv-exclusions'></div><p class='research-note'>Exact next-bar open; H consecutive elapsed 1m bars, endpoint at the last close. No reclaim-bar lookahead, missing-minute fills, contract changes or follow-up across Chicago 16:00 / period boundaries. Counts can differ by horizon. Invalid R remains available in per-instrument ticks.</p></section>
+        <section class='research-panel'><h2>Primary results · Original direction · R</h2><p id='sv-hypothesis'></p><div id='sv-primary' class='research-metric-grid'></div><p id='sv-interpretation' class='research-note'></p><div id='sv-inference'></div><p class='research-note'>Mean zero is the fair-sign conditional expectation before costs. Zeros are shown separately; positive proportion among nonzero returns is compared with 50%. Randomization and clustered sign flips are conditional null models, with stated exchangeability assumptions.</p></section>
+        <section class='research-panel'>
+            <div class='research-toolbar'>
+                <label>Display units<select class='form-select' id='sv-unit'><option value='r'>Structural-risk R (combined)</option><option value='ticks'>Ticks (one instrument)</option></select></label>
+                <label id='sv-instrument-label' hidden>Instrument<select class='form-select' id='sv-instrument'></select></label>
+                <label>Direction display<select class='form-select' id='sv-direction'><option value='comparative'>Original / Reverse comparison</option><option value='original'>Original</option><option value='reverse'>Reverse</option></select></label>
+            </div>
+            <h2>Horizon comparison</h2><div id='sv-horizon-table'></div>
+            <p class='research-note'>Reverse returns negate Original and MFE/MAE swap. Same events and original denominator; sample size is never doubled. No formal significance tests across secondary horizons.</p>
+        </section>
+        <section class='research-panel'><h2>Full distributions</h2>
+            <div class='research-toolbar'><label>Horizon<select class='form-select' id='sv-chart-horizon'></select></label><label>Annual signed-return view<select class='form-select' id='sv-year'><option value='all'>All years</option></select></label></div>
+            <p id='sv-chart-note'></p><div id='sv-distributions' class='sv-chart-grid'></div>
+            <h3>MFE versus MAE · full horizon sample</h3><canvas id='sv-scatter' width='800' height='300' role='img' aria-label='MFE versus MAE'></canvas><p id='sv-scatter-note'></p>
+            <h3>Descriptive statistics</h3><div id='sv-statistics'></div>
+            <p class='research-note'>10% trimmed mean removes floor(10% × N) from each tail. SD uses N−1; quantiles use linear interpolation; MAD is unscaled. Histograms cover the entire range with documented automatic bins. The highest bin is a most populated interval, never exact mode. Skewness/kurtosis are suppressed below N=20 and flagged below N=100.</p>
+        </section>
+        <section class='research-panel'><h2>Temporal robustness</h2><p>Exploratory — not independently confirmed. Annual rows use Original direction in the selected units; R annual CIs use the frozen cluster unit.</p><div id='sv-annual'></div><h3>Discovery / Confirmation · Original R</h3><div id='sv-periods'></div><h3>Point-in-time strata · Original R</h3><div id='sv-strata'></div></section>
+        <section class='research-panel'><h2>Interpretation / limitations</h2><ul id='sv-limitations'></ul><details><summary>Frozen request and provenance</summary><pre id='sv-provenance'></pre></details></section>
+    </div>
+</section>
+{% endblock %}
+{% block page_scripts %}<script type='module' src='{{ url_for('static', filename='js/pages/signal-validation.js') }}'></script>{% endblock %}

@@ -1,0 +1,5 @@
+<nav class='research-nav' aria-label='Automation navigation'>
+    <a href='{{ url_for('automation_runs_page') }}' {% if active_subpage == 'runs' %}aria-current='page'{% endif %}>Runs</a>
+    <a href='{{ url_for('automation_new_page') }}' {% if active_subpage == 'new' %}aria-current='page'{% endif %}>New Automation</a>
+    <a href='{{ url_for('automation_pipelines_page') }}' {% if active_subpage == 'pipelines' %}aria-current='page'{% endif %}>Research → Automation</a>
+</nav>
