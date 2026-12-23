@@ -25,7 +25,8 @@ jobs:
 
       - name: Run synthetic unit and integration tests (excluding browser UI tests)
         run: >
-          python scripts/test.py parallel -n 2 --
+          python -m pytest -p no:cacheprovider -n 2 --dist worksteal
+          -m "(tier1 or tier2) and not real_data"
           --ignore=tests/automation/test_baseline_ui.py
           --ignore=tests/automation/test_exit_diagnostic_ui.py
           --ignore=tests/automation/test_next_bar_be_ui.py
