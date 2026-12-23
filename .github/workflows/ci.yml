@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install package and dev dependencies
+        run: pip install -e ".[dev]"
+
+      - name: Run synthetic unit and integration tests (excluding browser UI tests)
+        run: >
+          python scripts/test.py parallel -n 2 --
+          --ignore=tests/automation/test_baseline_ui.py
+          --ignore=tests/automation/test_exit_diagnostic_ui.py
+          --ignore=tests/automation/test_next_bar_be_ui.py
+          --ignore=tests/automation/test_sensitivity_ui.py
+          --ignore=tests/nested_walkforward/test_ui.py
+
+      - name: Run synthetic demonstrations
+        run: |
+          python -m examples.next_bar_break_even
+          python -m examples.stochastic_barriers_demo
+          python -m examples.trailing_stop_artifact
+          python -m examples.multiple_testing_demo

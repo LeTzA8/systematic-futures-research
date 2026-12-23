@@ -6,6 +6,7 @@
 *.h text eol=lf
 *.hpp text eol=lf
 *.json text eol=lf
+*.js text eol=lf
 *.md text eol=lf
 *.py text eol=lf
 *.txt text eol=lf
@@ -15,3 +16,6 @@ CMakeLists.txt text eol=lf
 
 *.bat text eol=crlf
 *.ps1 text eol=crlf
+
+# Preserve exact upstream bytes for vendored third-party bundles (verified by SHA-256).
+src/dashboard/static/js/vendor/lightweight-charts.standalone.production.js -text

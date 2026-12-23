@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "systematic-futures-research"
+version = "0.2.0"
+description = "Bar-by-bar futures replay, stochastic barrier modelling, intrabar execution bounds, and dependence-aware validation on synthetic data."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "numpy>=2.0,<3",
+    "pandas>=2.2",
+    "pyarrow>=18,<26",
+    "duckdb>=1.5,<2",
+    "scipy>=1.13",
+    "pytz",
+]
+
+[project.optional-dependencies]
+numba = [
+    "numba>=0.60",
+]
+dashboard = [
+    "flask>=3.0",
+    "psutil>=5.9",
+]
+preprocess = [
+    "databento>=0.50,<1",
+]
+dev = [
+    "numba>=0.60",
+    "flask>=3.0",
+    "psutil>=5.9",
+    "pytest>=8,<10",
+    "pytest-xdist>=3.5",
+]
+browser = [
+    "playwright>=1.40",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]

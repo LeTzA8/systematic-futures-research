@@ -358,7 +358,8 @@ def test_priority_can_be_lowered_on_another_process_by_pid_and_that_process_clea
     """The ``pid`` branch of the adapter acts on a real second process (the process doing the testing is never touched)."""
     import subprocess, sys
     own = psutil.Process().nice()
-    child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+    kwargs = {"creationflags": subprocess.NORMAL_PRIORITY_CLASS} if sys.platform == "win32" else {}
+    child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"], **kwargs)
     try:
         assert psutil.Process(child.pid).nice() != expected_os_priority("below_normal"), "the child must start at a higher priority"
         assert priority.set_process_priority("below_normal", child.pid) == expected_description("below_normal")

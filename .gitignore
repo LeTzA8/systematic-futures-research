@@ -22,6 +22,11 @@
 # Python and environment
 __pycache__/
 *.py[cod]
+*.nbc
+*.nbi
+*.egg-info/
+/build/
+/dist/
 .pytest_cache/
 /.venv/
 .env
