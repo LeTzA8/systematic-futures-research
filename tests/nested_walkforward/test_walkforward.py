@@ -407,7 +407,7 @@ def test_cancellation_leaves_no_partial_result_and_the_legacy_walkforward_is_unt
     study(con, years=(2015,))
     assert con.execute("SELECT * FROM combination_walkforward_runs").fetchall() == before
     assert {r[0] for r in con.execute("SELECT table_name FROM information_schema.tables").fetchall()} == tables     # no new table anywhere
-    assert compute_wf_run_id(WalkForwardConfig()) == "WF-d2972c13d9fa"                  # the legacy run identity, re-pinned for the public edition
+    assert compute_wf_run_id(WalkForwardConfig()) == "WF-d2972c13d9fa"                  # pinned default config run ID
     con.execute("DELETE FROM combination_walkforward_runs")
 
 

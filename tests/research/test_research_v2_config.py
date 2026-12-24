@@ -53,10 +53,10 @@ def test_every_grid_policy_is_a_canonical_risk_policy_with_the_existing_validati
         assert rebuilt.id == policy.id and policy.id.startswith("RP-")
         runtime = policy.runtime()
         assert runtime.to_dict()["policy"] == policy.type
-    # the existing preset is the same policy as the grid's "Buffer / 3 · $300 floor"
-    current = builtin_by_preset_key("buffer_div3_floor300")
+    # default presets are present in the default grid
+    current = builtin_by_preset_key("buffer_div4_floor200")
     assert current.id in {p.id for p in parse_config({}).policies()}
-    assert builtin_by_preset_key("fixed_300").id in {p.id for p in parse_config({}).policies()}
+    assert builtin_by_preset_key("fixed_200").id in {p.id for p in parse_config({}).policies()}
 
 
 @pytest.mark.parametrize("risk,message", [

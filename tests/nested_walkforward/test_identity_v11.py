@@ -108,14 +108,11 @@ def test_an_unknown_or_malformed_version_is_refused(bad):
 
 
 def test_the_default_manifest_request_ids_are_pinned():
-    """Regression pins: the identities of the bundled default manifest (computed without any data).
-
-    Re-pinned for the public edition: the managed exit policy now uses the illustrative +2.25R arm level.
-    """
+    """Regression pins for the bundled default manifest (computed without data)."""
     manifest_ = reference_manifest()
-    assert manifest_.manifest_id() == "MAN-e5c6631f1d9fad38"
-    assert WalkForwardRequest(manifest_, (2015,)).request_id == "WFN-05d4de23b293b5f4366c"
-    assert WalkForwardRequest(manifest_, (2015, 2016)).request_id == "WFN-4fd242f9682a84b85b72"
+    assert manifest_.manifest_id() == "MAN-e32fbe2d9d8c3eac"
+    assert WalkForwardRequest(manifest_, (2015,)).request_id == "WFN-9ac14e3b1884eb89789d"
+    assert WalkForwardRequest(manifest_, (2015, 2016)).request_id == "WFN-77c7cb33b368123c1e17"
     assert WalkForwardRequest(manifest_, (2015,), V1).request_id == WalkForwardRequest(manifest_, (2015,)).request_id          # spelling the default changes nothing
 
 

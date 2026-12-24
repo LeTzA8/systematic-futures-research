@@ -10,8 +10,13 @@ from src.replay.slippage import get_slippage_profile
 
 DIAGNOSTIC_VERSION = "controlled-exits-v1"
 MAX_DIAGNOSTIC_EVALUATIONS = 15_000_000
-MANAGED_3R = ExitManagement(strategy="be_then_trail", be_arm_r=2.25,
-                            trail_arm_r=2.25, trail_mode="prev_bar")
+MANAGED_3R = ExitManagement(
+    strategy="be_then_trail",
+    be_arm_r=2.25,
+    trail_arm_r=2.5,
+    trail_mode="r_distance",
+    trail_distance_r=0.75,
+)
 
 
 @dataclass(frozen=True)
@@ -28,7 +33,7 @@ def diagnostic_policies(spec):
     # A compatible source reproduces C exactly, rather than silently replacing
     # a different selected policy or optimizing new arm points.
     if spec.target_r != 3.0 or spec.exit_management != MANAGED_3R:
-        raise ValueError("Exit Policy Diagnostic requires stored 3R BE at +2.25R + previous-bar trail at +2.25R")
+        raise ValueError("Exit Policy Diagnostic requires stored 3R BE at +2.25R + 0.75R trail from +2.5R")
     return {"fixed_2r": (2.0, ExitManagement()),
             "fixed_3r": (3.0, ExitManagement()),
             "managed_3r": (spec.target_r, spec.exit_management)}
@@ -72,7 +77,7 @@ def outcome_diagnostics(outcomes):
             "limitations": ["Market replay population before account eligibility/sizing; R uses executed fill-to-stop risk and excludes fees.",
                             "Holding time is order-to-resolution bar timestamp, not known intrabar fill time; NO_EXIT has no duration.",
                             "be_active records confirmed BE state, not every +2.25R touch: target/ambiguity on the arming bar may return before state is set.",
-                            "+2R/+2.25R/+3R touch frequencies are unavailable: replay stops at policy-specific resolution and stores no complete excursion path."]}
+                            "+2R/+2.25R/+2.5R/+3R touch frequencies are unavailable: replay stops at policy-specific resolution and stores no complete excursion path."]}
 
 
 class ObservedReplaySource:

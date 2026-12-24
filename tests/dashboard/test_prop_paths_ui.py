@@ -175,15 +175,15 @@ def test_daily_loss_limit_toggle_and_trailing_options(served_run, page):
 def test_risk_policy_selector_divisor_and_floor_inputs_and_restore(served_run, page):
     _open_prop(page, served_run)
     assert page.input_value("#prop-risk-policy") == "buffer_divisor"
-    assert page.input_value("#prop-divisor") == "3" and page.input_value("#prop-floor") == "300"
+    assert page.input_value("#prop-divisor") == "4" and page.input_value("#prop-floor") == "200"
     assert "floor is not clamped" in page.locator("#prop-risk-explain").inner_text()
 
-    page.fill("#prop-divisor", "4")
+    page.fill("#prop-divisor", "5")
     page.locator("#prop-divisor").dispatch_event("change")
     page.fill("#prop-floor", "250")
     page.locator("#prop-floor").dispatch_event("change")
-    assert "remaining MLL buffer / 4" in page.locator("#prop-risk-explain").inner_text()
-    assert "divisor=4" in page.url and "floor=250" in page.url
+    assert "remaining MLL buffer / 5" in page.locator("#prop-risk-explain").inner_text()
+    assert "divisor=5" in page.url and "floor=250" in page.url
 
     page.select_option("#prop-risk-policy", "fixed")
     assert page.locator("#prop-risk-usd").is_visible() and page.locator("#prop-divisor").is_hidden()
@@ -194,7 +194,7 @@ def test_risk_policy_selector_divisor_and_floor_inputs_and_restore(served_run, p
     page.reload(wait_until="domcontentloaded")
     page.wait_for_selector("#prop-run:not([disabled])", timeout=30000)
     assert page.input_value("#prop-risk-policy") == "fixed" and page.input_value("#prop-risk-usd") == "400"
-    assert page.input_value("#prop-divisor") == "4" and page.input_value("#prop-floor") == "250"
+    assert page.input_value("#prop-divisor") == "5" and page.input_value("#prop-floor") == "250"
 
 
 # ---------------------------------------------------------------------------
@@ -214,7 +214,7 @@ def test_run_sends_shared_execution_settings_and_renders_every_result_section(se
     request = _prop_requests(page)[-1]
     assert request["fee_profile"] == "retail_standard" and request["penalty_profile"] == "zero"
     assert request["paths"] == "50" and request["period_scope"] == "confirmation"
-    assert request["risk_policy"] == "buffer_divisor" and request["divisor"] == "3" and request["floor_usd"] == "300"
+    assert request["risk_policy"] == "buffer_divisor" and request["divisor"] == "4" and request["floor_usd"] == "200"
     assert request["starting_balance_usd"] == "50000" and request["profit_target_usd"] == "3000"
     for key in ("fee_profile=retail_standard", "penalty_profile=zero", "paths=50", "run=1"):
         assert key in page.url

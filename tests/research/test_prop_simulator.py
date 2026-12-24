@@ -157,8 +157,8 @@ def test_invalid_policies_are_rejected(factory):
 def test_policy_output_is_deterministic_and_presets_resolve():
     assert [POLICY.risk_budget_usd(remaining_buffer_usd=b, balance_usd=0) for b in (1200, 450, 900)] == [400, 300, 300]
     label, current = prop.RISK_POLICY_PRESETS[prop.CURRENT_RISK_PRESET_ID]
-    assert "Buffer / 3" in label and "$300 floor" in label
-    assert (current.divisor, current.floor_usd) == (3.0, 300.0)
+    assert "Buffer / 4" in label and "$200 floor" in label
+    assert (current.divisor, current.floor_usd) == (4.0, 200.0)
     assert risk_policy_from_mapping({"policy": "fixed", "risk_usd": 300}) == FixedDollarRiskPolicy(300)
     with pytest.raises(PropConfigError):
         risk_policy_from_mapping({"policy": "kelly"})

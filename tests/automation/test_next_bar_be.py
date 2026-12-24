@@ -114,20 +114,20 @@ def test_opt_in_guard_fingerprint_and_cancel(nbb_world,request_and_result,monkey
         run_next_bar_be(nbb_world['con'],req)
 
 
-@pytest.mark.parametrize('trials,expected',[(10,197856),(100,1681776),(1000,16520976)])
+@pytest.mark.parametrize('trials,expected',[(10,62400),(100,530400),(1000,5210400)])
 def test_recorded_windows_workload_arithmetic_only(trials,expected):
-    assert planned_evaluations({'discovery':range(3224),'confirmation':range(898)},trials)==expected
+    assert planned_evaluations({'discovery':range(1000),'confirmation':range(300)},trials)==expected
 
 
 def test_pinned_legacy_sens_v1_export_cells():
-    # Regression pin, re-recorded for the public edition (illustrative +2.25R managed arm); the original pin was taken from an earlier engine revision.
+    # Regression pin for the synthetic S0/S1/S2 world.
     # Excludes only run-specific source identity/runtime; includes every S0/S1/S2 trial, policy and direction.
     from tests.automation.test_sensitivity import DISCOVERY, CONFIRMATION
     built=build_controlled_world(DISCOVERY+CONFIRMATION)
     try:
         req,_=freeze_source(built,'original')
         result=run_sensitivity(built['con'],req)
-        assert digest({k:result[k] for k in ('periods','quality','trade_diagnostics','scenarios')})=='7cf5b114ca43ad53eba2bb944e42db8d50e208f8fff297a1612c8f5cf8df5a5c'
+        assert digest({k:result[k] for k in ('periods','quality','trade_diagnostics','scenarios')})=='f0190d709a6ddd9ae5852795c01d86be176498560359eef8a46a55cf45e54a8b'
     finally:
         built['con'].close()
 

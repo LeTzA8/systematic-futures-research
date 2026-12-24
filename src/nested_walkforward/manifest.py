@@ -51,8 +51,14 @@ PROVENANCE_PREDEFINED = "predefined"
 PROVENANCE_RETROSPECTIVE = "retrospective"
 PROVENANCES = (PROVENANCE_PREDEFINED, PROVENANCE_RETROSPECTIVE)
 
-# The three controlled exit policies of the Exit Policy Diagnostic (the +2.25R arm level is an illustrative choice).  Fixed constants: the walk-forward never searches an exit.
-MANAGED_3R = ExitManagement(strategy="be_then_trail", be_arm_r=2.25, trail_arm_r=2.25, trail_mode="prev_bar")
+# Controlled exit policies for the Exit Policy Diagnostic (illustrative fixed constants).
+MANAGED_3R = ExitManagement(
+    strategy="be_then_trail",
+    be_arm_r=2.25,
+    trail_arm_r=2.5,
+    trail_mode="r_distance",
+    trail_distance_r=0.75,
+)
 EXIT_POLICIES: dict[str, tuple[float, ExitManagement]] = {
     "fixed_2r": (2.0, ExitManagement()),
     "fixed_3r": (3.0, ExitManagement()),
@@ -466,9 +472,9 @@ def reference_manifest() -> Manifest:
                            + rule + _RETROSPECTIVE_NOTE, PROVENANCE_RETROSPECTIVE, predicate_ids=("risk.ge8",)),
         ),
         risk_policies=(
-            RiskEntry("buffer_divisor", {"divisor": 3.0, "floor_usd": 300.0},
-                      "The repository's default preset 'Current · Buffer / 3 · $300 floor', which predates this study."),
-            RiskEntry("fixed", {"risk_usd": 300.0}, "The repository's 'Fixed $300' preset, which predates this study."),
+            RiskEntry("buffer_divisor", {"divisor": 4.0, "floor_usd": 200.0},
+                      "Default buffer-divisor preset (Buffer / 4, $200 floor)."),
+            RiskEntry("fixed", {"risk_usd": 200.0}, "Default fixed-dollar preset ($200 per trade)."),
         ),
         reference=ReferenceArm("baseline_all", 0, "original", "fixed_2r"),
     )

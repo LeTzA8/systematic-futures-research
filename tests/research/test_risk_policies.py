@@ -129,9 +129,9 @@ def test_builtin_presets_reproduce_the_existing_presets_exactly():
     for key, (label, policy) in RISK_POLICY_PRESETS.items():
         assert by_key[key].name == label and by_key[key].runtime() == policy and by_key[key].builtin
     assert by_key[CURRENT_RISK_PRESET_ID].id == DEFAULT_PROP_RISK_POLICY_ID
-    assert by_key["fixed_300"].id == DEFAULT_STRATEGY_RISK_POLICY_ID
-    assert dict(by_key["fixed_300"].parameters) == {"risk_usd": 300.0}
-    assert dict(by_key[CURRENT_RISK_PRESET_ID].parameters) == {"divisor": 3.0, "floor_usd": 300.0}
+    assert by_key["fixed_200"].id == DEFAULT_STRATEGY_RISK_POLICY_ID
+    assert dict(by_key["fixed_200"].parameters) == {"risk_usd": 200.0}
+    assert dict(by_key[CURRENT_RISK_PRESET_ID].parameters) == {"divisor": 4.0, "floor_usd": 200.0}
 
 
 def test_builtins_resolve_without_touching_the_database(con):
@@ -161,7 +161,7 @@ def test_saving_the_same_parameters_again_never_overwrites_or_renames(con):
 
 def test_saving_a_builtin_does_not_persist_a_row(con):
     init_risk_policy_table(con)
-    saved = save_risk_policy(con, buffer("Mine", 3, 300))
+    saved = save_risk_policy(con, buffer("Mine", 4, 200))
     assert saved.builtin and saved.name != "Mine"
     assert con.execute("SELECT count(*) FROM risk_policy_definitions_v1").fetchone()[0] == 0
 
@@ -189,8 +189,8 @@ def test_resolve_accepts_ids_legacy_preset_keys_and_inline_parameters(con):
     saved = save_risk_policy(con, fixed("Mine", 400))
     assert resolve_risk_policy(con, saved.id).id == saved.id
     assert resolve_risk_policy(con, {"id": saved.id}).id == saved.id
-    assert resolve_risk_policy(con, "buffer_div3_floor300").id == DEFAULT_PROP_RISK_POLICY_ID
-    inline = resolve_risk_policy(con, {"type": "buffer_divisor", "divisor": 3, "floor_usd": 300})
+    assert resolve_risk_policy(con, "buffer_div4_floor200").id == DEFAULT_PROP_RISK_POLICY_ID
+    inline = resolve_risk_policy(con, {"type": "buffer_divisor", "divisor": 4, "floor_usd": 200})
     assert inline.id == DEFAULT_PROP_RISK_POLICY_ID
     assert resolve_risk_policy(con, {"policy": "fixed", "risk_usd": 400}).id == saved.id
 

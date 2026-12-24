@@ -22,7 +22,7 @@ from tests.replay.test_managed_exit import LONG, bars
 
 def diagnostic_source(world, direction="original"):
     data = payload([candidate(world["es"], direction, BUFFER_3)], targets=(3.0,),
-        strategies={"be_then_trail": {"be_arm_rs": [2.25], "trail_arm_rs": [2.25], "trail_modes": ["prev_bar"]}},
+        strategies={"be_then_trail": {"be_arm_rs": [2.25], "trail_arm_rs": [2.5], "trail_modes": ["r_distance"], "trail_distance_rs": [0.75]}},
         dlls_usd=[None], one_trade_per_session=[False], min_trading_days=[3])
     data["periods"] = {"discovery_start": "2016-01-06", "discovery_end": "2016-02-04",
                        "confirmation_start": "2016-03-07", "confirmation_end": "2016-04-05"}
@@ -60,8 +60,8 @@ def test_three_policies_same_starts_paired_random_shared_account_and_selected_pa
         assert books[trial*3] == books[trial*3+1] == books[trial*3+2]
         assert all(side == random_side(request.seed, trial, sid) for sid, side in assigned[trial*3].items())
     baseline = run_baseline(world["con"], BaselineRequest(request.run_id, request.result_id, request.source_digest, trials=10))
-    pinned_digest = {"original": "2f7e895b256d29260f1e6a6029f8eb97c08599b71f094a63a1a1aa56ad3747d9",
-                         "reverse": "e7d3d62b8a4f28f0540177c7a4089353c456cf1aba56592f7925988ae4027023"}
+    pinned_digest = {"original": "971c8cbd9f624b1974e7de778d123a257f881fc598de72365b733ea6f63801aa",
+                         "reverse": "20538e870bbf81f8fdf3b54cdc4d377d619bfdf042b060ac09b90de5bab2674c"}
     # Whole six-cell golden JSON of this synthetic world. Fresh fixture creation time and
     # elapsed runtime are presentation/audit metadata, not experiment identity.
     stable = {k: v for k, v in baseline.items() if k != "runtime_seconds"}
@@ -97,7 +97,7 @@ def test_targets_management_geometry_and_arming_are_distinct():
     c = replay_setup(LONG,path,FixedRPolicy(3,exit_management=MANAGED_3R))
     assert a.outcome == "WIN" and a.target_price == 5020
     assert b.outcome == "NO_EXIT" and b.target_price == c.target_price == 5030
-    assert c.outcome == "MANAGED_EXIT" and c.exit_reason == "TRAIL_STOP" and c.exit_price == 5018
+    assert c.outcome == "MANAGED_EXIT" and c.exit_reason == "TRAIL_STOP" and c.exit_price == 5018.5
     assert c.be_active and c.break_even_trigger_r == 2.25
     observed = outcome_diagnostics([a,b,c])
     assert observed["recorded_be_active"] == 1 and observed["recorded_be_active_exit_reasons"] == {"TRAIL_STOP": 1}

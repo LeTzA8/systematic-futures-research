@@ -18,7 +18,7 @@ QUALIFICATION = (
 NOTICES = [QUALIFICATION,
     "Only Managed 3R BE arming-bar precedence changes. Fixed 2R and Fixed 3R are shared S0 controls, evaluated once.",
     "Changed managed outcomes are replayed once per direction and execution layer; accounts are recomputed chronologically.",
-    "NO_EXIT, missing-data treatment, gaps, fees, slippage, +2.25R threshold and previous-bar trailing remain unchanged.",
+    "NO_EXIT, missing-data treatment, gaps, fees, slippage, +2.25R threshold and R-distance trailing remain unchanged.",
     "A confirmation period that has been examined before is not untouched out-of-sample evidence; overlapping starts share history. No live intrabar sequence is established.",
     "One result per process; export JSON before restart or replacement."]
 

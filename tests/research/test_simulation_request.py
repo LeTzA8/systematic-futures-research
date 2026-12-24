@@ -137,8 +137,8 @@ def test_missing_setup_and_non_object_bodies_are_request_errors(con):
 
 def test_buffer_risk_in_strategy_mode_is_refused_because_it_needs_an_account(con):
     with pytest.raises(SimulationRequestError, match="needs an account rulebook"):
-        parse(con, mode="strategy", risk_policy="buffer_div3_floor300")
-    assert parse(con, mode="prop", risk_policy="fixed_300").risk_policy.type == "fixed"
+        parse(con, mode="strategy", risk_policy="buffer_div4_floor200")
+    assert parse(con, mode="prop", risk_policy="fixed_200").risk_policy.type == "fixed"
 
 
 def test_break_even_below_target_is_accepted_with_reverse(con):
@@ -151,8 +151,8 @@ def test_break_even_below_target_is_accepted_with_reverse(con):
 
 def test_identity_ignores_names_aliases_and_equal_parameter_spellings(con):
     base = sim_id(con, mode="prop")
-    assert sim_id(con, mode="prop", risk_policy={"type": "buffer_divisor", "divisor": 3.0, "floor_usd": "300", "name": "x"}) == base
-    assert sim_id(con, mode="prop", risk_policy="buffer_div3_floor300") == base
+    assert sim_id(con, mode="prop", risk_policy={"type": "buffer_divisor", "divisor": 4.0, "floor_usd": "200", "name": "x"}) == base
+    assert sim_id(con, mode="prop", risk_policy="buffer_div4_floor200") == base
     assert sim_id(con, mode="prop", rulebook={**parse(con, mode="prop").rulebook.to_dict(), "display_name": "Renamed"}) == base
     assert sim_id(con, mode="prop", starts_mode="all") == base
     assert sim_id(con, mode="prop", execution_policy={"penalty_profile": "MODERATE"}) == base

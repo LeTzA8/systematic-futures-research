@@ -264,17 +264,17 @@ def test_mode_switch_adapts_the_controls_and_keeps_risk_valid(lab, page):
     open_sim(page, lab)
     strategy_options = page.locator("#sim-risk-preset option").evaluate_all("n => n.map(o => [o.textContent, o.disabled])")
     assert any(disabled and "Prop Evaluation only" in text for text, disabled in strategy_options)
-    assert page.locator("#sim-risk-preset option:checked").inner_text() == "Fixed $300"
+    assert page.locator("#sim-risk-preset option:checked").inner_text() == "Fixed $200"
     page.click("#sim-mode button[data-mode='prop']")
     assert page.locator("#sim-account-card").is_visible() and query_of(page)["mode"] == "prop"
-    assert page.locator("#sim-risk-preset option:checked").inner_text().startswith("Current")      # untouched risk follows the mode default
-    page.select_option("#sim-risk-preset", label="Fixed $300")
+    assert page.locator("#sim-risk-preset option:checked").inner_text().startswith("Example")      # untouched risk follows the mode default
+    page.select_option("#sim-risk-preset", label="Fixed $200")
     page.click("#sim-mode button[data-mode='strategy']")
-    assert page.locator("#sim-risk-preset option:checked").inner_text() == "Fixed $300" and page.locator("#sim-account-card").is_hidden()
+    assert page.locator("#sim-risk-preset option:checked").inner_text() == "Fixed $200" and page.locator("#sim-account-card").is_hidden()
     page.click("#sim-mode button[data-mode='prop']")
-    page.select_option("#sim-risk-preset", label="Current · Buffer / 3 · $300 floor")
+    page.select_option("#sim-risk-preset", label="Example · Buffer / 4 · $200 floor")
     page.click("#sim-mode button[data-mode='strategy']")                                            # incompatible choice falls back
-    assert page.locator("#sim-risk-preset option:checked").inner_text() == "Fixed $300"
+    assert page.locator("#sim-risk-preset option:checked").inner_text() == "Fixed $200"
     assert not page.console_errors
 
 
@@ -299,9 +299,9 @@ def test_prop_mode_accepts_reverse_and_runs_the_stored_reverse_replay(lab, page)
 def test_risk_presets_edit_draft_and_save_a_new_immutable_preset(lab, page):
     open_sim(page, lab, f"{QUICK}&mode=prop")
     options = page.locator("#sim-risk-preset option").all_inner_texts()
-    assert options[:2] == ["Current · Buffer / 3 · $300 floor", "Fixed $300"]
+    assert options[:2] == ["Example · Buffer / 4 · $200 floor", "Fixed $200"]
     assert "Remaining Buffer / Divisor + Floor" in page.locator("#sim-risk-type").inner_text()
-    assert page.locator("#sim-risk-divisor").is_disabled() and page.locator("#sim-risk-divisor").input_value() == "3"
+    assert page.locator("#sim-risk-divisor").is_disabled() and page.locator("#sim-risk-divisor").input_value() == "4"
     page.click("#sim-risk-edit")
     assert page.locator("#sim-risk-divisor").is_enabled() and page.locator("#sim-risk-preset option:checked").inner_text() == "Draft (unsaved)"
     page.fill("#sim-risk-divisor", "6")
@@ -408,7 +408,7 @@ def test_configuration_survives_reload_through_the_compact_url(lab, page):
     assert page.locator("#sim-rulebook").input_value() == "custom_100k" and page.locator("#sim-max-loss").input_value() == "2500"
     assert page.locator(".rb-modified").is_visible()
     assert page.locator("#sim-balance").input_value() == "100000" and page.locator("#sim-profit-target").input_value() == "6000"
-    assert page.locator("#sim-risk-preset option:checked").inner_text() == "Fixed $300"
+    assert page.locator("#sim-risk-preset option:checked").inner_text() == "Fixed $200"
     assert page.locator("#sim-period").input_value() == "custom" and page.locator("#sim-period-start").input_value() == "2020-01-01"
     assert page.locator("#prop-table-count").inner_text() == "50" and not page.console_errors
 

@@ -2,8 +2,8 @@
 
 Hand-derived world (``audit_world.managed_world``), ES, one contract, Moderate penalties, prop-firm fees:
 
-* ``M1``      Managed 3R arms at 2.5R, a previous-bar trail exits at 5023.5 from a 5000.5 fill: +23.0 points = +$1,150.00 - $4.50 = +$1,145.50.
-              Fixed 2R wins +$1,045.50; Fixed 3R never resolves (NO_EXIT).  Three Managed wins = $3,436.50, three Fixed-2R wins = $3,136.50.
+* ``M1``      Managed 3R arms at 2.5R, an R-distance trail exits at 5022.5 from a 5000.5 fill: +22.0 points = +$1,100.00 - $4.50 = +$1,095.50.
+              Fixed 2R wins +$1,045.50; Fixed 3R never resolves (NO_EXIT).  Three Managed wins = $3,286.50, three Fixed-2R wins = $3,136.50.
 * ``ARMSTOP`` the first bar reaches the 2.5R arm and the live stop.  S0: AMBIGUOUS, booked flat minus the $4.50 round-turn fee.  S3: the live
               stop is hit: -$554.50.
 """
@@ -42,14 +42,14 @@ def test_managed_3r_is_the_strict_inner_winner_of_the_managed_world(managed):
     _con, _events, study = managed
     fold = study["folds"][0]
     rows = {r["exit_policy"]: r for r in fold["inner"]["deployments"]}
-    assert (rows["managed_3r"]["passed"], rows["managed_3r"]["mean_ending_pnl"]) == (238, 3436.5)             # 3 x 1,145.50
+    assert (rows["managed_3r"]["passed"], rows["managed_3r"]["mean_ending_pnl"]) == (238, 3286.5)             # 3 x 1,095.50
     assert (rows["fixed_2r"]["passed"], rows["fixed_2r"]["mean_ending_pnl"]) == (238, 3136.5)                 # 3 x 1,045.50
     assert rows["fixed_3r"]["passed"] == 0 and rows["fixed_3r"]["expired"] == 238                              # never resolves
     assert fold["frozen"]["exit_policy"] == "managed_3r"
 
 
 def oracle_counts(events, starts, kind_of):
-    w.PNL.setdefault("M1", {"original": {"managed_3r": 1145.50}})
+    w.PNL.setdefault("M1", {"original": {"managed_3r": 1095.50}})
     w.PNL.setdefault("AS0", {"original": {"managed_3r": -4.50}})
     w.PNL.setdefault("AS3", {"original": {"managed_3r": -554.50}})
     mapped = [w.Event(e.setup_id, e.session, e.level, kind_of(e)) for e in events]

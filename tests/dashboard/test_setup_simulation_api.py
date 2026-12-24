@@ -97,7 +97,7 @@ def test_options_come_from_the_repo_registries(sim):
     assert [r["rulebook_id"] for r in options["rulebooks"]] == ["custom_50k", "custom_100k", "custom_150k"]
     assert all(r["is_official"] is False for r in options["rulebooks"])
     names = {p["name"]: p for p in options["risk_policies"]}
-    assert names["Fixed $300"]["type"] == "fixed" and any("Buffer / 3" in n for n in names)
+    assert names["Fixed $200"]["type"] == "fixed" and any("Buffer / 4" in n for n in names)
     assert options["defaults"]["starts_mode"] == "all" and options["defaults"]["period"] == "full"
     assert options["defaults"]["trading_policy"] == {"one_trade_per_session": False}
     assert "canonical_setups_v1" in options["notices"]["universe"]
@@ -113,7 +113,7 @@ def test_generic_setup_runs_strategy_paths_with_full_provenance(sim):
     assert provenance["setup"]["id"] == sim["setup_id"] and provenance["setup"]["opportunity_universe"]["id"] == "canonical_setups_v1"
     assert provenance["trading_policy"]["one_trade_per_session"] is False
     assert provenance["execution_policy"]["direction"] == "original" and provenance["execution_policy"]["penalty_profile"] == "zero"
-    assert provenance["risk_policy"]["name"] == "Fixed $300" and provenance["risk_policy"]["parameters"] == {"risk_usd": 300.0}
+    assert provenance["risk_policy"]["name"] == "Fixed $200" and provenance["risk_policy"]["parameters"] == {"risk_usd": 200.0}
     assert provenance["rulebook"] is None
     assert provenance["replay_policy"] == {"target_r": 2.0, "execution_model_version": "v1", "resolution": "1m"}
     assert provenance["period"]["mode"] == "full" and provenance["period"]["resolved"]["start"] <= provenance["period"]["resolved"]["end"]
@@ -289,10 +289,10 @@ def test_one_trade_per_session_is_never_a_setup_condition(sim):
 
 
 @pytest.mark.parametrize("risk,query", [
-    ("fixed_300", {"risk_policy": "fixed", "risk_usd": "300"}),
+    ("fixed_200", {"risk_policy": "fixed", "risk_usd": "200"}),
     ({"type": "fixed", "risk_usd": 250}, {"risk_policy": "fixed", "risk_usd": "250"}),
     ({"type": "buffer_divisor", "divisor": 6, "floor_usd": 0}, {"risk_policy": "buffer_divisor", "divisor": "6", "floor_usd": "0"}),
-    ("buffer_div3_floor300", {"risk_policy": "buffer_divisor", "divisor": "3", "floor_usd": "300"}),
+    ("buffer_div4_floor200", {"risk_policy": "buffer_divisor", "divisor": "4", "floor_usd": "200"}),
 ])
 def test_prop_risk_policies_behave_exactly_as_on_the_candidate_route(sim, risk, query):
     old = _json(sim["client"].get(f"{sim['candidate_api']}/prop-paths?{urlencode({'penalty_profile': 'zero', 'period_scope': 'all', **query})}"))
@@ -388,7 +388,7 @@ def test_the_simulation_id_is_reproducible_and_semantic(sim):
     a = _json(simulate(sim, mode="prop", **zero_penalty()))["simulation"]["simulation_id"]
     b = _json(simulate(sim, mode="prop", **zero_penalty()))["simulation"]["simulation_id"]
     c = _json(simulate(sim, mode="prop", rulebook="custom_100k", **zero_penalty()))["simulation"]["simulation_id"]
-    renamed = _json(simulate(sim, mode="prop", risk_policy={"type": "buffer_divisor", "divisor": 3, "floor_usd": 300, "name": "other"},
+    renamed = _json(simulate(sim, mode="prop", risk_policy={"type": "buffer_divisor", "divisor": 4, "floor_usd": 200, "name": "other"},
                              **zero_penalty()))["simulation"]["simulation_id"]
     assert a == b == renamed and c != a
 
@@ -403,7 +403,7 @@ def test_the_simulation_id_is_reproducible_and_semantic(sim):
     ({"mode": "optimizer"}, 400, "invalid_request"),
     ({"risk_policy": {"type": "buffer_divisor", "divisor": 0, "floor_usd": 1}}, 400, "invalid_request"),
     ({"risk_policy": "RP-nope"}, 400, "invalid_request"),
-    ({"mode": "strategy", "risk_policy": "buffer_div3_floor300"}, 400, "invalid_request"),
+    ({"mode": "strategy", "risk_policy": "buffer_div4_floor200"}, 400, "invalid_request"),
     ({"mode": "prop", "rulebook": {"starting_balance_usd": 50000, "profit_target_usd": 3000, "max_loss_usd": 90000}}, 400, "invalid_request"),
     ({"mode": "prop", "rulebook": "official_topstep"}, 400, "invalid_request"),
     ({"execution_policy": {"break_even_trigger_r": 3.0}}, 400, "invalid_request"),
@@ -648,7 +648,7 @@ def test_every_saved_setup_links_to_the_generic_simulation_page(sim):
 def test_risk_policy_api_lists_creates_clones_and_never_mutates(sim):
     client = sim["client"]
     listing = _json(client.get("/api/risk-policies"))
-    assert [p["name"] for p in listing["policies"][:2]] == ["Current · Buffer / 3 · $300 floor", "Fixed $300"]
+    assert [p["name"] for p in listing["policies"][:2]] == ["Example · Buffer / 4 · $200 floor", "Fixed $200"]
     assert {t["id"] for t in listing["types"]} == {"fixed", "buffer_divisor"}
     created = client.post("/api/risk-policies", json={"name": "Buffer / 6 · no floor", "type": "buffer_divisor", "parameters": {"divisor": 6, "floor_usd": 0}})
     assert created.status_code == 201 and created.get_json()["immutable"] is True

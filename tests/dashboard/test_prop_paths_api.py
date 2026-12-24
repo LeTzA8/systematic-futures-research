@@ -233,7 +233,7 @@ def test_presets_endpoint_lists_editable_rulebooks_and_the_current_risk_preset(a
     assert [r["rulebook_id"] for r in presets["rulebooks"]] == ["custom_50k", "custom_100k", "custom_150k"]
     assert all(r["is_official"] is False for r in presets["rulebooks"])
     current = next(p for p in presets["risk_policies"] if p["id"] == presets["default_risk_policy"])
-    assert (current["divisor"], current["floor_usd"]) == (3.0, 300.0) and "Buffer / 3" in current["label"]
+    assert (current["divisor"], current["floor_usd"]) == (4.0, 200.0) and "Buffer / 4" in current["label"]
     assert {m["id"] for m in presets["trailing_modes"]} == {"static", "eod", "realized"}
     assert "intraday" in presets["unsupported_trailing_modes"]
 

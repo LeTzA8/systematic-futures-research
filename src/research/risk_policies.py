@@ -186,7 +186,7 @@ class RiskPolicyDefinition:
 # ---------------------------------------------------------------------------
 
 def _builtin_presets() -> tuple[RiskPolicyDefinition, ...]:
-    # The existing "current" preset (Buffer / 3, $300 floor) leads, then the remaining presets in registry order.
+    # The default buffer-divisor preset (Buffer / 4, $200 floor) leads, then the remaining presets in registry order.
     ordered = [CURRENT_RISK_PRESET_ID] + [key for key in RISK_POLICY_PRESETS if key != CURRENT_RISK_PRESET_ID]
     out = []
     for key in ordered:
@@ -212,9 +212,9 @@ def builtin_by_preset_key(key: str) -> RiskPolicyDefinition | None:
     return None
 
 
-# The defaults the existing Prop (Buffer / 3, $300 floor) and Strategy ($300 net-R sizing) pages used.
+# Defaults for the Prop (Buffer / 4, $200 floor) and Strategy ($200 net-R sizing) pages.
 DEFAULT_PROP_RISK_POLICY_ID = builtin_by_preset_key(CURRENT_RISK_PRESET_ID).id
-DEFAULT_STRATEGY_RISK_POLICY_ID = builtin_by_preset_key("fixed_300").id
+DEFAULT_STRATEGY_RISK_POLICY_ID = builtin_by_preset_key("fixed_200").id
 
 
 # ---------------------------------------------------------------------------
@@ -319,8 +319,8 @@ def clone_risk_policy(
 def resolve_risk_policy(con: duckdb.DuckDBPyConnection, spec: Any) -> RiskPolicyDefinition:
     """Resolve a request's risk policy: an exact saved/built-in ID, a legacy preset key, or inline parameters.
 
-    Accepted forms: ``"RP-..."``; ``"buffer_div3_floor300"`` (a legacy preset key); ``{"id": "RP-..."}``;
-    inline ``{"type": "fixed", "risk_usd": 300}`` / ``{"type": "buffer_divisor", "divisor": 3, "floor_usd": 300}``
+    Accepted forms: ``"RP-..."``; ``"buffer_div4_floor200"`` (a preset key); ``{"id": "RP-..."}``;
+    inline ``{"type": "fixed", "risk_usd": 200}`` / ``{"type": "buffer_divisor", "divisor": 4, "floor_usd": 200}``
     (``policy`` is accepted as a synonym of ``type``).  Inline policies are not persisted.
     """
 

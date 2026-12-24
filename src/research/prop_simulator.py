@@ -377,19 +377,19 @@ class RemainingBufferRiskPolicy:
 
 RiskPolicy = FixedDollarRiskPolicy | RemainingBufferRiskPolicy
 
-CURRENT_RISK_PRESET_ID = "buffer_div3_floor300"
+CURRENT_RISK_PRESET_ID = "buffer_div4_floor200"
 RISK_POLICY_PRESETS: Mapping[str, tuple[str, RiskPolicy]] = {
-    CURRENT_RISK_PRESET_ID: ("Current · Buffer / 3 · $300 floor", RemainingBufferRiskPolicy(3.0, 300.0)),
-    "fixed_300": ("Fixed $300", FixedDollarRiskPolicy(300.0)),
+    CURRENT_RISK_PRESET_ID: ("Example · Buffer / 4 · $200 floor", RemainingBufferRiskPolicy(4.0, 200.0)),
+    "fixed_200": ("Fixed $200", FixedDollarRiskPolicy(200.0)),
 }
 
 
 def risk_policy_from_mapping(data: Mapping[str, Any]) -> RiskPolicy:
     kind = str(data.get("policy") or "").strip().lower()
     if kind in ("fixed", "fixed_dollar"):
-        return FixedDollarRiskPolicy(data.get("risk_usd", 300.0))
+        return FixedDollarRiskPolicy(data.get("risk_usd", 200.0))
     if kind in ("buffer_divisor", "remaining_buffer"):
-        return RemainingBufferRiskPolicy(data.get("divisor", 3.0), data.get("floor_usd", 300.0))
+        return RemainingBufferRiskPolicy(data.get("divisor", 4.0), data.get("floor_usd", 200.0))
     raise PropConfigError(f"Unknown risk policy '{kind}'. Supported: fixed, buffer_divisor")
 
 

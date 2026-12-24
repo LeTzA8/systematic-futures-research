@@ -131,7 +131,7 @@ def freeze_source(world: dict, direction: str = "original", *, risk=None, period
     from tests.automation.conftest import BUFFER_3, candidate, payload
 
     data = payload([candidate(world["es"], direction, risk or BUFFER_3)], targets=(target,),
-                   strategies=strategies or {"be_then_trail": {"be_arm_rs": [2.25], "trail_arm_rs": [2.25], "trail_modes": ["prev_bar"]}},
+                   strategies=strategies or {"be_then_trail": {"be_arm_rs": [2.25], "trail_arm_rs": [2.5], "trail_modes": ["r_distance"], "trail_distance_rs": [0.75]}},
                    dlls_usd=[None], one_trade_per_session=[False], min_trading_days=[3])
     data["periods"] = periods or {"discovery_start": "2016-01-06", "discovery_end": "2016-02-04",
                                   "confirmation_start": "2016-03-07", "confirmation_end": "2016-04-05"}

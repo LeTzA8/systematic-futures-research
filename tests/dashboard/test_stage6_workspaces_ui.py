@@ -49,10 +49,7 @@ def _seed(con) -> None:
     con.execute(
         """
         INSERT INTO setup_features
-        SELECT setup_id, ?, (n % 37) + 1, n % 4, (n % 19) + 1, (n % 23) + 2,
-               ((n % 9) + 1) / 10.0, (n % 29) + 1, ((n % 7) + 1) / 8.0,
-               (n % 44) + 1, ((n % 41) - 20) / 10000.0,
-               (n % 300) + 40, (n % 50) + 1
+        SELECT setup_id, ?, (n % 44) + 1, ((n % 41) - 20) / 10000.0, (n % 300) + 40
         FROM (SELECT setup_id, row_number() OVER (ORDER BY setup_id) AS n FROM setups_sequenced)
         """,
         [FEATURE_VERSION],

@@ -105,13 +105,13 @@ def test_risk_policies_are_listed_and_a_clone_saves_a_new_immutable_policy(lab, 
     page.wait_for_selector("#risk-table-wrap tbody tr", timeout=30000)
     assert page.locator("[data-settings-tab][aria-current='page']").inner_text() == "Risk Policies"
     names = page.locator("#risk-table-wrap tbody tr strong").all_inner_texts()
-    assert any(name.startswith("Fixed $300") for name in names) and any("Buffer" in name or "Current" in name for name in names)
+    assert any(name.startswith("Fixed $200") for name in names) and any("Buffer" in name or "Example" in name for name in names)
     assert page.locator("#settings-rulebooks").is_hidden()
-    fixed = page.locator("#risk-table-wrap tbody tr", has_text="Fixed $300").first
+    fixed = page.locator("#risk-table-wrap tbody tr", has_text="Fixed $200").first
     assert "Strategy and Prop" in fixed.inner_text() and "Built-in preset" in fixed.inner_text()
     fixed.locator("button", has_text="Clone").click()
     page.wait_for_selector("#risk-form-panel:not([hidden])")
-    assert page.locator("#risk-param-risk_usd").input_value() == "300"
+    assert page.locator("#risk-param-risk_usd").input_value() == "200"
     page.fill("#risk-name", "Fixed $275")
     page.fill("#risk-param-risk_usd", "275")
     page.click("#risk-form button[type='submit']")

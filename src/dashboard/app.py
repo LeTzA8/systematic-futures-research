@@ -1232,7 +1232,7 @@ def api_execution_cost_analysis():
         target_r = float(target_r_arg) if target_r_arg not in (None, "") else None
         if target_r is not None and (target_r <= 0 or math.isnan(target_r) or math.isinf(target_r)):
             return jsonify({"error": "target_r must be a positive finite number"}), 400
-        risk_budget_usd = float(request.args.get("risk_budget_usd", 300.0))
+        risk_budget_usd = float(request.args.get("risk_budget_usd", 200.0))
         if risk_budget_usd <= 0 or math.isnan(risk_budget_usd) or math.isinf(risk_budget_usd):
             return jsonify({"error": "risk_budget_usd must be a positive finite number"}), 400
         fee_profile = request.args.get("fee_profile", "prop_firm_standard")
@@ -1328,7 +1328,7 @@ def api_execution_cost_analysis_candidates():
         target_r = float(target_r_arg) if target_r_arg not in (None, "") else None
         if target_r is not None and (target_r <= 0 or math.isnan(target_r) or math.isinf(target_r)):
             return jsonify({"error": "target_r must be a positive finite number"}), 400
-        risk_budget_usd = float(request.args.get("risk_budget_usd", 300.0))
+        risk_budget_usd = float(request.args.get("risk_budget_usd", 200.0))
         if risk_budget_usd <= 0 or math.isnan(risk_budget_usd) or math.isinf(risk_budget_usd):
             return jsonify({"error": "risk_budget_usd must be a positive finite number"}), 400
     except (ValueError, TypeError) as e:
@@ -3450,7 +3450,7 @@ def api_combination_candidate_start_paths(run_id: str, candidate_id: str):
     requested_paths = lens["requested_paths"]
 
     try:
-        risk_budget_usd = float(request.args.get("risk_budget_usd", 300.0))
+        risk_budget_usd = float(request.args.get("risk_budget_usd", 200.0))
         if risk_budget_usd <= 0:
             return jsonify({"error": "risk_budget_usd must be positive"}), 400
     except (ValueError, TypeError):
@@ -3512,14 +3512,14 @@ def _prop_config_from_args() -> tuple[dict[str, Any], dict[str, Any], str, str]:
 
     policy_kind = (args.get("risk_policy") or "buffer_divisor").strip().lower()
     if policy_kind in ("fixed", "fixed_dollar"):
-        policy: dict[str, Any] = {"policy": "fixed", "risk_usd": args.get("risk_usd", 300)}
+        policy: dict[str, Any] = {"policy": "fixed", "risk_usd": args.get("risk_usd", 200)}
     elif policy_kind in RISK_POLICY_PRESETS:
         policy = RISK_POLICY_PRESETS[policy_kind][1].to_dict()
     else:
         policy = {
             "policy": "buffer_divisor",
-            "divisor": args.get("divisor", 3),
-            "floor_usd": args.get("floor_usd", 300),
+            "divisor": args.get("divisor", 4),
+            "floor_usd": args.get("floor_usd", 200),
         }
     fee_profile = (args.get("fee_profile") or "prop_firm_standard").strip()
     penalty_profile = (args.get("penalty_profile") or args.get("slippage_profile") or "moderate").strip()

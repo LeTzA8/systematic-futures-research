@@ -181,7 +181,7 @@ def tie_manifest(**kw) -> Manifest:
 # ---------------------------------------------------------------------------------------------------------------------
 
 def register_managed_kinds() -> None:
-    """``M1``: Fixed 2R wins at the first bar (+1,045.50), Fixed 3R never resolves (NO_EXIT), Managed 3R arms at 2.5R and a previous-bar trail
+    """``M1``: Fixed 2R wins at the first bar (+1,045.50), Fixed 3R never resolves (NO_EXIT), Managed 3R arms at 2.5R and an R-distance trail
     exits above 2R (a larger win than Fixed 2R).  ``ARMSTOP``: the first bar reaches the 2.5R arm AND the live stop: AMBIGUOUS under S0
     (booked flat minus the round-turn fee), a stop-out under S3's next-bar reading."""
     from tests.nested_walkforward import world as w
