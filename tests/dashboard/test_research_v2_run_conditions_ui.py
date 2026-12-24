@@ -88,8 +88,8 @@ def test_a_custom_run_page_shows_the_frozen_custom_grid_and_conditions(served, p
         "Penalty / slippage profile": "Heavy 4t",
         "Screening starts": "40",
         "Minimum support": "120 discovery opportunities",
-        "Discovery period": "2012-01-04 → 2021-06-30",
-        "Confirmation period": "2021-07-01 → 2025-05-30",
+        "Discovery period": "2016-01-04 → 2021-06-30",
+        "Confirmation period": "2021-07-01 → 2022-12-30",
     }
     card = squash(page.locator("#v2-frozen").inner_text())
     assert "$500" not in card and "$50,000" not in card and "Both" not in card                       # no default value leaks in

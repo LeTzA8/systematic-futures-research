@@ -28,7 +28,7 @@ UNAUDITED = "C-ws-unaudited"
 WORKSPACE = f"/research/runs/{RUN_ID}/candidates"
 EXACT_PERIODS = {
     "all": [],
-    "discovery": [{"field": "session_date", "operator": "between", "value": ["2012-01-04", "2019-12-31"]}],
+    "discovery": [{"field": "session_date", "operator": "between", "value": ["2016-01-04", "2019-12-31"]}],
     "confirmation": [{"field": "session_date", "operator": "between", "value": ["2020-01-01", "2021-06-30"]}],
 }
 LENS_EXPECTANCY = {  # (discovery, confirmation) expectancy per lens, so each lens is recognisable
@@ -94,7 +94,7 @@ def _run_detail():
         "created_at": "2026-09-30T10:00:00+00:00",
         "eligible_candidates": 12, "pareto_candidates": 4, "confirmation_candidates": 3,
         "execution_model_version": "v1", "resolution": "1m",
-        "discovery_start": "2012-01-04", "discovery_end": "2019-12-31",
+        "discovery_start": "2016-01-04", "discovery_end": "2019-12-31",
         "confirmation_start": "2020-01-01", "confirmation_end": "2021-06-30",
         "discovery_setups": 800, "confirmation_setups": 200, "max_depth": 3, "min_total": 250,
         "min_decided": 250, "min_retained_pct": 2.0, "top_k": 25, "predicate_count": 2,
@@ -511,7 +511,7 @@ def test_run_table_opens_workspace_and_summary_lens_round_trip(served, page):
     header = page.locator("#candidate-header").inner_text()
     assert "2.00R · locked to run" in header
     assert "combination-v1" in header and "v2" in header
-    assert "2012-01-04 → 2019-12-31" in header and "2020-01-01 → 2021-06-30" in header
+    assert "2016-01-04 → 2019-12-31" in header and "2020-01-01 → 2021-06-30" in header
     assert "Pareto frontier, Top expectancy" in page.locator("#candidate-provenance").inner_text()
     assert "◆ Pareto · original discovery" in page.locator("#candidate-identity-badges").inner_text()
     assert page.locator("#candidate-identity-meta [data-candidate-parent-link]").get_attribute("href") == f"{WORKSPACE}/{PARENT}/summary"

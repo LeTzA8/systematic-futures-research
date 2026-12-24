@@ -81,11 +81,12 @@ Risk Policy
 | **`zero`** / **`ideal`** | Ideal baseline execution parity | 0 ticks | 0 ticks | 0 ticks | No |
 | **`light`** | Light execution drag (1 tick entry/stop) | 1 tick | 1 tick | 0 ticks | Yes |
 | **`moderate`** | Moderate execution drag (2 ticks entry/stop) | 2 ticks | 2 ticks | 0 ticks | Yes |
-| **`stress`** | 4-tick stress/sensitivity scenario (4 ticks entry/stop) | 4 ticks | 4 ticks | 0 ticks | Yes |
+| **`heavy`** | Heavy execution drag (4 ticks entry/stop) | 4 ticks | 4 ticks | 0 ticks | Yes |
+| **`stress`** | Stress sensitivity (8 ticks entry/stop) | 8 ticks | 8 ticks | 0 ticks | Yes |
 
 *Tick values in USD:*
-- **ES** ($0.25\text{ pt} = \$12.50/\text{tick}$): 1 tick = $\$12.50$, 2 ticks = $\$25.00$, 4 ticks = $\$50.00$.
-- **NQ** ($0.25\text{ pt} = \$5.00/\text{tick}$): 1 tick = $\$5.00$, 2 ticks = $\$10.00$, 4 ticks = $\$20.00$.
+- **ES** ($0.25\text{ pt} = \$12.50/\text{tick}$): 1 tick = $\$12.50$, 2 ticks = $\$25.00$, 4 ticks = $\$50.00$, 8 ticks = $\$100.00$.
+- **NQ** ($0.25\text{ pt} = \$5.00/\text{tick}$): 1 tick = $\$5.00$, 2 ticks = $\$10.00$, 4 ticks = $\$20.00$, 8 ticks = $\$40.00$.
 
 ---
 

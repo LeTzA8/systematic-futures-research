@@ -58,9 +58,9 @@ def build_run(
         "run_id": run_id, "run_type": RUN_TYPE, "engine_version": ENGINE_VERSION, "registry_version": registry.REGISTRY_VERSION,
         "prop_simulator_version": PROP_SIMULATOR_VERSION, "config": stored_config,
         "period": {
-            "coverage": {"start": "2012-01-04", "end": "2021-06-30"}, "window_days": 30,
-            "discovery": {"start": "2012-01-04", "end": config.discovery_end.isoformat(), "eligible_starts": 100},
-            "confirmation": {"start": config.confirmation_start.isoformat(), "end": "2025-05-30", "eligible_starts": 50},
+            "coverage": {"start": "2016-01-04", "end": "2021-06-30"}, "window_days": 30,
+            "discovery": {"start": "2016-01-04", "end": config.discovery_end.isoformat(), "eligible_starts": 100},
+            "confirmation": {"start": config.confirmation_start.isoformat(), "end": "2022-12-30", "eligible_starts": 50},
         },
         "search": {"unique_masks": 1}, "risk_policies": len(policies), "directions": list(config.directions),
         "setup_risk_direction_pairs": len(policies) * len(config.directions), "full_discovery": {"survivors": len(rows), "starts": 100},

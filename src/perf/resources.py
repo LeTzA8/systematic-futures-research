@@ -132,7 +132,7 @@ class PsutilSampler:
 def _user_idle_seconds() -> float | None:
     """Seconds since the last user input on Windows (``GetLastInputInfo``); unknown elsewhere.
 
-    This is the only foreground-activity signal used.  It is Windows-only and unverified from the development Mac.
+    This is the only foreground-activity signal used.  It is Windows-only and not exercised on POSIX.
     """
     if sys.platform != "win32":
         return None

@@ -13,7 +13,7 @@ Configurations
   parallel-N     N spawned worker processes (fixed count, no controller) over whole trials
   balanced       parallel steered by the BALANCED resource controller on this machine's real load
 
-Timings from one machine say nothing about another (a Mac is not the Windows desktop); read the ratios, and re-run on the
+Timings from one machine say nothing about another (CPUs and OS schedulers differ); read the ratios, and re-run on the
 machine you care about.  Peak memory of the workers is sampled from the OS every 0.2 s.
 """
 

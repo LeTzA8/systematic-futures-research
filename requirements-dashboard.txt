@@ -3,7 +3,7 @@ flask>=3.0
 # The author's runs used DuckDB 1.5.x. A reverse-replay test raised ResourceInUseException on DuckDB 2.0.0.
 duckdb>=1.5,<2
 pandas>=2.2
-pyarrow>=18
+pyarrow>=18,<26
 # DuckDB needs pytz to return timezone-aware timestamps to pandas.
 pytz
 # Optional: resource-aware parallel studies (BACKTEST_PERF_MODE=parallel) and the synthetic benchmark. Without it those fall back

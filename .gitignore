@@ -1,5 +1,4 @@
 # Market data and local databases (never committed)
-/Databento Data/
 /data/
 *.dbn
 *.dbn.*

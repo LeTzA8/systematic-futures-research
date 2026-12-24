@@ -96,7 +96,7 @@ The status code issues `SELECT` and `PRAGMA database_size` only; `StatusSnapshot
 other statement. It never calls the `init_*` / `list_*` helpers that create tables on first
 use, never starts or cancels a job, and never replays. It uses `COUNT`, `MIN`/`MAX`, grouped
 counts of stored results and persisted build metadata, so a request takes a fraction of a second on
-the full 2 GB database (about 0.15-0.3 s over HTTP; the first request after a server start also pays
+a multi-year database (sub-second over HTTP; the first request after a server start also pays
 a one-time import cost). Tests run it against a genuinely read-only DuckDB connection.
 
 ### Metrics and health

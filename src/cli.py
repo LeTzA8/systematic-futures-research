@@ -1,6 +1,6 @@
 """Command-line entry points for the data and research pipeline.
 
-Replaces the historical multi-command C++ interface with clean, focused data commands:
+Command-line data and research pipeline subcommands:
   - build-bars: Ingests DBN archives, derives front contracts, aggregates, reconciles, and exports Parquet bars.
   - generate-setups: Runs the example signal over canonical bars and writes the canonical setup table.
   - build-research-db: Creates DuckDB SQL views over canonical bars and setups.
@@ -44,7 +44,7 @@ from .signals import export_canonical_setups, generate_example_setups
 from .research_db import get_setup_context, init_research_db
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_CONFIG_PATH = PROJECT_ROOT / "config" / "v3_data_sources.json"
+DEFAULT_CONFIG_PATH = PROJECT_ROOT / "config" / "data_sources.json"
 DATA_DIR = PROJECT_ROOT / "data"
 
 

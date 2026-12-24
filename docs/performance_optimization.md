@@ -81,13 +81,13 @@ worker and nothing larger is started; it ramps again when pressure clears.
 about a second long), other applications can raise system CPU on their own, and one worker is not a fixed share of the machine.
 Do not read "70%" as a guarantee; read it as the point the controller steers towards and backs off from.
 
-**Hybrid cores (i9-14900K: 8 P + 16 E, 32 logical):** worker count is adjusted from measured utilisation, not computed from the
+**Hybrid P/E-core CPUs:** worker count is adjusted from measured utilisation, not computed from the
 logical-processor count; core indices are not assumed and **CPU affinity is not changed** (forcing workers onto efficiency cores
-needs a benchmark that has not been made). The caps above (4/8) are provisional until Windows scaling is measured (checklist B).
+needs a benchmark that has not been made). The caps above (4/8) are provisional until host scaling is measured.
 
-**Priority:** workers lower their own priority (Windows: priority class; POSIX: niceness, on the Mac only so the call path runs).
+**Priority:** workers lower their own priority (Windows: priority class; POSIX: niceness).
 The `parallel` test runner lowers its own priority so xdist workers inherit it. The user-idle probe is Windows-only
-(`GetLastInputInfo`) and is **not validated** from the Mac.
+(`GetLastInputInfo`) and is **not exercised** on POSIX.
 
 **Shared admission:** `capacity()` is one process-wide manager. A `parallel` study takes a lease (workers ≤ budget); a second heavy
 study waits in a cancellable queue, so S3 + Automation + Research cannot each take a full allocation. Serial (`reference`/`fast`)
@@ -107,13 +107,13 @@ Nothing is logged per account. The block is absent in `reference` mode and exclu
 deselection, nothing shared). Tiers (`tests/tiering.py`, automatic): tier1 pure logic, tier2 synthetic DuckDB / Flask client /
 job managers, tier3 Playwright. `python scripts/test_inventory.py [--files]` prints counts. `--browser-reuse` (off by default)
 shares one Chromium per pytest process with an isolated context per test. `scripts/guarded_pytest.py` refuses any open of the
-default `data/research.duckdb` (Mac). xdist rule: no two workers may write one on-disk database file.
+default `data/research.duckdb`. xdist rule: no two workers may write one on-disk database file.
 
 ## 7. GPU
 
 Not built. The account loop is a chronological, branch-heavy state machine (dynamic position sizing from the running balance,
 DLL lockouts, early termination at pass/fail, variable trade counts, settlement through a priority queue) — the opposite of regular
-data-parallel work — and any kernel would have to reproduce Python float rounding bit-for-bit. Measured shares (Mac, baseline-shaped
+data-parallel work — and any kernel would have to reproduce Python float rounding bit-for-bit. Measured shares (baseline-shaped
 synthetic study): ~91% account loop (per-account control flow), ~6% aggregation (small arrays), <3% everything else. Nothing is
 large and regular enough to repay transfer cost, a CUDA dependency and a second implementation to keep in parity. CPU processes
 are the right platform for now.

@@ -60,8 +60,7 @@ frozen candidate ─ reconstruct_candidate_mask ─┘                  └► s
 `simulate_candidate_start_paths` and `simulate_candidate_prop_paths` are thin compatibility adapters: they resolve a
 candidate's matches and period into a `WindowUniverse` and call the same core. They contain no simulation logic and their
 output is byte-for-byte what it was (verified by the parity tests below). A candidate's matches come from its stored mask;
-the saved setup's come from the SQL resolver; `test_the_setup_resolver_reproduces_the_candidate_population_exactly`
-proves the two are the same population on real data.
+the saved setup's come from the SQL resolver; parity between the two paths is covered by `tests/research/test_setup_matches.py`.
 
 ## Match resolver
 
@@ -127,8 +126,8 @@ creating or cloning a rulebook later cannot change what an earlier simulation or
 ### Risk policy presets
 
 Identity is `RP-` + hash of `type` and canonical `parameters` — never the name. Equal parameters are one policy, however
-spelled (`3`, `3.0`, `"3"`). Built-ins are code-registered: **Current · Buffer / 3 · $300 floor** and **Fixed $300**
-(the existing `RISK_POLICY_PRESETS`, same numbers). User presets live in `risk_policy_definitions_v1`
+spelled (`3`, `3.0`, `"3"`). Built-ins are code-registered: **Example · Buffer / 4 · $200 floor** and **Fixed $200**
+(defined in `RISK_POLICY_PRESETS`). User presets live in `risk_policy_definitions_v1`
 (`risk_policy_id, name, policy_type, parameters_json, provenance_json, version, created_at`). A saved preset is **never
 edited**: *Edit Draft* copies it into editable fields and *Save New Preset* stores a new definition; saving parameters that
 already exist returns the original record. No arbitrary code or SQL is stored.

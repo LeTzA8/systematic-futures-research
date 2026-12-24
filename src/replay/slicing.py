@@ -249,7 +249,7 @@ class FilterDimension:
             return value
 
         # str dimension: case-insensitive match against allowed_values, and
-        # also accept a known display label (e.g. "Session Level" -> 1).
+        # also accept a known display label (e.g. "Monday" -> 1).
         text = str(raw_value).strip()
         if self.value_labels:
             for key, label in self.value_labels.items():

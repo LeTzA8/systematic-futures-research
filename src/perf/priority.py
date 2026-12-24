@@ -1,7 +1,7 @@
 """Worker process priority (Windows priority classes; POSIX niceness elsewhere).
 
 Workers run below the interactive applications so a browser or video keeps its share while a study runs.  Windows maps the
-named levels onto the process priority classes; on POSIX (the Mac development machine) the same names map onto niceness so the
+named levels onto the process priority classes; on POSIX hosts the same names map onto niceness so the
 call path can be exercised, but only the Windows behaviour is the target and it has to be validated on Windows.
 
 Raising priority is never done here.  CPU affinity is never changed: on a hybrid CPU forcing workers onto efficiency cores

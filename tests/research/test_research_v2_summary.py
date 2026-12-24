@@ -91,8 +91,8 @@ def test_run_conditions_use_the_frozen_configuration_not_the_defaults():
         "Penalty / slippage profile": "Heavy 4t",
         "Screening starts": "40",
         "Minimum support": "120 discovery opportunities",
-        "Discovery period": "2012-01-04 → 2021-06-30",
-        "Confirmation period": "2021-07-01 → 2025-05-30",
+        "Discovery period": "2016-01-04 → 2021-06-30",
+        "Confirmation period": "2021-07-01 → 2022-12-30",
     }
 
 

@@ -1,8 +1,7 @@
 """The predeclared pilot rule (outcome-blind by construction) and the workload formulas, on the documented history and on a scripted world.
 
-The workload numbers use an illustrative coverage window (2012-06-07 .. 2024-10-13) and the CALENDAR only: no market data is read, so
-every figure is a formula result, not a measurement.  The counts of events and the replay time they imply are in the readiness report,
-quoted from the earlier Windows reports and labelled as such.
+The workload numbers use an illustrative coverage window (2016-01-01 .. 2023-12-31) and the CALENDAR only: no market data is read, so
+every figure is a formula result, not a measurement.
 """
 
 from __future__ import annotations
@@ -28,20 +27,20 @@ from tests.nested_walkforward import leakage_checks as lc
 from tests.nested_walkforward.audit_world import abc_manifest, abc_world, shared_series_world
 from tests.nested_walkforward.test_chronology import ORDERS, SERIES, SESSION
 
-COVER_START, COVER_END = date(2012, 6, 7), date(2024, 10, 13)
+COVER_START, COVER_END = date(2016, 1, 1), date(2023, 12, 31)
 ELIGIBLE = eligible_test_years(COVER_START, COVER_END, 3)
 
 
 # --- the pilot rule ------------------------------------------------------------------------------------------------------------------------
 
 def test_the_pilot_years_follow_from_the_calendar_alone():
-    assert ELIGIBLE == list(range(2017, 2024))
-    assert pilot.stage1_attempt_years(ELIGIBLE) == [2017, 2018, 2019]
-    assert pilot.stage2_years(2017, ELIGIBLE) == [2017, 2018]
-    assert pilot.stage2_years(2018, ELIGIBLE) == [2018, 2019]                       # after one permitted advance
+    assert ELIGIBLE == [2021, 2022, 2023]
+    assert pilot.stage1_attempt_years(ELIGIBLE) == [2021, 2022, 2023]
+    assert pilot.stage2_years(2021, ELIGIBLE) == [2021, 2022]
+    assert pilot.stage2_years(2022, ELIGIBLE) == [2022, 2023]                       # after one permitted advance
     assert pilot.stage3_years(ELIGIBLE) == ELIGIBLE and len(ELIGIBLE) <= 12
-    assert pilot.request_payload([2017]) == {"test_years": [2017]}                  # no manifest: the default wf-reference-v1
-    assert pilot.stage1_attempt_years(reversed(ELIGIBLE)) == [2017, 2018, 2019]    # the order the caller lists them in is irrelevant
+    assert pilot.request_payload([2021]) == {"test_years": [2021]}                  # no manifest: the default wf-reference-v1
+    assert pilot.stage1_attempt_years(reversed(ELIGIBLE)) == [2021, 2022, 2023]     # the order the caller lists them in is irrelevant
 
 
 def test_the_rule_cannot_see_an_outcome():
@@ -56,11 +55,11 @@ def test_the_rule_cannot_see_an_outcome():
     with pytest.raises(ValueError):
         pilot.stage2_years(2023, ELIGIBLE)                                         # no later year
     with pytest.raises(ValueError):
-        pilot.stage2_years(2012, ELIGIBLE)                                         # not an eligible year
+        pilot.stage2_years(2016, ELIGIBLE)                                         # not an eligible year
 
 
 def test_a_short_history_has_no_pilot_rather_than_a_relaxed_one():
-    assert eligible_test_years(date(2012, 6, 7), date(2015, 12, 31), 3) == []
+    assert eligible_test_years(date(2016, 1, 4), date(2018, 12, 31), 3) == []
     with pytest.raises(ValueError):
         pilot.stage1_attempt_years([])
 
@@ -83,12 +82,12 @@ def planned_evaluations(year: int, arms: int = 24, shortlist: int = 2, with_refe
 def test_the_planned_account_evaluations_of_the_default_manifest_by_formula():
     rows = {y: planned_evaluations(y) for y in ELIGIBLE}
     assert all(rows[a] < rows[b] for a, b in zip(ELIGIBLE, ELIGIBLE[1:]))          # more training history every year: strictly growing
-    assert rows[2017] < 200_000                                                    # under the label's evaluation threshold (the label also counts events and is advisory)
-    assert sum(rows.values()) < MAX_PLANNED_EVALUATIONS                           # the whole 7-fold schedule is far inside the guard
+    assert rows[2021] < 200_000                                                    # under the label's evaluation threshold (the label also counts events and is advisory)
+    assert sum(rows.values()) < MAX_PLANNED_EVALUATIONS                           # the whole schedule is far inside the guard
     manifest = reference_manifest()
     assert manifest.arms == 24 and manifest.inner_deployments == 6
-    # pinned so a change to the geometry is noticed: (Stage 1 = 2017, Stage 2 adds 2018, full schedule)
-    assert (rows[2017], rows[2017] + rows[2018], sum(rows.values())) == (planned_evaluations(2017), planned_evaluations(2017) + planned_evaluations(2018), sum(rows.values()))
+    # pinned so a change to the geometry is noticed: (Stage 1 = 2021, Stage 2 adds 2022, full schedule)
+    assert (rows[2021], rows[2021] + rows[2022], sum(rows.values())) == (planned_evaluations(2021), planned_evaluations(2021) + planned_evaluations(2022), sum(rows.values()))
 
 
 def test_the_workload_label_is_advisory_and_the_hard_guards_are_the_admission_rule(abc, monkeypatch):

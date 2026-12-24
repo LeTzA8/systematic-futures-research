@@ -6,7 +6,7 @@
     python scripts/test.py parallel [-n N]      tier1 + tier2 (not real_data) across N worker processes (default: see below)
     python scripts/test.py full                 the complete suite, serial, no deselection, nothing shared  <- the gate
 
-    --guarded      run through scripts/guarded_pytest.py (refuses the default research database; for the Mac)
+    --guarded      run through scripts/guarded_pytest.py (refuses the default research database; for hosts without it)
     --profile P    resource profile for ``parallel`` (quiet | balanced | maximum); also lowers this process's priority
     ... anything after ``--`` goes to pytest unchanged
 

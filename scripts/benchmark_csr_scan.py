@@ -8,9 +8,15 @@ Run from the repository root:
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
+import sys
 import time
 
 import numpy as np
+
+_ROOT = str(Path(__file__).resolve().parents[1])
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
 
 from src.bounds import TNONE, generate_synthetic_tick_bars, scan_csr_grid
 

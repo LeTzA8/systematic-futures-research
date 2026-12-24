@@ -97,11 +97,11 @@ risk budget.
 
 * **Fixed Dollar** — `risk_usd` every trade.
 * **Remaining Buffer / Divisor + Floor** — `max(remaining_buffer / divisor, floor_usd)`.
-  Preset **Current · Buffer / 3 · $300 floor** is `divisor = 3`, `floor = 300`.
+  Preset **Example · Buffer / 4 · $200 floor** is `divisor = 4`, `floor = 200`.
 
 `remaining_buffer = realised balance − active failure threshold`, where the threshold follows the rulebook's
-trailing mode. The floor is **intentionally not clamped**: with $450 of buffer the budget is $300 (two thirds of
-the buffer); with $200 left it is still $300. "At floor" means the floor is strictly larger than
+trailing mode. The floor is **intentionally not clamped**: with $600 of buffer the budget is $200 (one third of
+the buffer); with $150 left it is still $200. "At floor" means the floor is strictly larger than
 buffer / divisor (exactly equal is not floor-controlled).
 
 ## Account simulation
@@ -210,8 +210,7 @@ evaluation one at `window_days`; the balance holds between points, and an ended 
 balance up to the right edge (`end_x` marks where it ended). `percentile_bands` are cross-sectional percentiles (10 / 25 / 50 /
 75 / 90) of the balance at each day boundary over all evaluations, and `reference_lines` give the starting balance, profit
 target, initial failure threshold and trailing lock. `include_paths=false` omits `paths` and `account_paths`; the summary
-distribution remains. On the Current setup over 4,141 starts the payload is about 29,000 points (roughly 0.6 MB of a 3.2 MB
-response).
+distribution remains. CSR packing keeps multi-thousand-path payloads compact without downsampling.
 
 Results are deterministic and recomputed per request (about one second for ~900 windows), so there is no cache
 to invalidate.

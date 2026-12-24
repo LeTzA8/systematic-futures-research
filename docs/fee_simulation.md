@@ -70,12 +70,9 @@ Risk Policy
    - `NO_EXIT`: Position entered (`fill_price` known), but session cutoff reached before target or stop $\to$ **entry-side fee charged only**; exit fee is $0.
    - `AMBIGUOUS`: Entry filled; exit occurred within the same unresolved bar $\to$ **both sides charged**.
 
-   > [!WARNING]
-   > **NO_EXIT Incomplete Policy for Future Account Simulation**:
-   > In the present fixed-R replay engine, `NO_EXIT` indicates that a position was entered at `first_bar.open`, but bars exhausted before hitting target or stop. No synthetic liquidation price is recorded (`exit_price = None`). In current fee simulation, entry-side fees are charged, exit fees are $0, and unrealized P&L remains unresolved.
-   > While internally consistent with the current replay engine, **an account simulator or equity curve engine cannot leave an open trade economically unresolved**. Before full prop-account/equity simulation, we will implement an explicit policy, such as:
-   > 1. **Mark to Market at Cutoff**: Value the trade at the final bar's close price, charging exit fees.
-   > 2. **Forced Liquidation at Cutoff**: Execute a synthetic market order at the final bar's close (or executable bid/ask) with exit fee and adverse slippage charged.
+   > [!NOTE]
+   > **NO_EXIT Handling in Prop Simulation**:
+   > In the fixed-R replay engine, `NO_EXIT` indicates that a position was entered at `first_bar.open`, but bars exhausted before hitting target or stop (`exit_price = None`). In `src/research/prop_simulator.py`, `NO_EXIT` trades charge the entry-side fee only with `$0` realised price P&L (no synthetic cutoff fill). See [prop_evaluation.md](prop_evaluation.md) for details.
 
 ---
 
