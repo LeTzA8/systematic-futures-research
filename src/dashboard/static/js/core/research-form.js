@@ -1,3 +1,4 @@
+import { escapeHtml } from './format.js';
 import { createRulebookEditor } from './rulebook-editor.js';
 import { CUSTOM, findRulebook, presetFields } from './rulebook.js';
 
@@ -45,16 +46,16 @@ export function createResearchForm({ byId }) {
         byId('research-v2-families').replaceChildren(...options.families.map((family) => {
             const label = document.createElement('label');
             label.className = 'research-check';
-            label.innerHTML = `<input data-v2-family type='checkbox' value='${family.id}' checked> <span>${family.label}</span><small>${family.description}</small>`;
+            label.innerHTML = `<input data-v2-family type='checkbox' value='${escapeHtml(family.id)}' checked> <span>${escapeHtml(family.label)}</span><small>${escapeHtml(family.description)}</small>`;
             return label;
         }));
         byId('v2-directions').replaceChildren(...options.directions.map((direction) => {
             const label = document.createElement('label');
             label.className = 'research-check';
-            label.innerHTML = `<input data-v2-direction type='checkbox' value='${direction.id}' ${d.directions.includes(direction.id) ? 'checked' : ''}> ${direction.label}`;
+            label.innerHTML = `<input data-v2-direction type='checkbox' value='${escapeHtml(direction.id)}' ${d.directions.includes(direction.id) ? 'checked' : ''}> ${escapeHtml(direction.label)}`;
             return label;
         }));
-        const option = (value, label, chosen = false) => `<option value='${value}' ${chosen ? 'selected' : ''}>${label}</option>`;
+        const option = (value, label, chosen = false) => `<option value='${escapeHtml(value)}' ${chosen ? 'selected' : ''}>${escapeHtml(label)}</option>`;
         byId('v2-target').innerHTML = options.replay_targets.map((item) => option(item.target_r, `+${item.target_r}R (${item.setups.toLocaleString()} stored)`, Number(item.target_r) === Number(d.target_r))).join('');
         byId('v2-fee').innerHTML = options.fee_profiles.map((item) => option(item.name, item.name, item.name === d.fee_profile)).join('');
         byId('v2-penalty').innerHTML = options.penalty_profiles.map((item) => option(item.name, item.label, item.name === d.penalty_profile)).join('');

@@ -47,3 +47,9 @@ export function formatDateTime(value) {
     const date = new Date(value);
     return Number.isNaN(date.valueOf()) ? String(value) : date.toLocaleString();
 }
+
+export function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    }[ch]));
+}

@@ -1,4 +1,5 @@
 import { fetchJson } from '../core/api.js';
+import { escapeHtml } from '../core/format.js';
 
 const root = document.querySelector('[data-research-v2-page="run"]');
 const runId = root.dataset.runId;
@@ -61,14 +62,14 @@ async function loadResults() {
         if (!data.rows.length) { body.innerHTML = `<tr><td colspan='12'>No frozen candidates match this view.</td></tr>`; return; }
         body.replaceChildren(...data.rows.map((row) => {
             const tr = document.createElement('tr');
-            tr.innerHTML = `<td><strong>${row.setup_label}</strong>${row.pareto_discovery ? '<br><small>Pareto candidate</small>' : ''}</td>
-                <td>${row.risk_policy.label}</td><td>${row.direction}</td><td>D ${n(row.discovery_support)}<br>C ${n(row.confirmation_support)}</td>
-                <td>${triple(row.discovery)}</td><td>${triple(row.confirmation)}</td>
-                <td>${row.discovery.pass_fail_ratio == null ? '—' : row.discovery.pass_fail_ratio}</td>
-                <td>${row.discovery.median_days_to_pass == null ? '—' : row.discovery.median_days_to_pass}</td>
-                <td>${row.discovery.median_max_drawdown_usd == null ? '—' : `$${row.discovery.median_max_drawdown_usd}`}</td>
-                <td>D ${n(row.discovery.dll_total_lockouts)}<br>C ${n(row.confirmation.dll_total_lockouts)}</td>
-                <td>D ${pct(row.discovery.zero_contract_rate_pct)}<br>C ${pct(row.confirmation.zero_contract_rate_pct)}</td>
+            tr.innerHTML = `<td><strong>${escapeHtml(row.setup_label)}</strong>${row.pareto_discovery ? '<br><small>Pareto candidate</small>' : ''}</td>
+                <td>${escapeHtml(row.risk_policy.label)}</td><td>${escapeHtml(row.direction)}</td><td>D ${escapeHtml(n(row.discovery_support))}<br>C ${escapeHtml(n(row.confirmation_support))}</td>
+                <td>${escapeHtml(triple(row.discovery))}</td><td>${escapeHtml(triple(row.confirmation))}</td>
+                <td>${row.discovery.pass_fail_ratio == null ? '—' : escapeHtml(row.discovery.pass_fail_ratio)}</td>
+                <td>${row.discovery.median_days_to_pass == null ? '—' : escapeHtml(row.discovery.median_days_to_pass)}</td>
+                <td>${row.discovery.median_max_drawdown_usd == null ? '—' : `$${escapeHtml(row.discovery.median_max_drawdown_usd)}`}</td>
+                <td>D ${escapeHtml(n(row.discovery.dll_total_lockouts))}<br>C ${escapeHtml(n(row.confirmation.dll_total_lockouts))}</td>
+                <td>D ${escapeHtml(pct(row.discovery.zero_contract_rate_pct))}<br>C ${escapeHtml(pct(row.confirmation.zero_contract_rate_pct))}</td>
                 <td><a class='btn btn-secondary btn-sm' href='/research/v2/runs/${encodeURIComponent(runId)}/results/${encodeURIComponent(row.result_id)}'>Detail</a></td>`;
             return tr;
         }));

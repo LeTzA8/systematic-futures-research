@@ -298,7 +298,14 @@ function renderCandidates(data) {
             banner.style.display = 'flex';
             banner.style.alignItems = 'center';
             banner.style.justifyContent = 'space-between';
-            banner.innerHTML = `<div><strong>Exact candidate match:</strong> <span class="font-mono">${exactMatch.candidate_id}</span> (${exactMatch.filter_description})</div>`;
+            const info = document.createElement('div');
+            const heading = document.createElement('strong');
+            heading.textContent = 'Exact candidate match: ';
+            const code = document.createElement('span');
+            code.className = 'font-mono';
+            code.textContent = exactMatch.candidate_id;
+            info.append(heading, code, ` (${exactMatch.filter_description})`);
+            banner.replaceChildren(info);
             const openBtn = document.createElement('a');
             openBtn.className = 'btn btn-primary btn-sm';
             openBtn.textContent = 'Open Candidate';

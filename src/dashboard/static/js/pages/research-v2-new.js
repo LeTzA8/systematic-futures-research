@@ -1,4 +1,5 @@
 import { fetchJson } from '../core/api.js';
+import { escapeHtml } from '../core/format.js';
 import { createResearchForm } from '../core/research-form.js';
 import { CUSTOM, describeRulebookValues, rulebookFields } from '../core/rulebook.js';
 
@@ -18,11 +19,11 @@ function renderPlan(plan) {
     const node = byId('v2-plan');
     node.hidden = false;
     const search = plan.search;
-    node.innerHTML = `<strong>${plan.setup_risk_direction_pairs.toLocaleString()} Setup × Risk × Direction pairs</strong><br>
-        ${search.predicate_count} allowed predicates · ${search.unique_masks.toLocaleString()} unique setup masks · ${search.identical_mask_collapses.toLocaleString()} identical-mask collapses<br>
-        ${plan.risk_policies} risk policies · ${plan.directions.join(' / ')} · ${plan.screening_simulations.toLocaleString()} screening simulations<br>
-        Discovery ${plan.period.discovery.eligible_starts.toLocaleString()} eligible starts; confirmation ${plan.period.confirmation.eligible_starts.toLocaleString()} eligible starts.<br>
-        <span data-plan-rulebook>Frozen rulebook: ${describeRulebookValues(rulebookFields({ ...plan.config.rulebook, rulebook_id: CUSTOM }), plan.config.rulebook_display_name)}</span>`;
+    node.innerHTML = `<strong>${escapeHtml(plan.setup_risk_direction_pairs.toLocaleString())} Setup × Risk × Direction pairs</strong><br>
+        ${escapeHtml(search.predicate_count)} allowed predicates · ${escapeHtml(search.unique_masks.toLocaleString())} unique setup masks · ${escapeHtml(search.identical_mask_collapses.toLocaleString())} identical-mask collapses<br>
+        ${escapeHtml(plan.risk_policies)} risk policies · ${escapeHtml(plan.directions.join(' / '))} · ${escapeHtml(plan.screening_simulations.toLocaleString())} screening simulations<br>
+        Discovery ${escapeHtml(plan.period.discovery.eligible_starts.toLocaleString())} eligible starts; confirmation ${escapeHtml(plan.period.confirmation.eligible_starts.toLocaleString())} eligible starts.<br>
+        <span data-plan-rulebook>Frozen rulebook: ${escapeHtml(describeRulebookValues(rulebookFields({ ...plan.config.rulebook, rulebook_id: CUSTOM }), plan.config.rulebook_display_name))}</span>`;
 }
 
 function rulebookProblem() {

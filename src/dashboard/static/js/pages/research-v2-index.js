@@ -1,4 +1,5 @@
 import { fetchJson } from '../core/api.js';
+import { escapeHtml } from '../core/format.js';
 
 const byId = (id) => document.getElementById(id);
 const text = (value) => value == null ? '—' : String(value);
@@ -12,9 +13,9 @@ function renderJob(job) {
     node.hidden = !running;
     if (!running) return;
     const cancelling = job.job_state === 'cancelling';
-    node.innerHTML = `<div class='research-section-heading'><div><p class='research-kicker'>Research running</p><h2>${text(job.stage_label)}</h2></div><strong>${text(job.progress_pct)}%</strong></div>
+    node.innerHTML = `<div class='research-section-heading'><div><p class='research-kicker'>Research running</p><h2>${escapeHtml(text(job.stage_label))}</h2></div><strong>${escapeHtml(text(job.progress_pct))}%</strong></div>
         <div class='research-progress-track'><div class='research-progress-bar' style='width:${Math.min(100, Math.max(0, Number(job.progress_pct) || 0))}%'></div></div>
-        <p>${text(job.message)}</p><p class='research-note'>Elapsed ${Math.round(job.elapsed_seconds || 0)}s${job.estimated_remaining_seconds ? ` · estimated ${Math.round(job.estimated_remaining_seconds)}s remaining` : ''}</p>
+        <p>${escapeHtml(text(job.message))}</p><p class='research-note'>Elapsed ${Math.round(job.elapsed_seconds || 0)}s${job.estimated_remaining_seconds ? ` · estimated ${Math.round(job.estimated_remaining_seconds)}s remaining` : ''}</p>
         <div class='research-actions'><button id='research-v2-cancel' class='btn btn-secondary btn-sm' type='button' ${cancelling ? 'disabled' : ''}>${cancelling ? 'Cancelling…' : 'Cancel run'}</button></div>`;
     byId('research-v2-cancel').addEventListener('click', async () => {
         try { await fetchJson('/api/research/v2/cancel', { method: 'POST' }); } catch (_) { /* the next poll shows the real state */ }
@@ -44,10 +45,10 @@ function renderRuns(runs) {
     body.replaceChildren(...runs.map((run) => {
         const s = run.summary;
         const row = document.createElement('tr');
-        row.innerHTML = `<td><a href='/research/v2/runs/${encodeURIComponent(run.run_id)}'>${run.run_id}</a></td>
-            <td>+${text(s.target_r)}R · ${text(s.penalty_profile)}</td><td>${num(s.risk_policies)}</td>
-            <td>${(s.directions || []).join(' / ')}</td><td>${num(s.unique_setups)}</td><td>${num(s.frozen)}</td>
-            <td>${text(s.discovery.start)} → ${text(s.discovery.end)}</td><td>${text(s.confirmation.start)} → ${text(s.confirmation.end)}</td>
+        row.innerHTML = `<td><a href='/research/v2/runs/${encodeURIComponent(run.run_id)}'>${escapeHtml(run.run_id)}</a></td>
+            <td>+${escapeHtml(text(s.target_r))}R · ${escapeHtml(text(s.penalty_profile))}</td><td>${escapeHtml(num(s.risk_policies))}</td>
+            <td>${escapeHtml((s.directions || []).join(' / '))}</td><td>${escapeHtml(num(s.unique_setups))}</td><td>${escapeHtml(num(s.frozen))}</td>
+            <td>${escapeHtml(text(s.discovery.start))} → ${escapeHtml(text(s.discovery.end))}</td><td>${escapeHtml(text(s.confirmation.start))} → ${escapeHtml(text(s.confirmation.end))}</td>
             <td>${run.runtime_seconds == null ? '—' : `${Math.round(run.runtime_seconds)}s`}</td>`;
         return row;
     }));
